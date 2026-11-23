@@ -136,11 +136,11 @@ public class Model {
         objects[i].setPosition(new Position(x, bottomwall - radius));
       }
 
-      if (x <= leftwall + radius && !((y < 450 + goalsize / 2 && y > 450 - goalsize / 2) && objects[i].getClass() == Puck.class)) {
+      if (x <= leftwall + radius && !((y < 450 + (goalsize - radius) / 2 && y > 450 - goalsize / 2) && objects[i].getClass() == Puck.class)) {
         objects[i].setDirection(new Direction(Math.abs(dirX), dirY));
         objects[i].setPosition(new Position(leftwall + radius, y));
       }
-      else if (x >= rightwall - radius && !((y < 450 + goalsize / 2 && y > 450 - goalsize / 2) && objects[i].getClass() == Puck.class)) {
+      else if (x >= rightwall - radius && !((y < 450 + (goalsize - radius) / 2 && y > 450 - goalsize / 2) && objects[i].getClass() == Puck.class)) {
         objects[i].setDirection(new Direction(Math.abs(dirX) * -1, dirY));
         objects[i].setPosition(new Position(rightwall - radius, y));
       }

@@ -150,8 +150,8 @@ public class Model {
           float x3 = movingobjs[j].getPosition().x();
           float y3 = movingobjs[j].getPosition().y();
           float r2 = movingobjs[j].getRadius();
-          double A = Math.pow((v2x*m2 - vx*m), 2) + Math.pow((v2y*m2 - vy*m), 2);
-          double B = 2*(x3 - x1)*(v2x*m2 - vx*m) + 2*(y3 - y1)*(v2y*m2 - vy*m);
+          double A = Math.pow((v2x*m2*dt - vx*m * dt), 2) + Math.pow((v2y*m2 * dt - vy*m * dt), 2);
+          double B = 2*(x3 - x1)*(v2x*m2 * dt - vx*m * dt) + 2*(y3 - y1)*(v2y*m2 * dt - vy*m * dt);
           double C = Math.pow((x3 - x1), 2) + Math.pow((y3 - y1), 2) - Math.pow((r + r2), 2);
           double a1 = (-B + Math.sqrt(Math.pow(B, 2) - 4 * A * C)) / (2 * A);
           double a2 = (-B - Math.sqrt(Math.pow(B, 2) - 4 * A * C)) / (2 * A);
@@ -169,11 +169,11 @@ public class Model {
             pqueue.add(new Collisionpair(movingobjs[i], movingobjs[j], null, null, Collision.MOOVING, a));
           }
         }
-        for(int j = 0; j < stationarycoords.length/* && i == 2*/; j++){
+        for(int j = 0; j < stationarycoords.length && i == 2; j++){
           float x3 = stationarycoords[j].x();
           float y3 = stationarycoords[j].y();
-          double A = Math.pow(m, 2) * (Math.pow(vx, 2) + Math.pow(vy, 2));
-          double B = -2 * m * (vx * (x3 - x1) + vy * (y3 - y1));
+          double A = Math.pow(m * dt, 2) * (Math.pow(vx, 2) + Math.pow(vy, 2));
+          double B = -2 * m * dt * (vx * (x3 - x1) + vy * (y3 - y1));
           double C = Math.pow((x3 - x1), 2) + Math.pow((y3 - y1), 2) - Math.pow((r), 2);
           double a1 = (-B + Math.sqrt(Math.pow(B, 2) - 4 * A * C)) / (2 * A);
           double a2 = (-B - Math.sqrt(Math.pow(B, 2) - 4 * A * C)) / (2 * A);
@@ -257,16 +257,13 @@ public class Model {
           float Vy2 = ((2 * mass * yspeed) / (mass + mass2)) - (((mass - mass2) * y2speed) / (mass + mass2));
           // Calc elastisk kollision
 
-          Direction baseVectorX = new Direction(1, 0);
-          Direction baseVectorY = new Direction(0, 1);
-
-          float x = xspeed * baseVectorX.x() + Vy * baseVectorX.y();
-          float y = xspeed * baseVectorY.x() + Vy * baseVectorY.y();
+          float x = xspeed * newBaseVectorX.x() + Vy * newBaseVectorY.x();
+          float y = xspeed * newBaseVectorX.y() + Vy * newBaseVectorY.y();
           Direction newVelocity = new Direction(x, y);
           float newSpeed = newVelocity.getMagnitudeAndNormalize();
 
-          float x2 = x2speed * baseVectorX.x() + Vy2 * baseVectorX.y();
-          float y2 = x2speed * baseVectorY.x() + Vy2 * baseVectorY.y();
+          float x2 = x2speed * newBaseVectorX.x() + Vy2 * newBaseVectorY.x();
+          float y2 = x2speed * newBaseVectorX.y() + Vy2 * newBaseVectorY.y();
           Direction newVelocity2 = new Direction(x2, y2);
           float newSpeed2 = newVelocity2.getMagnitudeAndNormalize();
 
@@ -374,10 +371,10 @@ public class Model {
     Random random = new Random();
     int Player1Pos;
     int Player2Pos;
-    Player1Pos = random.nextInt(450, 550);
-    Player2Pos = random.nextInt(450, 550);
-    getPlayer1().setPosition(new Position(1350, Player2Pos));
-    getPlayer2().setPosition(new Position(450, Player1Pos));
+    Player1Pos = random.nextInt(400, 500);
+    Player2Pos = random.nextInt(400, 500);
+    getPlayer1().setPosition(new Position(1350, 450));
+    getPlayer2().setPosition(new Position(450, 450));
 
     /* Resets timer, and starts timer */
     timer.resetTimer();

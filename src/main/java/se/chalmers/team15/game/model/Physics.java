@@ -2,13 +2,15 @@ package se.chalmers.team15.game.model;
 
 public class Physics {
 
-    private final Rink rink = new Rink(100, 50, 1600, 800, 80);
-    final float centerY = rink.getCenterY();
-    private final Puck puck = new Puck(900, centerY);
+    public final Rink rink = new Rink(100, 50, 1600, 800, 80);
+    public final Puck puck = new Puck(900, rink.getCenterY());
 
-    public Physics(Rink rink, Puck puck) {
-        this.rink = rink;
-        this.puck = puck;
+    public Rink getRink() {
+        return rink;
+    }
+
+    public Puck getPuck() {
+        return puck;
     }
 
     /*
@@ -19,11 +21,11 @@ public class Physics {
      * 2. Friction
      * 
      * Collision based:
-     * 2. WallCollision
-     * 3. HitPuck
+     * 3. WallCollision
+     * 4. HitPuck
      */
 
-    private <T extends movable> void moveObjects(T[] objects, float dt) {
+    public <T extends movable> void moveObjects(T[] objects, float dt) {
         final float maxSpeed = 1000f;
         for (int i = 0; i < objects.length; i++) { // 1 is number of pucks
             objects[i].setPosition(
@@ -40,13 +42,13 @@ public class Physics {
         }
     }
 
-    private <T extends movable> void friction(T[] objects) {
+    public <T extends movable> void friction(T[] objects) {
         for (int i = 0; i < objects.length; i++) {
             objects[i].setSpeed(objects[i].getSpeed() * 0.99f * objects[i].getWeight());
         }
     }
 
-    private <T extends movable> void wallCollision(T[] objects) {
+    public <T extends movable> void wallCollision(T[] objects, Striker player1, Striker player2) {
         final float topwall = rink.getTop();
         final float bottomwall = rink.getBottom();
         final float leftwall = rink.getLeft();
@@ -80,17 +82,17 @@ public class Physics {
                 objects[i].setPosition(new Position(rightwall - radius, y));
             }
 
-            if (x >= middlewall - radius && objects[i].equals(getPlayer2())) {
+            if (x >= middlewall - radius && objects[i].equals(player2)) {
                 objects[i].setDirection(new Direction(Math.abs(dirX) * -1, dirY));
                 objects[i].setPosition(new Position(middlewall - radius, y));
-            } else if (x <= middlewall + radius && objects[i].equals(getPlayer1())) {
+            } else if (x <= middlewall + radius && objects[i].equals(player1)) {
                 objects[i].setDirection(new Direction(Math.abs(dirX), dirY));
                 objects[i].setPosition(new Position(middlewall + radius, y));
             }
         }
     }
 
-    private <T extends movable> void hitPuck(T[] strikers) {
+    public <T extends movable> void hitPuck(T[] strikers) {
         for (int i = 0; i < strikers.length; i++) {
             final float xdiff = strikers[i].getPosition().x() - puck.getPosition().x();
             final float ydiff = strikers[i].getPosition().y() - puck.getPosition().y();

@@ -1,13 +1,11 @@
 package se.chalmers.team15.game.model;
 
-import java.sql.Time;
 import java.util.Random;
-import java.util.concurrent.TimeUnit;
 
 public class Model {
-  private int MATCH_LENGTH = 5; // 3 min match length
+  private final int MATCH_LENGTH = 180; // 3 min match length
 
-  private final Physics physics = new Physics(rink, puck)
+  private final Physics physics = new Physics();
 
   private final Score score = new Score();
   private final Timer timer = new Timer(MATCH_LENGTH);
@@ -20,15 +18,15 @@ public class Model {
     players[1] = new Striker(new Position(200, 415));
     objs[0] = players[0];
     objs[1] = players[1];
-    objs[2] = puck;
+    objs[2] = physics.puck;
   }
 
   public Rink getRink() {
-    return rink;
+    return physics.rink;
   }
 
   public Puck getPuck() {
-    return puck;
+    return physics.puck;
   }
 
   public Score getScore() {
@@ -42,16 +40,6 @@ public class Model {
   public Striker getPlayer2() {
     return players[1];
   }
-
-  /*
-   * public void goalRight() {
-   * score.addPlayer1();
-   * }
-   * 
-   * public void goalLeft() {
-   * score.addPlayer2();
-   * }
-   */
 
   public Timer getTimer() {
     return timer;
@@ -70,21 +58,21 @@ public class Model {
     timer.update(dt);
 
     /* Movement */
-    Physics.moveObjects(objs, dt);
+    physics.moveObjects(objs, dt);
     addInputs();
 
     /* Wall collision */
-    Physics.wallCollision(objs);
+    physics.wallCollision(objs, players[0], players[1]);
 
     /* Check goals */
     checkGoals();
 
     /* Striker-Puck collision */
-    Physics.hitPuck(players); // Should be player, not objs, because you only need to check player-puck
+    physics.hitPuck(players); // Should be player, not objs, because you only need to check player-puck
                               // collision, not puck-puck collision
 
     /* Friction */
-    Physics.friction(objs);
+    physics.friction(objs);
   }
 
   private void addInputs() {
@@ -98,8 +86,8 @@ public class Model {
   }
 
   private void checkGoals() {
-    Rink.GoalSide goal = rink.checkGoal(
-        puck.getPosition()); // use getPuck().getPosition() if you have no `puck` field
+    Rink.GoalSide goal = physics.rink.checkGoal(
+        physics.puck.getPosition()); // use getPuck().getPosition() if you have no `puck` field
     if (goal == Rink.GoalSide.NONE)
       return;
 
@@ -108,28 +96,28 @@ public class Model {
     else
       score.addPlayer1(); // left player scored
 
-    puck.setPosition(new Position(rink.getCenterX(), rink.getCenterY()));
-    puck.setSpeed(0);
+    physics.puck.setPosition(new Position(physics.rink.getCenterX(), physics.rink.getCenterY()));
+    physics.puck.setSpeed(0);
   }
 
   public void startMatch() {
     /* Resets score */
     score.resetScore();
 
-    final float centerY = rink.getCenterY();
+    final float centerY = physics.rink.getCenterY();
 
     /* Resets puck */
-    puck.setPosition(new Position(rink.getCenterX(), centerY));
-    puck.setSpeed(0);
+    physics.puck.setPosition(new Position(physics.rink.getCenterX(), centerY));
+    physics.puck.setSpeed(0);
     // reset speed of strikers?
 
     /* Resets strikers with random pos */
     Random random = new Random();
     float y1 = centerY + random.nextInt(-50, 50);
     float y2 = centerY + random.nextInt(-50, 50);
-    float quarter = rink.getWidth() / 4f;
-    getPlayer1().setPosition(new Position(rink.getRight() - quarter, y1));
-    getPlayer2().setPosition(new Position(rink.getLeft() + quarter, y2));
+    float quarter = physics.rink.getWidth() / 4f;
+    getPlayer1().setPosition(new Position(physics.rink.getRight() - quarter, y1));
+    getPlayer2().setPosition(new Position(physics.rink.getLeft() + quarter, y2));
 
     /* Resets timer, and starts timer */
     timer.resetTimer();

@@ -16,6 +16,10 @@ public class Model {
 
   private final Striker[] players = new Striker[2];
   private final movable[] objs = new movable[players.length + 1]; // 1 is number of pucks
+  
+  private Position[] stationarycoords = new Position[4];
+  private float[] stationaryverticalwalls = new float[3];
+  private float[] stationaryhorizontalwalls = new float[2];
 
   public Model() {
     players[0] = new Striker(new Position(1400, 415));
@@ -23,6 +27,16 @@ public class Model {
     objs[0] = players[0];
     objs[1] = players[1];
     objs[2] = puck;
+    
+    stationarycoords[0] = new Position(100, 350);// left top goal corner
+    stationarycoords[1] = new Position(1700, 550);// left bottom goal corner
+    stationarycoords[2] = new Position(100, 350);// right top goal corner
+    stationarycoords[3] = new Position(1700, 550);// right bottom goal corner
+    stationaryverticalwalls[0] = 100;// leftwall
+    stationaryverticalwalls[1] = 900;// middlewall
+    stationaryverticalwalls[2] = 1700;// rightwall
+    stationaryhorizontalwalls[0] = 50;// topwall
+    stationaryhorizontalwalls[1] = 850;// bottomwall
   }
 
   public Rink getRink() {
@@ -117,103 +131,93 @@ public class Model {
     record Collisionpair(movable o1, movable o2, Position pos, Float xory, Collision collisiontype, double percentage){}
     PriorityQueue<Collisionpair> pqueue = new PriorityQueue<>(Comparator.comparingDouble(entry -> entry.percentage()));
     movable[] movingobjs = objs;
-    Position[] stationarycoords = new Position[4];
-    float[] stationaryverticalwalls = new float[3];
-    float[] stationaryhorizontalwalls = new float[2];
-    //change to real values
-    stationarycoords[0] = new Position(100, 350);//left top goal corner
-    stationarycoords[1] = new Position(1700, 550);//left bottom goal corner
-    stationarycoords[2] = new Position(100, 350);//right top goal corner
-    stationarycoords[3] = new Position(1700, 550);//right bottom goal corner
-    stationaryverticalwalls[0] = 100;//leftwall
-    stationaryverticalwalls[1] = 900;//middlewall
-    stationaryverticalwalls[2] = 1700;//rightwall
-    stationaryhorizontalwalls[0] = 50;//topwall
-    stationaryhorizontalwalls[1] = 850;//bottomwall
-    //
     double maxpercentage = 1;
     while(true) {
       for(int i = 0; i < movingobjs.length; i++){
-        for(int j = 0; j < movingobjs.length && i < j; i++){
-          //Vars
+        float x1 = movingobjs[i].getPosition().x();
+        float y1 = movingobjs[i].getPosition().y();
+        Direction v = movingobjs[i].getDirection();
+        float vx = v.x();
+        float vy = v.y();
+        float m = movingobjs[i].getSpeed();
+        float r = movingobjs[i].getRadius();
+        for (int u = 0; u < 1; u++){
+          int j = (i + 1) % movingobjs.length;
           Direction v2 = movingobjs[j].getDirection();
           float v2x = v2.x();
           float v2y = v2.y();
           float m2 = movingobjs[j].getSpeed();
-          Direction v = movingobjs[i].getDirection();
-          float vx = v.x();
-          float vy = v.y();
-          float m = movingobjs[i].getSpeed();
           float x3 = movingobjs[j].getPosition().x();
           float y3 = movingobjs[j].getPosition().y();
-          float x1 = movingobjs[i].getPosition().x();
-          float y1 = movingobjs[i].getPosition().y();
-          float r1 = movingobjs[i].getRadius();
           float r2 = movingobjs[j].getRadius();
-          //Calc
           double A = Math.pow((v2x*m2 - vx*m), 2) + Math.pow((v2y*m2 - vy*m), 2);
           double B = 2*(x3 - x1)*(v2x*m2 - vx*m) + 2*(y3 - y1)*(v2y*m2 - vy*m);
-          double C = Math.pow((x3 - x1), 2) + Math.pow((y3 - y1), 2) - Math.pow((r1 + r2), 2);
+          double C = Math.pow((x3 - x1), 2) + Math.pow((y3 - y1), 2) - Math.pow((r + r2), 2);
           double a1 = (-B + Math.sqrt(Math.pow(B, 2) - 4 * A * C)) / (2 * A);
           double a2 = (-B - Math.sqrt(Math.pow(B, 2) - 4 * A * C)) / (2 * A);
-          if (a1 <= maxpercentage && a1 >= 0) {
-            if (a2 <= maxpercentage && a2 >= 0)
-              pqueue.add(new Collisionpair(movingobjs[i], movingobjs[j], null, null, Collision.STATIONARY, a1 < a2 ? a1 : a2));
+          float a = 0;
+          if (a1 <= maxpercentage && a1 > 0) {
+            if (a2 <= maxpercentage && a2 > 0)
+              a = (float)(a1 < a2 ? a1 : a2);
             else
-              pqueue.add(new Collisionpair(movingobjs[i], movingobjs[j], null, null, Collision.STATIONARY, a1));
-          } else if (a2 <= maxpercentage && a2 >= 0)
-            pqueue.add(new Collisionpair(movingobjs[i], movingobjs[j], null, null, Collision.STATIONARY, a2));
+              a = (float)a1;
+          } 
+          else if (a2 <= maxpercentage && a2 > 0)
+            a = (float)a2;
+
+          if (a != 0){
+            pqueue.add(new Collisionpair(movingobjs[i], movingobjs[j], null, null, Collision.MOOVING, a));
+          }
         }
-        for(int j = 0; j < stationarycoords.length; i++){
-          //Vars
-          float x1 = movingobjs[i].getPosition().x();
-          float y1 = movingobjs[i].getPosition().y();
-          if(x1 > stationaryverticalwalls[0] && x1 < stationaryverticalwalls[2] && y1 > stationarycoords[0].y() && y1 < stationarycoords[1].y()){
-            Direction v = movingobjs[i].getDirection();
-            float vx = v.x();
-            float vy = v.y();
-            float m = movingobjs[i].getSpeed();
-            float x3 = stationarycoords[j].x();
-            float y3 = stationarycoords[j].y();
-            float r1 = movingobjs[i].getRadius();
-            //Calc
-            double A = Math.pow(m, 2) * (Math.pow(vx, 2) + Math.pow(vy, 2));
-            double B = -2 * m * (vx * (x3 - x1) + vy * (y3 - y1));
-            double C = Math.pow((x3 - x1), 2) + Math.pow((y3 - y1), 2) - Math.pow((r1), 2);
-            double a1 = (-B + Math.sqrt(Math.pow(B, 2) - 4 * A * C)) / (2 * A);
-            double a2 = (-B - Math.sqrt(Math.pow(B, 2) - 4 * A * C)) / (2 * A);
-            if (a1 <= maxpercentage && a1 >= 0){
-              if (a2 <= maxpercentage && a2 >= 0)
-                pqueue.add(new Collisionpair(movingobjs[i], null, stationarycoords[j], null, Collision.STATIONARY, a1 < a2 ? a1 : a2));
-              else
-                pqueue.add(new Collisionpair(movingobjs[i], null, stationarycoords[j], null, Collision.STATIONARY, a1));
+        for(int j = 0; j < stationarycoords.length/* && i == 2*/; j++){
+          float x3 = stationarycoords[j].x();
+          float y3 = stationarycoords[j].y();
+          double A = Math.pow(m, 2) * (Math.pow(vx, 2) + Math.pow(vy, 2));
+          double B = -2 * m * (vx * (x3 - x1) + vy * (y3 - y1));
+          double C = Math.pow((x3 - x1), 2) + Math.pow((y3 - y1), 2) - Math.pow((r), 2);
+          double a1 = (-B + Math.sqrt(Math.pow(B, 2) - 4 * A * C)) / (2 * A);
+          double a2 = (-B - Math.sqrt(Math.pow(B, 2) - 4 * A * C)) / (2 * A);
+          float a = 0;
+          if (a1 <= maxpercentage && a1 > 0){
+            if (a2 <= maxpercentage && a2 > 0)
+              a = (float)(a1 < a2 ? a1 : a2);
+            else
+              a = (float)a1;
+          }
+          else if (a2 <= maxpercentage && a2 > 0)
+            a = (float)a2;
+          
+          if (a != 0){
+            Position pos2 = movingobjs[i].getPosition().moveBy(new Direction(vx * m * a, vy * m * a), dt);
+            float x2 = pos2.x();
+            float y2 = pos2.y();
+            if (x2 > stationaryverticalwalls[0] && x2 < stationaryverticalwalls[2] && y2 > stationarycoords[0].y() && y2 < stationarycoords[1].y()){
+              pqueue.add(new Collisionpair(movingobjs[i], null, stationarycoords[j], null, Collision.STATIONARY, a));
             }
-            else if (a2 <= maxpercentage && a2 >= 0)
-              pqueue.add(new Collisionpair(movingobjs[i], null, stationarycoords[j], null, Collision.STATIONARY, a2));
           }
         }
-        for(int j = 0; j < stationaryverticalwalls.length && !(i == 2 && j == 1); i++){
-          float y1 = movingobjs[i].getPosition().x();
-          if (!(movingobjs[i].getClass() == Puck.class && y1 > stationarycoords[0].y() && y1 < stationarycoords[1].y())){
-            float m = movingobjs[i].getSpeed();
-            float vx = movingobjs[i].getDirection().x();
-            float r = movingobjs[i].getRadius();
-            float x1 = movingobjs[i].getPosition().x();
-            float wx = stationaryverticalwalls[j];
-            float a = (wx - x1 - r) / (vx * m);
-            if (a <= maxpercentage && a >= 0)
-              pqueue.add(new Collisionpair(movingobjs[i], null, null, stationaryverticalwalls[j], Collision.VERTWALL, a));
-          }
+        for(int j = 0; j < stationaryverticalwalls.length && !(i == 2 && j == 1); j++){
+          float wx = stationaryverticalwalls[j];
+          float a = 0;
+          if (vx > 0)
+            a = (wx - x1 - r) / (vx * m * dt);
+          else
+            a = (wx - x1 + r) / (vx * m * dt);
+
+          float y2 = movingobjs[i].getPosition().moveBy(new Direction(vx * m * a, movingobjs[i].getDirection().y() * m * a), dt).y();
+          if (a <= maxpercentage && a > 0 && !(movingobjs[i].getClass() == Puck.class && y2 > stationarycoords[0].y() && y2 < stationarycoords[1].y()))
+            pqueue.add(new Collisionpair(movingobjs[i], null, null, stationaryverticalwalls[j], Collision.VERTWALL, a));
         }
-        for(int j = 0; j < stationaryhorizontalwalls.length; i++){
-          float m = movingobjs[i].getSpeed();
-          float vy = movingobjs[i].getDirection().y();
-          float r = movingobjs[i].getRadius();
-          float y1 = movingobjs[i].getPosition().y();
+        for(int j = 0; j < stationaryhorizontalwalls.length; j++){
           float wy = stationaryhorizontalwalls[j];
-          float a = (wy - y1 - r) / (vy * m);
-          if (a <= maxpercentage && a >= 0)
-            pqueue.add(new Collisionpair(movingobjs[i], null, null, stationaryhorizontalwalls[j], Collision.VERTWALL, a));
+          float a = 0;
+          if (vy > 0)
+            a = (wy - y1 - r) / (vy * m * dt);
+          else
+            a = (wy - y1 + r) / (vy * m * dt);
+
+          if (a <= maxpercentage && a > 0)
+            pqueue.add(new Collisionpair(movingobjs[i], null, null, stationaryhorizontalwalls[j], Collision.HORIZWALL, a));
         }
       }
       if (pqueue.isEmpty())
@@ -224,16 +228,67 @@ public class Model {
       moveObjects(dt * a);
       switch(pair.collisiontype()){
         case MOOVING:
-          //Two moovers hitting
+          movable obj1 = pair.o1();
+          movable obj2 = pair.o2();
+          Position pos1 = obj1.getPosition();
+          Position pos2 = obj2.getPosition();
+          Direction V = obj1.getDirection();
+          Direction V2 = obj2.getDirection();
+          float M = obj1.getSpeed();
+          float M2 = obj2.getSpeed();
+          float mass = obj1.getWeight();
+          float mass2 = obj2.getWeight();
+
+          Direction vel = new Direction(V.x() * M, V.y() * M);
+          Direction vel2 = new Direction(V2.x() * M2, V2.y() * M2);
+
+          Direction newBaseVectorY = new Direction(pos2.x() - pos1.x(), pos2.y() - pos1.y());
+          newBaseVectorY.getMagnitudeAndNormalize();
+          Direction newBaseVectorX = new Direction(newBaseVectorY.y(), newBaseVectorY.x() * -1);
+
+          float xspeed = vel.x() * newBaseVectorX.x() + vel.y() * newBaseVectorX.y();
+          float yspeed = vel.x() * newBaseVectorY.x() + vel.y() * newBaseVectorY.y();
+
+          float x2speed = vel2.x() * newBaseVectorX.x() + vel2.y() * newBaseVectorX.y();
+          float y2speed = vel2.x() * newBaseVectorY.x() + vel2.y() * newBaseVectorY.y();
+
+          // (Vy, Vy2) = CALC(yspeed, y2speed, mass, mass2);
+          float Vy = (((mass - mass2) * yspeed) / (mass + mass2)) + ((2 * mass2 * y2speed) / (mass + mass2));
+          float Vy2 = ((2 * mass * yspeed) / (mass + mass2)) - (((mass - mass2) * y2speed) / (mass + mass2));
+          // Calc elastisk kollision
+
+          Direction baseVectorX = new Direction(1, 0);
+          Direction baseVectorY = new Direction(0, 1);
+
+          float x = xspeed * baseVectorX.x() + Vy * baseVectorX.y();
+          float y = xspeed * baseVectorY.x() + Vy * baseVectorY.y();
+          Direction newVelocity = new Direction(x, y);
+          float newSpeed = newVelocity.getMagnitudeAndNormalize();
+
+          float x2 = x2speed * baseVectorX.x() + Vy2 * baseVectorX.y();
+          float y2 = x2speed * baseVectorY.x() + Vy2 * baseVectorY.y();
+          Direction newVelocity2 = new Direction(x2, y2);
+          float newSpeed2 = newVelocity2.getMagnitudeAndNormalize();
+
+          obj1.setDirection(newVelocity);
+          obj2.setDirection(newVelocity2);
+          obj1.setSpeed(newSpeed);
+          obj2.setSpeed(newSpeed2);
           break;
         case STATIONARY:
           //moover hitting corner
           break;
         case VERTWALL:
-          //moover hitting vertical wall
+          if (pair.o1().getPosition().x() < pair.xory())
+            pair.o1().setDirection(new Direction(Math.abs(pair.o1.getDirection().x()) * -1, pair.o1.getDirection().y()));
+          else
+            pair.o1().setDirection(new Direction(Math.abs(pair.o1.getDirection().x()), pair.o1.getDirection().y()));
           break;
         case HORIZWALL:
-          //moover hitting horizontal wall
+          if (pair.o1().getPosition().y() < pair.xory())
+            pair.o1().setDirection(new Direction(pair.o1.getDirection().x(), Math.abs(pair.o1.getDirection().y()) * -1));
+          else
+            pair.o1().setDirection(new Direction(pair.o1.getDirection().x(), Math.abs(pair.o1.getDirection().y())));
           break;
       }
     }
@@ -260,8 +315,7 @@ public class Model {
         objects[i].setPosition(new Position(x, topwall + radius));
       }
       else if (y >= bottomwall - radius) {
-        objects[i].setDirection(new Direction(dirX, Math.abs(dirY) * -1));
-        objects[i].setPosition(new Position(x, bottomwall - radius));
+        
       }
 
       if (x <= leftwall + radius && !((y < 450 + goalsize / 2 && y > 450 - goalsize / 2) && objects[i].getClass() == Puck.class)) {

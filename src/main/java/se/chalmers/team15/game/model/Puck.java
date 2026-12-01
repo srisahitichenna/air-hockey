@@ -1,6 +1,5 @@
 package se.chalmers.team15.game.model;
 
-/*hi  */
 public class Puck implements movable {
   // Variables
   private Position position;

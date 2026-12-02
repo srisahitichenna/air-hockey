@@ -22,7 +22,6 @@ public class Rink {
     this.cornerRadius = cornerRadius;
   }
 
-
   public float getWidth() {
     return width;
   }
@@ -69,5 +68,16 @@ public class Rink {
     if (puck.x() <= getLeft()) return GoalSide.LEFT;
     if (puck.x() >= getRight()) return GoalSide.RIGHT;
     return GoalSide.NONE;
+  }
+
+  public void checkGoals(Puck puck, Score score) {
+    GoalSide goal = checkGoal(puck.getPosition());
+    if (goal == GoalSide.NONE) return;
+
+    if (goal == GoalSide.LEFT) score.addPlayer2(); // right player scored
+    else score.addPlayer1(); // left player scored
+
+    puck.setPosition(new Position(getCenterX(), getCenterY()));
+    puck.setSpeed(0);
   }
 }

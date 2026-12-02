@@ -202,7 +202,9 @@ public class Model {
             }
           }
         }
-        for(int j = 0; j < stationaryverticalwalls.length && !(i == 2 && j == 1); j++){
+        for(int j = 0; j < stationaryverticalwalls.length; j++){
+          if (i == 2 && j == 1)
+            continue;
           float wx = stationaryverticalwalls[j];
           float a = 0;
           if (vx > 0)

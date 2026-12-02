@@ -256,7 +256,7 @@ public class Physics {
             if (objs[i].getSpeed() > maxSpeed)
                 objs[i].setSpeed(maxSpeed);
             else
-                objs[i].setSpeed(objs[i].getSpeed() * frictionsCoefficient * objs[i].getWeight());
+                objs[i].setSpeed(objs[i].getSpeed() * frictionCoefficient * objs[i].getWeight());
         }
     }
 }

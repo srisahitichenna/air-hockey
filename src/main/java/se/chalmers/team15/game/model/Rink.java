@@ -62,22 +62,28 @@ public class Rink {
     return y + height / 2f;
   }
 
-  public GoalSide checkGoal(Position puck) {
-    if (Math.abs(puck.y() - getCenterY()) >= GOAL_HALF_HEIGHT) return GoalSide.NONE;
+  public GoalSide checkGoal(Vector puck) {
+    if (Math.abs(puck.y() - getCenterY()) >= GOAL_HALF_HEIGHT)
+      return GoalSide.NONE;
 
-    if (puck.x() <= getLeft()) return GoalSide.LEFT;
-    if (puck.x() >= getRight()) return GoalSide.RIGHT;
+    if (puck.x() <= getLeft())
+      return GoalSide.LEFT;
+    if (puck.x() >= getRight())
+      return GoalSide.RIGHT;
     return GoalSide.NONE;
   }
 
   public void checkGoals(Puck puck, Score score) {
     GoalSide goal = checkGoal(puck.getPosition());
-    if (goal == GoalSide.NONE) return;
+    if (goal == GoalSide.NONE)
+      return;
 
-    if (goal == GoalSide.LEFT) score.addPlayer2(); // right player scored
-    else score.addPlayer1(); // left player scored
+    if (goal == GoalSide.LEFT)
+      score.addPlayer2(); // right player scored
+    else
+      score.addPlayer1(); // left player scored
 
-    puck.setPosition(new Position(getCenterX(), getCenterY()));
+    puck.setPosition(new Vector(getCenterX(), getCenterY()));
     puck.setSpeed(0);
   }
 }

@@ -1,12 +1,26 @@
 package se.chalmers.team15.game.model;
 
-public class Direction {
+public class Vector {
     private float x;
     private float y;
 
-    public Direction(float x, float y) {
+
+    public Vector(float x, float y) {
         this.x = x;
         this.y = y;
+    }
+
+    public float x() {
+        return this.x;
+    }
+
+    public float y() {
+        return this.y;
+    }
+
+    /** In pixels, measured from the top-left corner of the window. */
+    public Vector moveBy(Vector velocity, float dt) {
+        return new Vector(x + velocity.x() * dt, y + velocity.y() * dt);
     }
 
     public float getMagnitudeAndNormalize() {
@@ -17,13 +31,5 @@ public class Direction {
         this.x = x / magnitude;
         this.y = y / magnitude;
         return magnitude;
-    }
-
-    public float x() {
-        return this.x;
-    }
-
-    public float y() {
-        return this.y;
     }
 }

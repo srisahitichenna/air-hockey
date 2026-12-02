@@ -1,22 +1,24 @@
 package se.chalmers.team15.game.model;
 
+import javax.swing.text.Position;
+
 public class Striker implements movable {
-  private Position position;
-  private Direction direction = new Direction(0, 0);
+  private Vector position;
+  private Vector direction = new Vector(0, 0);
   private float speed = 0;
   private float weight = 1;
 
   private static final float RADIUS = 50;
 
-  public Striker(Position position) {
+  public Striker(Vector position) {
     this.position = position;
   }
 
-  public void setPosition(Position position) {
+  public void setPosition(Vector position) {
     this.position = position;
   }
 
-  public void setDirection(Direction direction) {
+  public void setDirection(Vector direction) {
     this.direction = direction;
   }
 
@@ -28,8 +30,12 @@ public class Striker implements movable {
     speed = newSpeed;
   }
 
-  public Position getPosition() {
+  public Vector getPosition() {
     return position;
+  }
+
+  public Vector getDirection() {
+    return direction;
   }
 
   public float getWeight() {
@@ -42,9 +48,5 @@ public class Striker implements movable {
 
   public float getRadius() {
     return RADIUS;
-  }
-
-  public Direction getDirection() {
-    return direction;
   }
 }

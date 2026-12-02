@@ -1,4 +1,5 @@
 package se.chalmers.team15.game.model;
+
 import java.util.Random;
 
 public class Model {
@@ -11,8 +12,8 @@ public class Model {
   private final Striker[] players = new Striker[2];
 
   public Model() {
-    players[0] = new Striker(new Position(1400, 415));
-    players[1] = new Striker(new Position(200, 415));
+    players[0] = new Striker(new Vector(1400, 415));
+    players[1] = new Striker(new Vector(200, 415));
     physics = new Physics(this);
   }
 
@@ -44,10 +45,10 @@ public class Model {
     return timer;
   }
 
-  private Direction[] inputs = new Direction[2];
+  private Vector[] inputs = new Vector[2];
 
   public void setInput(float xVelocity, float yVelocity, int strikernr) {
-    this.inputs[strikernr] = new Direction(xVelocity, yVelocity);
+    this.inputs[strikernr] = new Vector(xVelocity, yVelocity);
   }
 
   /** Advances the simulation by {@code dt} seconds. */
@@ -56,7 +57,7 @@ public class Model {
     timer.update(dt);
     /* Inputs */
     addInputs();
-    /* Physics*/
+    /* Physics */
     physics.accurateCollisionsAndMovementWithFriction(dt);
     /* Check goals */
     physics.rink.checkGoals(physics.puck, score);
@@ -67,7 +68,7 @@ public class Model {
       float dirX = players[i].getDirection().x();
       float dirY = players[i].getDirection().y();
       float speed = players[i].getSpeed();
-      Direction velocity = new Direction(dirX * speed + inputs[i].x(), dirY * speed + inputs[i].y());
+      Vector velocity = new Vector(dirX * speed + inputs[i].x(), dirY * speed + inputs[i].y());
       players[i].setSpeed(velocity.getMagnitudeAndNormalize());
       players[i].setDirection(velocity);
     }
@@ -80,7 +81,7 @@ public class Model {
     final float centerY = physics.rink.getCenterY();
 
     /* Resets puck */
-    physics.puck.setPosition(new Position(physics.rink.getCenterX(), centerY));
+    physics.puck.setPosition(new Vector(physics.rink.getCenterX(), centerY));
     physics.puck.setSpeed(0);
     // reset speed of strikers?
 
@@ -89,12 +90,12 @@ public class Model {
     float y1 = centerY + random.nextInt(-50, 50);
     float y2 = centerY + random.nextInt(-50, 50);
     float quarter = physics.rink.getWidth() / 4f;
-    getPlayer1().setPosition(new Position(physics.rink.getRight() - quarter, y1));
-    getPlayer2().setPosition(new Position(physics.rink.getLeft() + quarter, y2));
+    getPlayer1().setPosition(new Vector(physics.rink.getRight() - quarter, y1));
+    getPlayer2().setPosition(new Vector(physics.rink.getLeft() + quarter, y2));
 
     /* Resets timer, and starts timer */
     timer.resetTimer();
     timer.startTimer();
   }
-  
+
 }

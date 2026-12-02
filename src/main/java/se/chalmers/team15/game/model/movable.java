@@ -1,15 +1,15 @@
 package se.chalmers.team15.game.model;
 
-public interface movable {
+public interface Movable {
 
   // Getters
-  public Position getPosition();
+  public Vector getPosition();
 
-  public void setPosition(Position position);
+  public void setPosition(Vector position);
 
-  public Direction getDirection();
+  public Vector getDirection();
 
-  public void setDirection(Direction direction);
+  public void setDirection(Vector direction);
 
   public float getRadius();
 

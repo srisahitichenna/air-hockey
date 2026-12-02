@@ -1,34 +1,33 @@
 package se.chalmers.team15.game.model;
 
-/*hi  */
-public class Puck implements movable {
+public class Puck implements Movable {
   // Variables
-  private Position position;
-  private Direction direction = new Direction(0, 0);
+  private Vector position;
+  private Vector direction = new Vector(0, 0);
   private float speed = 0;
-  private float weight = 1.007f;
+  private float weight = 0.997f;
 
   private static final float RADIUS = 30;
 
   // Making the puck
   public Puck(float xPos, float yPos) {
-    this.position = new Position(xPos, yPos);
+    this.position = new Vector(xPos, yPos);
   }
 
   // Getters
-  public Position getPosition() {
+  public Vector getPosition() {
     return position;
   }
 
-  public void setPosition(Position position) {
+  public void setPosition(Vector position) {
     this.position = position;
   }
 
-  public Direction getDirection() {
+  public Vector getDirection() {
     return direction;
   }
 
-  public void setDirection(Direction direction) {
+  public void setDirection(Vector direction) {
     this.direction = direction;
   }
 

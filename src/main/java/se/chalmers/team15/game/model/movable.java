@@ -1,6 +1,6 @@
 package se.chalmers.team15.game.model;
 
-public interface movable {
+public interface Movable {
 
   // Getters
   public Vector getPosition();

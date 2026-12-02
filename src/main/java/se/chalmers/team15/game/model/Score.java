@@ -24,4 +24,13 @@ public class Score {
   public int getPlayer2Score() {
     return player2Score;
   }
+
+  public Winner getWinner() {
+    if (getPlayer1Score() == getPlayer2Score()) {
+      return Winner.DRAW;
+    } else if (getPlayer1Score() > getPlayer2Score()) {
+      return Winner.PLAYER1;
+    }
+    return Winner.PLAYER2;
+  }
 }

@@ -22,7 +22,7 @@ public class WinnerView {
   }
 
   public void drawWinner(Model model) {
-    String text = switch (model.getWinner()) {
+    String text = switch (model.getScore().getWinner()) {
       case PLAYER1 -> "PLAYER 1 WINS!";
       case PLAYER2 -> "PLAYER 2 WINS!";
       case DRAW -> "IT'S A DRAW!";

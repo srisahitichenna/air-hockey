@@ -163,7 +163,7 @@ public class Model {
               double discriminant = Math.pow(B, 2) - 4 * A * C;
               if (discriminant >= 0){
                 double fraction = (-B - Math.sqrt(discriminant)) / (2 * A);
-                if (fraction <= 1 && fraction >= 0)
+                if (fraction <= maxpercentage && fraction >= 0)
                   a = fraction;
               }
             }
@@ -172,7 +172,7 @@ public class Model {
             pqueue.add(new Collisionpair(movingobjs[i], movingobjs[j], null, null, Collision.MOOVING, a));
           }
         }
-        for(int j = 0; j < stationarycoords.length /*&& i == 2*/; j++){//FEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEL
+        for(int j = 0; j < stationarycoords.length && i == 2; j++){
           float x3 = stationarycoords[j].x();
           float y3 = stationarycoords[j].y();
           double C = Math.pow((x3 - x1), 2) + Math.pow((y3 - y1), 2) - Math.pow((r), 2);
@@ -188,7 +188,7 @@ public class Model {
               double discriminant = Math.pow(B, 2) - 4 * A * C;
               if (discriminant >= 0) {
                 double fraction = (-B - Math.sqrt(discriminant)) / (2 * A);
-                if (fraction <= 1 && fraction >= 0)
+                if (fraction <= maxpercentage && fraction >= 0)
                   a = fraction;
               }
             }
@@ -211,7 +211,7 @@ public class Model {
             a = (wx - x1 + r) / (vx * m * dt);
 
           float y2 = movingobjs[i].getPosition().moveBy(new Direction(vx * m * a, movingobjs[i].getDirection().y() * m * a), dt).y();
-          if (a <= maxpercentage && a > 0 && !(movingobjs[i].getClass() == Striker.class && y2 > stationarycoords[0].y() && y2 < stationarycoords[1].y()))//FEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEL
+          if (a <= maxpercentage && a > 0 && !(movingobjs[i].getClass() == Puck.class && y2 > stationarycoords[0].y() && y2 < stationarycoords[1].y()))
             pqueue.add(new Collisionpair(movingobjs[i], null, null, stationaryverticalwalls[j], Collision.VERTWALL, a));
         }
         for(int j = 0; j < stationaryhorizontalwalls.length; j++){
@@ -229,6 +229,7 @@ public class Model {
       if (pqueue.isEmpty())
         break;
       Collisionpair pair = pqueue.remove();
+      pqueue.clear();
       double a = pair.percentage();
       maxpercentage -= a;
       moveObjects(dt * a);

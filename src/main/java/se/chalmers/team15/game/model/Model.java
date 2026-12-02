@@ -29,8 +29,8 @@ public class Model {
     objs[2] = puck;
     
     stationarycoords[0] = new Position(100, 350);// left top goal corner
-    stationarycoords[1] = new Position(1700, 550);// left bottom goal corner
-    stationarycoords[2] = new Position(100, 350);// right top goal corner
+    stationarycoords[1] = new Position(100, 550);// left bottom goal corner
+    stationarycoords[2] = new Position(1700, 350);// right top goal corner
     stationarycoords[3] = new Position(1700, 550);// right bottom goal corner
     stationaryverticalwalls[0] = 100;// leftwall
     stationaryverticalwalls[1] = 900;// middlewall
@@ -236,7 +236,7 @@ public class Model {
       maxpercentage -= a;
       moveObjects(dt * a);
       switch(pair.collisiontype()){
-        case MOOVING:
+        case MOOVING:{
           movable obj1 = pair.o1();
           movable obj2 = pair.o2();
           Position pos1 = obj1.getPosition();
@@ -247,44 +247,52 @@ public class Model {
           float M2 = obj2.getSpeed();
           float mass = obj1.getWeight();
           float mass2 = obj2.getWeight();
-
           Direction vel = new Direction(V.x() * M, V.y() * M);
           Direction vel2 = new Direction(V2.x() * M2, V2.y() * M2);
-
           Direction newBaseVectorY = new Direction(pos2.x() - pos1.x(), pos2.y() - pos1.y());
           newBaseVectorY.getMagnitudeAndNormalize();
           Direction newBaseVectorX = new Direction(newBaseVectorY.y(), newBaseVectorY.x() * -1);
-
           float xspeed = vel.x() * newBaseVectorX.x() + vel.y() * newBaseVectorX.y();
           float yspeed = vel.x() * newBaseVectorY.x() + vel.y() * newBaseVectorY.y();
-
           float x2speed = vel2.x() * newBaseVectorX.x() + vel2.y() * newBaseVectorX.y();
           float y2speed = vel2.x() * newBaseVectorY.x() + vel2.y() * newBaseVectorY.y();
-
-          // (Vy, Vy2) = CALC(yspeed, y2speed, mass, mass2);
           float Vy = (((mass - mass2) * yspeed) / (mass + mass2)) + ((2 * mass2 * y2speed) / (mass + mass2));
           float Vy2 = ((2 * mass * yspeed) / (mass + mass2)) - (((mass - mass2) * y2speed) / (mass + mass2));
-          // Calc elastisk kollision
-
           float x = xspeed * newBaseVectorX.x() + Vy * newBaseVectorY.x();
           float y = xspeed * newBaseVectorX.y() + Vy * newBaseVectorY.y();
           Direction newVelocity = new Direction(x, y);
           float newSpeed = newVelocity.getMagnitudeAndNormalize();
-
           float x2 = x2speed * newBaseVectorX.x() + Vy2 * newBaseVectorY.x();
           float y2 = x2speed * newBaseVectorX.y() + Vy2 * newBaseVectorY.y();
           Direction newVelocity2 = new Direction(x2, y2);
           float newSpeed2 = newVelocity2.getMagnitudeAndNormalize();
-
           obj1.setDirection(newVelocity);
           obj2.setDirection(newVelocity2);
           obj1.setSpeed(newSpeed);
           obj2.setSpeed(newSpeed2);
           break;
-        case STATIONARY:
-          //moover hitting corner
-          pair.o1().setDirection(new Direction(pair.o1.getDirection().x() * -1, pair.o1.getDirection().y() * -1));
+        }
+        case STATIONARY:{
+          movable obj1 = pair.o1();
+          Position pos1 = obj1.getPosition();
+          Position pos2 = pair.pos;
+          Direction V = obj1.getDirection();
+          float M = obj1.getSpeed();
+          Direction vel = new Direction(V.x() * M, V.y() * M);
+          Direction newBaseVectorY = new Direction(pos2.x() - pos1.x(), pos2.y() - pos1.y());
+          newBaseVectorY.getMagnitudeAndNormalize();
+          Direction newBaseVectorX = new Direction(newBaseVectorY.y(), newBaseVectorY.x() * -1);
+          float xspeed = vel.x() * newBaseVectorX.x() + vel.y() * newBaseVectorX.y();
+          float yspeed = vel.x() * newBaseVectorY.x() + vel.y() * newBaseVectorY.y();
+          float Vy = -yspeed;
+          float x = xspeed * newBaseVectorX.x() + Vy * newBaseVectorY.x();
+          float y = xspeed * newBaseVectorX.y() + Vy * newBaseVectorY.y();
+          Direction newVelocity = new Direction(x, y);
+          float newSpeed = newVelocity.getMagnitudeAndNormalize();
+          obj1.setDirection(newVelocity);
+          obj1.setSpeed(newSpeed);
           break;
+        }
         case VERTWALL:
           if (pair.o1().getPosition().x() < pair.xory())
             pair.o1().setDirection(new Direction(Math.abs(pair.o1.getDirection().x()) * -1, pair.o1.getDirection().y()));

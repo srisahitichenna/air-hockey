@@ -5,12 +5,11 @@ import java.util.PriorityQueue;
 import java.util.Random;
 
 public class Model {
+  private final int MATCH_LENGTH = 180; // 3 min match length
 
-  private int MATCH_LENGTH = 180; // 3 min match length
   private float Friktionskoefficient = 0.99f;
+  private final Physics physics = new Physics();
 
-  private final Rink rink = new Rink(1600, 800, 80);
-  private final Puck puck = new Puck(900, 450);
   private final Score score = new Score();
   private final Timer timer = new Timer(MATCH_LENGTH);
 
@@ -26,8 +25,7 @@ public class Model {
     players[1] = new Striker(new Position(200, 415));
     objs[0] = players[0];
     objs[1] = players[1];
-    objs[2] = puck;
-    
+    objs[2] = physics.puck;
     stationarycoords[0] = new Position(100, 350);// left top goal corner
     stationarycoords[1] = new Position(100, 550);// left bottom goal corner
     stationarycoords[2] = new Position(1700, 350);// right top goal corner
@@ -40,11 +38,11 @@ public class Model {
   }
 
   public Rink getRink() {
-    return rink;
+    return physics.rink;
   }
 
   public Puck getPuck() {
-    return puck;
+    return physics.puck;
   }
 
   public Score getScore() {
@@ -59,14 +57,6 @@ public class Model {
     return players[1];
   }
 
-  public void goalRight() {
-    score.addPlayer1();
-  }
-
-  public void goalLeft() {
-    score.addPlayer2();
-  }
-
   public Timer getTimer() {
     return timer;
   }
@@ -78,30 +68,27 @@ public class Model {
   }
 
   /** Advances the simulation by {@code dt} seconds. */
-  public void update(
-      float dt) { // move -> input -> collision? -> speed&direction // speed&direction kan
-    // bestämmas för nästa frame och visas
+  public void update(float dt) {
 
     /* Timer */
     timer.update(dt);
-    if (timer.isFinished()) {
-      // stop puck and players
-      // announce winner
-      return;
-    }
 
     /* Movement */
-    //moveObjects(objs, dt);
+    //physics.moveObjects(objs, dt);
     addInputs();
     accurateCollisionsAndMovementWithFriction(dt);
     /* Wall collision */
-    //wallCollision(objs);
-
+    //physics.wallCollision(objs, players[0], players[1]);
+  
+    /* Check goals */
+    checkGoals();
+    
     /* Striker-Puck collision */
-    //hitPuck(objs);
+    //physics.hitPuck(players); // Should be player, not objs, because you only need to check player-puck
+                              // collision, not puck-puck collision
 
     /* Friction */
-    //friction(objs);
+    //physics.friction(objs);
 
     // put small invisible "striker" on all sharp corners to bounce against
   }
@@ -376,23 +363,39 @@ public class Model {
     for (int i = 0; i < objs.length; i++) {
       objs[i].setSpeed(objs[i].getSpeed() * Friktionskoefficient);
     }
+  private void checkGoals() {
+    Rink.GoalSide goal = physics.rink.checkGoal(
+        physics.puck.getPosition()); // use getPuck().getPosition() if you have no `puck` field
+    if (goal == Rink.GoalSide.NONE)
+      return;
+
+    if (goal == Rink.GoalSide.LEFT)
+      score.addPlayer2(); // right player scored
+    else
+      score.addPlayer1(); // left player scored
+
+    physics.puck.setPosition(new Position(physics.rink.getCenterX(), physics.rink.getCenterY()));
+    physics.puck.setSpeed(0);
   }
 
-  public <T extends movable> void startMatch() {
+  public void startMatch() {
     /* Resets score */
     score.resetScore();
 
+    final float centerY = physics.rink.getCenterY();
+
     /* Resets puck */
-    puck.setPosition(new Position(900, 450));
+    physics.puck.setPosition(new Position(physics.rink.getCenterX(), centerY));
+    physics.puck.setSpeed(0);
+    // reset speed of strikers?
 
     /* Resets strikers with random pos */
     Random random = new Random();
-    int Player1Pos;
-    int Player2Pos;
-    Player1Pos = random.nextInt(400, 500);
-    Player2Pos = random.nextInt(400, 500);
-    getPlayer1().setPosition(new Position(1350, 450));
-    getPlayer2().setPosition(new Position(450, 450));
+    float y1 = centerY + random.nextInt(-50, 50);
+    float y2 = centerY + random.nextInt(-50, 50);
+    float quarter = physics.rink.getWidth() / 4f;
+    getPlayer1().setPosition(new Position(physics.rink.getRight() - quarter, y1));
+    getPlayer2().setPosition(new Position(physics.rink.getLeft() + quarter, y2));
 
     /* Resets timer, and starts timer */
     timer.resetTimer();
@@ -400,9 +403,9 @@ public class Model {
   }
 
   public Winner getWinner() {
-    if ((int) score.getPlayer1Score() == (int) score.getPlayer2Score()) {
+    if (score.getPlayer1Score() == score.getPlayer2Score()) {
       return Winner.DRAW;
-    } else if ((int) score.getPlayer1Score() > (int) score.getPlayer2Score()) {
+    } else if (score.getPlayer1Score() > score.getPlayer2Score()) {
       return Winner.PLAYER1;
     }
     return Winner.PLAYER2;

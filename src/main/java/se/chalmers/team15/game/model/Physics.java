@@ -4,8 +4,7 @@ import java.util.Comparator;
 import java.util.PriorityQueue;
 
 public class Physics {
-    private Model model;
-    private final float frictionsCoefficient = 0.997f;
+    private final float frictionCoefficient = 0.997f;
     private final float maxSpeed = 1000f;
 
     public final Rink rink = new Rink(100, 50, 1600, 800, 80);
@@ -17,7 +16,6 @@ public class Physics {
     private float[] stationaryHorizontalWalls = new float[2];
 
     public Physics(Model model) {
-        this.model = model;
 
         objs = new Movable[model.getPlayers().length + 1]; // 1 is number of pucks
         objs[0] = model.getPlayers()[0];

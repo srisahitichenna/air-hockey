@@ -141,8 +141,7 @@ public class Model {
         float vy = v.y();
         float m = movingobjs[i].getSpeed();
         float r = movingobjs[i].getRadius();
-        for (int u = 0; u < 1; u++){
-          int j = (i + 1) % movingobjs.length;
+        for (int j = i + 1; j < movingobjs.length; j++){
           Direction v2 = movingobjs[j].getDirection();
           float v2x = v2.x();
           float v2y = v2.y();
@@ -150,45 +149,52 @@ public class Model {
           float x3 = movingobjs[j].getPosition().x();
           float y3 = movingobjs[j].getPosition().y();
           float r2 = movingobjs[j].getRadius();
-          double A = Math.pow((v2x*m2*dt - vx*m * dt), 2) + Math.pow((v2y*m2 * dt - vy*m * dt), 2);
-          double B = 2*(x3 - x1)*(v2x*m2 * dt - vx*m * dt) + 2*(y3 - y1)*(v2y*m2 * dt - vy*m * dt);
           double C = Math.pow((x3 - x1), 2) + Math.pow((y3 - y1), 2) - Math.pow((r + r2), 2);
-          double a1 = (-B + Math.sqrt(Math.pow(B, 2) - 4 * A * C)) / (2 * A);
-          double a2 = (-B - Math.sqrt(Math.pow(B, 2) - 4 * A * C)) / (2 * A);
-          float a = 0;
-          if (a1 <= maxpercentage && a1 > 0) {
-            if (a2 <= maxpercentage && a2 > 0)
-              a = (float)(a1 < a2 ? a1 : a2);
-            else
-              a = (float)a1;
-          } 
-          else if (a2 <= maxpercentage && a2 > 0)
-            a = (float)a2;
-
-          if (a != 0){
+          double approaching = (x3 - x1) * (v2x * m2 - vx * m) + (y3 - y1) * (v2y * m2 - vy * m);
+          double a = -1;
+          if (C <= 0){
+            if (approaching < 0)
+              a = 0;
+          }
+          else{
+            double A = Math.pow((v2x * m2 * dt - vx * m * dt), 2) + Math.pow((v2y * m2 * dt - vy * m * dt), 2);
+            if (A != 0){
+              double B = 2 * (x3 - x1) * (v2x * m2 * dt - vx * m * dt) + 2 * (y3 - y1) * (v2y * m2 * dt - vy * m * dt);
+              double discriminant = Math.pow(B, 2) - 4 * A * C;
+              if (discriminant >= 0){
+                double fraction = (-B - Math.sqrt(discriminant)) / (2 * A);
+                if (fraction <= 1 && fraction >= 0)
+                  a = fraction;
+              }
+            }
+          }
+          if (a >= 0){
             pqueue.add(new Collisionpair(movingobjs[i], movingobjs[j], null, null, Collision.MOOVING, a));
           }
         }
-        for(int j = 0; j < stationarycoords.length && i == 2; j++){
+        for(int j = 0; j < stationarycoords.length /*&& i == 2*/; j++){//FEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEL
           float x3 = stationarycoords[j].x();
           float y3 = stationarycoords[j].y();
-          double A = Math.pow(m * dt, 2) * (Math.pow(vx, 2) + Math.pow(vy, 2));
-          double B = -2 * m * dt * (vx * (x3 - x1) + vy * (y3 - y1));
           double C = Math.pow((x3 - x1), 2) + Math.pow((y3 - y1), 2) - Math.pow((r), 2);
-          double a1 = (-B + Math.sqrt(Math.pow(B, 2) - 4 * A * C)) / (2 * A);
-          double a2 = (-B - Math.sqrt(Math.pow(B, 2) - 4 * A * C)) / (2 * A);
-          float a = 0;
-          if (a1 <= maxpercentage && a1 > 0){
-            if (a2 <= maxpercentage && a2 > 0)
-              a = (float)(a1 < a2 ? a1 : a2);
-            else
-              a = (float)a1;
+          double approaching = (x3 - x1) * (-vx * m) + (y3 - y1) * (-vy * m);
+          double a = -1;
+          if (C <= 0) {
+            if (approaching < 0)
+              a = 0;
+          } else {
+            double A = Math.pow(m * dt, 2) * (Math.pow(vx, 2) + Math.pow(vy, 2));
+            if (A != 0) {
+              double B = -2 * m * dt * (vx * (x3 - x1) + vy * (y3 - y1));
+              double discriminant = Math.pow(B, 2) - 4 * A * C;
+              if (discriminant >= 0) {
+                double fraction = (-B - Math.sqrt(discriminant)) / (2 * A);
+                if (fraction <= 1 && fraction >= 0)
+                  a = fraction;
+              }
+            }
           }
-          else if (a2 <= maxpercentage && a2 > 0)
-            a = (float)a2;
-          
-          if (a != 0){
-            Position pos2 = movingobjs[i].getPosition().moveBy(new Direction(vx * m * a, vy * m * a), dt);
+          if (a >= 0){
+            Position pos2 = movingobjs[i].getPosition().moveBy(new Direction((float)(vx * m * a), (float)(vy * m * a)), dt);
             float x2 = pos2.x();
             float y2 = pos2.y();
             if (x2 > stationaryverticalwalls[0] && x2 < stationaryverticalwalls[2] && y2 > stationarycoords[0].y() && y2 < stationarycoords[1].y()){
@@ -205,7 +211,7 @@ public class Model {
             a = (wx - x1 + r) / (vx * m * dt);
 
           float y2 = movingobjs[i].getPosition().moveBy(new Direction(vx * m * a, movingobjs[i].getDirection().y() * m * a), dt).y();
-          if (a <= maxpercentage && a > 0 && !(movingobjs[i].getClass() == Puck.class && y2 > stationarycoords[0].y() && y2 < stationarycoords[1].y()))
+          if (a <= maxpercentage && a > 0 && !(movingobjs[i].getClass() == Striker.class && y2 > stationarycoords[0].y() && y2 < stationarycoords[1].y()))//FEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEL
             pqueue.add(new Collisionpair(movingobjs[i], null, null, stationaryverticalwalls[j], Collision.VERTWALL, a));
         }
         for(int j = 0; j < stationaryhorizontalwalls.length; j++){
@@ -274,6 +280,7 @@ public class Model {
           break;
         case STATIONARY:
           //moover hitting corner
+          pair.o1().setDirection(new Direction(pair.o1.getDirection().x() * -1, pair.o1.getDirection().y() * -1));
           break;
         case VERTWALL:
           if (pair.o1().getPosition().x() < pair.xory())

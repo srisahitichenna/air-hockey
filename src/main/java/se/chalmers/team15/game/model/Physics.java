@@ -3,10 +3,8 @@ package se.chalmers.team15.game.model;
 import java.util.Comparator;
 import java.util.PriorityQueue;
 
-import javax.swing.text.Position;
 
 public class Physics {
-    private Model model;
     private final float Friktionskoefficient = 0.997f;
     private final float maxSpeed = 1000f;
 
@@ -19,7 +17,6 @@ public class Physics {
     private float[] stationaryhorizontalwalls = new float[2];
 
     public Physics(Model model) {
-        this.model = model;
 
         objs = new movable[model.getPlayers().length + 1]; // 1 is number of pucks
         objs[0] = model.getPlayers()[0];

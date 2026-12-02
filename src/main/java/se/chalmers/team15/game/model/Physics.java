@@ -7,7 +7,8 @@ import javax.swing.text.Position;
 
 public class Physics {
     private Model model;
-    private float Friktionskoefficient = 0.997f;
+    private final float Friktionskoefficient = 0.997f;
+    private final float maxSpeed = 1000f;
 
     public final Rink rink = new Rink(100, 50, 1600, 800, 80);
     public final Puck puck = new Puck(900, rink.getCenterY());
@@ -265,10 +266,13 @@ public class Physics {
         moveObjects(dt * maxpercentage);
         friction();
     }
-
+    
     private void friction() {
         for (int i = 0; i < objs.length; i++) {
-            objs[i].setSpeed(objs[i].getSpeed() * Friktionskoefficient * objs[i].getWeight());
+            if (objs[i].getSpeed() > maxSpeed)
+                objs[i].setSpeed(maxSpeed);
+            else
+                objs[i].setSpeed(objs[i].getSpeed() * Friktionskoefficient * objs[i].getWeight());
         }
     }
 }

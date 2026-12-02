@@ -4,7 +4,7 @@ import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
 import se.chalmers.team15.game.model.Model;
-import se.chalmers.team15.game.model.Position;
+import se.chalmers.team15.game.model.Vector;
 import se.chalmers.team15.game.model.Puck;
 
 public class View {
@@ -37,8 +37,8 @@ public class View {
   }
 
   private void drawStrikers() {
-    Position position1 = model.getPlayer1().getPosition();
-    Position position2 = model.getPlayer2().getPosition();
+    Vector position1 = model.getPlayer1().getPosition();
+    Vector position2 = model.getPlayer2().getPosition();
     float radius1 = model.getPlayer1().getRadius();
     float radius2 = model.getPlayer2().getRadius();
     DrawCircle(Math.round(position1.x()), Math.round(position1.y()), Math.round(radius1), MAROON);
@@ -51,7 +51,7 @@ public class View {
 
   public void drawPuck() {
     Puck puck = model.getPuck();
-    Position position = puck.getPosition();
+    Vector position = puck.getPosition();
     float radius = puck.getRadius();
 
     DrawCircle(Math.round(position.x()), Math.round(position.y()), Math.round(radius), LIME);

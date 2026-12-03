@@ -14,7 +14,7 @@ public class FinishedState implements GameState {
   }
 
   @Override
-  public Screen screen() {
-    return Screen.FINISHED;
+  public boolean isFinished() {
+    return true;
   }
 }

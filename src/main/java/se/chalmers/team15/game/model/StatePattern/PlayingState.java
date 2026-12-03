@@ -18,7 +18,7 @@ public class PlayingState implements GameState {
   public void restartRequested(Model model) {}
 
   @Override
-  public Screen screen() {
-    return Screen.PLAYING;
+  public boolean isFinished() {
+    return false;
   }
 }

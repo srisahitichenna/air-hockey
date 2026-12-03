@@ -5,7 +5,6 @@ import static com.raylib.Raylib.*;
 
 import se.chalmers.team15.game.model.Model;
 import se.chalmers.team15.game.model.Puck;
-import se.chalmers.team15.game.model.StatePattern.Screen;
 import se.chalmers.team15.game.model.Vector;
 
 // V: This reads very nicely
@@ -35,7 +34,7 @@ public class View {
     drawPuck();
     drawScore();
     drawTimer();
-    if (model.getState().screen() == Screen.FINISHED) {
+    if (model.getState().isFinished()) {
       drawWinner();
     }
     EndDrawing();

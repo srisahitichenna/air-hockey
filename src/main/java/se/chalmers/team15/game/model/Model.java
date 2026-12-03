@@ -9,6 +9,10 @@ public class Model {
   private final Score score = new Score();
   private final Timer timer = new Timer(MATCH_LENGTH);
 
+  public final Rink rink = new Rink(100, 50, 1600, 800, 80);
+  public final Puck puck = new Puck(900, rink.getCenterY());
+
+
   private final Striker[] players = new Striker[2];
 
   public Model() {
@@ -18,11 +22,11 @@ public class Model {
   }
 
   public Rink getRink() {
-    return physics.rink;
+    return rink;
   }
 
   public Puck getPuck() {
-    return physics.puck;
+    return puck;
   }
 
   public Score getScore() {
@@ -62,7 +66,7 @@ public class Model {
     physics.accurateCollisionsAndMovementWithFriction(dt);
     /* Check goals */
     // V: breaks Law of Demeter
-    physics.rink.checkGoals(physics.puck, score);
+    rink.checkGoals(puck, score);
   }
 
   private void addInputs() {
@@ -80,29 +84,16 @@ public class Model {
     /* Resets score */
     score.resetScore();
 
-    final float centerY = physics.rink.getCenterY(); // V: breaking Law of Demeter again
+    final float centerY = rink.getCenterY();
+    final float centerX = rink.getCenterX();// V: breaking Law of Demeter again
 
     /* Resets puck */
-    // V: If you had a `resetPuck` method, you wouldn't even need the comment! That
-    // is something you
-    // should generally strive for, writing methods with descriptive enough names so
-    // that you don't
-    // need comments. Comments should explain **why** something is being done, not
-    // what is done.
+    physics.puck.reset(centerX, centerY);
     // V: breaking Law of Demeter again, I'll stop mentioning it from now on..
-    physics.puck.setPosition(new Vector(physics.rink.getCenterX(), centerY));
-    physics.puck.setSpeed(0);
-    // reset speed of strikers?
 
     /* Resets strikers with random pos */
-    // V: should also be a method. This is what we mean by "functional
-    // decomposition".
-    Random random = new Random();
-    float y1 = centerY + random.nextInt(-50, 50);
-    float y2 = centerY + random.nextInt(-50, 50);
-    float quarter = physics.rink.getWidth() / 4f;
-    getPlayer1().setPosition(new Vector(physics.rink.getRight() - quarter, y1));
-    getPlayer2().setPosition(new Vector(physics.rink.getLeft() + quarter, y2));
+    players[0].reset(1350, centerY);
+    players[1].reset(centerY, 450);
 
     /* Resets timer, and starts timer */
     timer.resetTimer();

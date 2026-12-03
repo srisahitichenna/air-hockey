@@ -1,11 +1,11 @@
-package se.chalmers.team15.game.model;
+package se.chalmers.team15.game.view;
 
 import static com.raylib.Colors.BLACK;
 import static com.raylib.Colors.DARKBLUE;
-import static com.raylib.Raylib.GetMousePosition;
+import static com.raylib.Colors.WHITE;
 import static com.raylib.Raylib.DrawRectangle;
 import static com.raylib.Raylib.DrawText;
-import static com.raylib.Colors.WHITE;
+import static com.raylib.Raylib.GetMousePosition;
 
 import com.raylib.Raylib;
 import com.raylib.Raylib.Vector2;
@@ -27,7 +27,8 @@ public class Button {
 
     public boolean isHovered() {
         Vector2 mouse = GetMousePosition();
-        return ((mouse.x() >= x && mouse.x() <= x + width) && (mouse.y() >= y && mouse.y() <= y + height));
+        return ((mouse.x() >= x && mouse.x() <= x + width)
+                && (mouse.y() >= y && mouse.y() <= y + height));
     }
 
     public boolean isClicked() {

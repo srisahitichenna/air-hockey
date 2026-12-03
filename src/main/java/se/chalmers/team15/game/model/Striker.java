@@ -1,6 +1,6 @@
 package se.chalmers.team15.game.model;
 
-public class Striker implements Movable {
+public class Striker implements movable {
   private Vector position;
   private Vector direction = new Vector(0, 0);
   private float speed = 0;

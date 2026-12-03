@@ -1,5 +1,6 @@
 package se.chalmers.team15.game.model;
 
+// V: Use Capital case
 public interface Movable {
 
   // Getters

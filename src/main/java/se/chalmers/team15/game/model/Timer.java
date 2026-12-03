@@ -24,7 +24,8 @@ public class Timer {
   }
 
   public void update(float dt) {
-    if (!running) return;
+    if (!running)
+      return;
     remaining -= dt;
     if (remaining <= 0) {
       remaining = 0;

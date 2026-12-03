@@ -4,14 +4,19 @@ import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
 import se.chalmers.team15.game.model.Model;
-import se.chalmers.team15.game.model.Vector;
 import se.chalmers.team15.game.model.Puck;
+import se.chalmers.team15.game.model.Vector;
 
+// V: This reads very nicely
 public class View {
   private final Model model;
 
-  private final RinkView rinkView = new RinkView();
-  private final ScoreView scoreView = new ScoreView(rinkView);
+  private final RinkView rinkView = new RinkView(); // V: Why not give RinkView the Rink so that you don't have to pass
+                                                    // it in
+  // every method call?
+  private final ScoreView scoreView = new ScoreView(
+      rinkView); // V: Just pass in the offsets instead of the whole RinkView. Otherwise, this
+  // makes me think that a ScoreView contains a RinkView, which is not the case.
   private final TimerView timerView = new TimerView(rinkView);
   private final WinnerView winnerView = new WinnerView();
 
@@ -19,6 +24,7 @@ public class View {
     this.model = model;
   }
 
+  // V: Good functional decomposition. More methods should look like this.
   public void update() {
     BeginDrawing();
     drawMap();
@@ -59,7 +65,10 @@ public class View {
   }
 
   public void drawScore() {
-    scoreView.drawScore(model);
+    scoreView.drawScore(
+        model); // V: scoreView.draw(model) would read better. And also, do you really need to
+                // give
+    // it the whole model?
   }
 
   public void drawTimer() {

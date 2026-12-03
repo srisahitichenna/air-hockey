@@ -7,5 +7,5 @@ public interface GameState {
 
   void restartRequested(Model model);
 
-  Screen screen();
+  boolean isFinished();
 }

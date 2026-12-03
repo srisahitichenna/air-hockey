@@ -9,9 +9,7 @@ public class Physics {
   // V: unused variable //fixed:)
   private final float frictionCoefficient = 0.997f; // V: variable names in English pls
   private final float maxSpeed = 1000f;
-  
-  public final Rink rink = new Rink(100, 50, 1600, 800, 80);
-  public final Puck puck = new Puck(900, rink.getCenterY());
+
 
   private final Movable[] objs;
   // V: use camelCase for variables
@@ -19,14 +17,19 @@ public class Physics {
   private float[] stationaryVerticalWalls = new float[3];
   private float[] stationaryHorizontalWalls = new float[2];
 
-  public Physics(Model model) {
+  //public Physics(Model model) {
+
+    public Physics(Model model){
+
     // V: this variable is not even used? //fixed:)
 
     // V: If you only use the players from the model, why not pass them directly?
     objs = new Movable[model.getPlayers().length + 1]; // 1 is number of pucks
     objs[0] = model.getPlayers()[0];
     objs[1] = model.getPlayers()[1];
-    objs[2] = puck;
+    objs[2] = model.getPuck();
+
+
 
     stationaryCoords[0] = new Vector(100, 350); // left top goal corner
     stationaryCoords[1] = new Vector(100, 550); // left bottom goal corner
@@ -39,13 +42,7 @@ public class Physics {
     stationaryHorizontalWalls[1] = 850; // bottomwall
   }
 
-  public Rink getRink() {
-    return rink;
-  }
 
-  public Puck getPuck() {
-    return puck;
-  }
 
   private void moveObjects(double dt) {
     for (int i = 0; i < objs.length; i++) {

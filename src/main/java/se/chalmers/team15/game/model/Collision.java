@@ -1,7 +1,7 @@
 package se.chalmers.team15.game.model;
 
 public enum Collision {
-    MOOVING,
+    MOVING,
     STATIONARY,
     VERTWALL,
     HORIZWALL

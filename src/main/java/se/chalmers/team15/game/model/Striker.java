@@ -1,5 +1,7 @@
 package se.chalmers.team15.game.model;
 
+import java.util.Random;
+
 public class Striker implements Movable {
   private Vector position;
   private Vector direction = new Vector(0, 0);
@@ -47,4 +49,13 @@ public class Striker implements Movable {
   public float getRadius() {
     return RADIUS;
   }
+
+  public void reset(float spawnPos, float centerY) {
+    Random random = new Random();
+    float offset = centerY + random.nextInt(-50, 50);
+
+    setSpeed(0);
+    setDirection(new Vector(0, 0));
+    setPosition(new Vector(spawnPos, offset));
+  };
 }

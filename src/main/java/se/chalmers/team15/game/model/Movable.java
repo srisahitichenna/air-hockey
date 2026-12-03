@@ -21,4 +21,6 @@ public interface Movable {
   public float getWeight();
 
   public void setWeight(float newWeight);
+
+  public void reset(float x, float y);
 }

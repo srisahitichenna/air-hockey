@@ -1,7 +1,7 @@
 package se.chalmers.team15.game.model;
 
 // V: Use Capital case
-public interface movable {
+public interface Movable {
 
   // Getters
   public Vector getPosition();

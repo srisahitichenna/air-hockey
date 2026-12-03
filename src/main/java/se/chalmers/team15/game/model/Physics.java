@@ -12,7 +12,7 @@ public class Physics {
   public final Rink rink = new Rink(100, 50, 1600, 800, 80);
   public final Puck puck = new Puck(900, rink.getCenterY());
 
-  private final movable[] objs;
+  private final Movable[] objs;
   // V: use camelCase for variables
   private Vector[] stationarycoords = new Vector[4];
   private float[] stationaryverticalwalls = new float[3];
@@ -22,7 +22,7 @@ public class Physics {
     this.model = model; // V: this variable is not even used?
 
     // V: If you only use the players from the model, why not pass them directly?
-    objs = new movable[model.getPlayers().length + 1]; // 1 is number of pucks
+    objs = new Movable[model.getPlayers().length + 1]; // 1 is number of pucks
     objs[0] = model.getPlayers()[0];
     objs[1] = model.getPlayers()[1];
     objs[2] = puck;
@@ -74,15 +74,15 @@ public class Physics {
   // function definitely has more than seven things happening...
   public void accurateCollisionsAndMovementWithFriction(float dt) {
     record Collisionpair(
-        movable o1,
-        movable o2,
+        Movable o1,
+        Movable o2,
         Vector pos,
         Float xory,
         Collision collisiontype,
         double percentage) {}
     PriorityQueue<Collisionpair> pqueue =
         new PriorityQueue<>(Comparator.comparingDouble(entry -> entry.percentage()));
-    movable[] movingobjs = objs;
+    Movable[] movingobjs = objs;
     double maxpercentage = 1;
     while (true) {
       for (int i = 0; i < movingobjs.length; i++) {
@@ -209,8 +209,8 @@ public class Physics {
       switch (pair.collisiontype()) {
         case MOOVING:
           {
-            movable obj1 = pair.o1();
-            movable obj2 = pair.o2();
+            Movable obj1 = pair.o1();
+            Movable obj2 = pair.o2();
             Vector pos1 = obj1.getPosition();
             Vector pos2 = obj2.getPosition();
             Vector V = obj1.getDirection();
@@ -250,7 +250,7 @@ public class Physics {
           }
         case STATIONARY:
           {
-            movable obj1 = pair.o1();
+            Movable obj1 = pair.o1();
             Vector pos1 = obj1.getPosition();
             Vector pos2 = pair.pos;
             Vector V = obj1.getDirection();

@@ -5,11 +5,11 @@ public class Score {
   private int player2Score = 0;
 
   // V: misleading name, `increasePlayer1Score` is more appropriate
-  public void addPlayer1() {
+  public void increasePlayer1Score() {
     player1Score++;
   }
 
-  public void addPlayer2() {
+  public void increasePlayer2Score() {
     player2Score++;
   }
 

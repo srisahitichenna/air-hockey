@@ -1,9 +1,7 @@
 package se.chalmers.team15.game.model;
 
-import java.util.Random;
-
 public class Model {
-  private final int MATCH_LENGTH = 10; // 3 min match length
+  private final int MATCH_LENGTH = 180; // 3 min match length
 
   private final Physics physics;
   private final Score score = new Score();
@@ -11,7 +9,6 @@ public class Model {
 
   public final Rink rink = new Rink(100, 50, 1600, 800, 80);
   public final Puck puck = new Puck(900, rink.getCenterY());
-
 
   private final Striker[] players = new Striker[2];
 
@@ -57,19 +54,15 @@ public class Model {
 
   /** Advances the simulation by {@code dt} seconds. */
   public void update(float dt) {
-    /* Timer */
+
+    /* Gameloop */
     timer.update(dt);
-    /* Inputs */
-    addInputs(); // V: I don't understand the naming here. Have you defined what an "input" is?
-    // Seems to me that this method is really `updatePlayers`.
-    /* Physics */
+    updatePlayers();
     physics.accurateCollisionsAndMovementWithFriction(dt);
-    /* Check goals */
-    // V: breaks Law of Demeter
     rink.checkGoals(puck, score);
   }
 
-  private void addInputs() {
+  private void updatePlayers() {
     for (int i = 0; i < players.length; i++) {
       float dirX = players[i].getDirection().x();
       float dirY = players[i].getDirection().y();
@@ -81,21 +74,17 @@ public class Model {
   }
 
   public void startMatch() {
-    /* Resets score */
+
     score.resetScore();
 
     final float centerY = rink.getCenterY();
-    final float centerX = rink.getCenterX();// V: breaking Law of Demeter again
+    final float centerX = rink.getCenterX();
 
-    /* Resets puck */
     puck.reset(centerX, centerY);
-    // V: breaking Law of Demeter again, I'll stop mentioning it from now on..
 
-    /* Resets strikers with random pos */
     players[0].reset(1350, centerY);
     players[1].reset(centerY, 450);
 
-    /* Resets timer, and starts timer */
     timer.resetTimer();
     timer.startTimer();
   }

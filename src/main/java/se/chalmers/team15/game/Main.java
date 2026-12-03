@@ -67,12 +67,15 @@ public class Main {
     // View, so why have another one here?..
     WinnerView winnerView = new WinnerView();
 
-    Controller controller = new Controller(model, 0, KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN, winnerView);
+    Controller controller =
+        new Controller(
+            model, 0, KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN, winnerView.getPlayAgainButton());
 
     // V: Why do you need two controllers? UPDATE: I know understand that it's for
     // the two separate
     // players, which makes a lot of sense.
-    Controller controller2 = new Controller(model, 1, KEY_A, KEY_D, KEY_W, KEY_S, winnerView);
+    Controller controller2 =
+        new Controller(model, 1, KEY_A, KEY_D, KEY_W, KEY_S, winnerView.getPlayAgainButton());
 
     model.startMatch();
 
@@ -82,7 +85,7 @@ public class Main {
       controller2.update();
       ClearBackground(BLACK); // V: why is this not inside the View?
 
-      model.update(dt);
+      model.updateFrame(dt);
       view.update();
     }
 

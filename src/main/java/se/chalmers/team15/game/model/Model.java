@@ -1,6 +1,8 @@
 package se.chalmers.team15.game.model;
 
 import java.util.Random;
+import se.chalmers.team15.game.model.StatePattern.GameState;
+import se.chalmers.team15.game.model.StatePattern.PlayingState;
 
 public class Model {
   private final int MATCH_LENGTH = 10; // 3 min match length
@@ -15,10 +17,29 @@ public class Model {
 
   private final Striker[] players = new Striker[2];
 
+  /* Game starts in PlayingState */
+  private GameState state = new PlayingState();
+
   public Model() {
     players[0] = new Striker(new Vector(1400, 415));
     players[1] = new Striker(new Vector(200, 415));
     physics = new Physics(this);
+  }
+
+  public GameState getState() {
+    return state;
+  }
+
+  public void setState(GameState state) {
+    this.state = state;
+  }
+
+  public void updateFrame(float dt) {
+    state.updateFrame(this, dt);
+  }
+
+  public void requestRestart() {
+    state.restartRequested(this);
   }
 
   public Rink getRink() {
@@ -81,6 +102,7 @@ public class Model {
   }
 
   public void startMatch() {
+
     /* Resets score */
     score.resetScore();
 

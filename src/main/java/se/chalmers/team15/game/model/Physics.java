@@ -7,7 +7,8 @@ import java.util.PriorityQueue;
 // reflected in its name. Is it a `CollisionHandler`?
 public class Physics {
     private Model model; // V: unused variable
-    private float Friktionskoefficient = 0.997f; // V: variable names in English pls
+    private final float frictionCoefficient = 0.997f; // V: variable names in English pls //fixat:)
+    private final float maxSpeed = 1000f;
 
     public final Rink rink = new Rink(100, 50, 1600, 800, 80);
     public final Puck puck = new Puck(900, rink.getCenterY());

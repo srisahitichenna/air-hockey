@@ -9,6 +9,10 @@ public class Model {
   private final Score score = new Score();
   private final Timer timer = new Timer(MATCH_LENGTH);
 
+  public final Rink rink = new Rink(100, 50, 1600, 800, 80);
+  public final Puck puck = new Puck(900, rink.getCenterY());
+
+
   private final Striker[] players = new Striker[2];
 
   public Model() {
@@ -18,11 +22,11 @@ public class Model {
   }
 
   public Rink getRink() {
-    return physics.rink;
+    return rink;
   }
 
   public Puck getPuck() {
-    return physics.puck;
+    return puck;
   }
 
   public Score getScore() {
@@ -62,7 +66,7 @@ public class Model {
     physics.accurateCollisionsAndMovementWithFriction(dt);
     /* Check goals */
     // V: breaks Law of Demeter
-    physics.rink.checkGoals(physics.puck, score);
+    rink.checkGoals(puck, score);
   }
 
   private void addInputs() {
@@ -80,8 +84,8 @@ public class Model {
     /* Resets score */
     score.resetScore();
 
-    final float centerY = physics.rink.getCenterY(); // V: breaking Law of Demeter again
-    final float centerX = physics.rink.getCenterX();
+    final float centerY = rink.getCenterY();
+    final float centerX = rink.getCenterX();// V: breaking Law of Demeter again
 
     /* Resets puck */
     physics.puck.reset(centerX, centerY);

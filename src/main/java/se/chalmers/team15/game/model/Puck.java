@@ -1,6 +1,6 @@
 package se.chalmers.team15.game.model;
 
-public class Puck implements Movable {
+public class Puck implements movable {
   // Variables
   private Vector position;
   private Vector direction = new Vector(0, 0);
@@ -50,5 +50,4 @@ public class Puck implements Movable {
   public void setSpeed(float newSpeed) {
     speed = newSpeed;
   }
-
 }

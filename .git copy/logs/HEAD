@@ -1,0 +1,42 @@
+0000000000000000000000000000000000000000 7626905dbdfc47a53e7dfaa660d9104381223d37 Charcoalie06 <charliekock06@gmail.com> 1795444071 +0100	clone: from github.com:srisahitichenna/air-hockey.git
+7626905dbdfc47a53e7dfaa660d9104381223d37 b3fb9daa25651cf15b983acb92d462487a5411f5 Charcoalie06 <charliekock06@gmail.com> 1795444358 +0100	checkout: moving from main to Cleanup-Will-Delete-Soon
+b3fb9daa25651cf15b983acb92d462487a5411f5 7626905dbdfc47a53e7dfaa660d9104381223d37 Charcoalie06 <charliekock06@gmail.com> 1795444364 +0100	checkout: moving from Cleanup-Will-Delete-Soon to main
+7626905dbdfc47a53e7dfaa660d9104381223d37 7626905dbdfc47a53e7dfaa660d9104381223d37 Charcoalie06 <charliekock06@gmail.com> 1795444486 +0100	checkout: moving from main to Restarting-game-after-timer-ends
+7626905dbdfc47a53e7dfaa660d9104381223d37 5d7282ea2a43738e1247e61ec623ec886f52f6b3 Charcoalie06 <charliekock06@gmail.com> 1795445938 +0100	commit: After timer runs out, we now restart game, but does not announce the winner anymore sorry :/
+5d7282ea2a43738e1247e61ec623ec886f52f6b3 eef29aa1dbda83128d3b2051e011358080d84805 Charcoalie06 <charliekock06@gmail.com> 1795620210 +0100	commit: Added Play again Button
+eef29aa1dbda83128d3b2051e011358080d84805 7626905dbdfc47a53e7dfaa660d9104381223d37 Charcoalie06 <charliekock06@gmail.com> 1795620893 +0100	checkout: moving from Restarting-game-after-timer-ends to main
+7626905dbdfc47a53e7dfaa660d9104381223d37 e5ad5edbd1c383e5b5141f153cb05765e4fda584 Charcoalie06 <charliekock06@gmail.com> 1795621071 +0100	pull --tags origin main: Fast-forward
+e5ad5edbd1c383e5b5141f153cb05765e4fda584 e5ad5edbd1c383e5b5141f153cb05765e4fda584 Charcoalie06 <charliekock06@gmail.com> 1795697120 +0100	checkout: moving from main to Fixed-friction
+e5ad5edbd1c383e5b5141f153cb05765e4fda584 21710a1c8a2837326f22621254de12eef37b5a72 Charcoalie06 <charliekock06@gmail.com> 1795697153 +0100	commit: Improved friction and made it scale with weight
+21710a1c8a2837326f22621254de12eef37b5a72 e5ad5edbd1c383e5b5141f153cb05765e4fda584 Charcoalie06 <charliekock06@gmail.com> 1795697610 +0100	checkout: moving from Fixed-friction to main
+e5ad5edbd1c383e5b5141f153cb05765e4fda584 7767e3c3581aff461c527fab370e2c8c1ae9f9d2 Charcoalie06 <charliekock06@gmail.com> 1795697616 +0100	pull --tags origin main: Fast-forward
+7767e3c3581aff461c527fab370e2c8c1ae9f9d2 7767e3c3581aff461c527fab370e2c8c1ae9f9d2 Charcoalie06 <charliekock06@gmail.com> 1795703121 +0100	checkout: moving from main to Max-speed-implementation
+7767e3c3581aff461c527fab370e2c8c1ae9f9d2 671103d972b841d66f1b11be16d3802496085c99 Charcoalie06 <charliekock06@gmail.com> 1795703130 +0100	commit: Added max speed
+671103d972b841d66f1b11be16d3802496085c99 7767e3c3581aff461c527fab370e2c8c1ae9f9d2 Charcoalie06 <charliekock06@gmail.com> 1796135172 +0100	checkout: moving from Max-speed-implementation to main
+7767e3c3581aff461c527fab370e2c8c1ae9f9d2 58c243ad1e87cf7fbfba00f2067b8dd371775d6a Charcoalie06 <charliekock06@gmail.com> 1796135183 +0100	pull --tags origin main: Fast-forward
+58c243ad1e87cf7fbfba00f2067b8dd371775d6a 58c243ad1e87cf7fbfba00f2067b8dd371775d6a Charcoalie06 <charliekock06@gmail.com> 1796136389 +0100	checkout: moving from main to Refactoring-Physics
+58c243ad1e87cf7fbfba00f2067b8dd371775d6a c9c25a9aa2d2d040fd6f15152b7be85c41700ee4 Charcoalie06 <charliekock06@gmail.com> 1796138079 +0100	commit: First skeleton of Physics refactor, Nothing works but it will once future commits come along
+c9c25a9aa2d2d040fd6f15152b7be85c41700ee4 3a26887912f383e10bdab312bec6d01085d904b9 Charcoalie06 <charliekock06@gmail.com> 1796140013 +0100	commit: Functional Physics refactoring
+3a26887912f383e10bdab312bec6d01085d904b9 58c243ad1e87cf7fbfba00f2067b8dd371775d6a Charcoalie06 <charliekock06@gmail.com> 1796140889 +0100	checkout: moving from Refactoring-Physics to main
+58c243ad1e87cf7fbfba00f2067b8dd371775d6a 3b4609b32c2af5889b3d4f2555f77e8d31285acc Charcoalie06 <charliekock06@gmail.com> 1796140896 +0100	pull --tags origin main: Fast-forward
+3b4609b32c2af5889b3d4f2555f77e8d31285acc 670c4e99929116b03bb6e97408031a1e0dcb2755 Charcoalie06 <charliekock06@gmail.com> 1796214972 +0100	pull --tags origin main: Fast-forward
+670c4e99929116b03bb6e97408031a1e0dcb2755 670c4e99929116b03bb6e97408031a1e0dcb2755 Charcoalie06 <charliekock06@gmail.com> 1796215277 +0100	checkout: moving from main to Combine-Direction-and-Position-into-Vector
+670c4e99929116b03bb6e97408031a1e0dcb2755 ea99f05905c099d57acf4e55192e01a0c8d949b9 Charcoalie06 <charliekock06@gmail.com> 1796218013 +0100	commit: test
+ea99f05905c099d57acf4e55192e01a0c8d949b9 5d8e0b3a0022192dd3aa9634aaaa53185e08ec66 Charcoalie06 <charliekock06@gmail.com> 1796218241 +0100	commit (merge): Merge branch 'Combine-Direction-and-Position-into-Vector' of github.com:srisahitichenna/air-hockey into Combine-Direction-and-Position-into-Vector
+5d8e0b3a0022192dd3aa9634aaaa53185e08ec66 5d8e0b3a0022192dd3aa9634aaaa53185e08ec66 Charcoalie06 <charliekock06@gmail.com> 1796219066 +0100	checkout: moving from Combine-Direction-and-Position-into-Vector to Combine-Direction-and-Position-into-Vector
+5d8e0b3a0022192dd3aa9634aaaa53185e08ec66 5d8e0b3a0022192dd3aa9634aaaa53185e08ec66 Charcoalie06 <charliekock06@gmail.com> 1796219081 +0100	reset: moving to HEAD
+5d8e0b3a0022192dd3aa9634aaaa53185e08ec66 670c4e99929116b03bb6e97408031a1e0dcb2755 Charcoalie06 <charliekock06@gmail.com> 1796219082 +0100	checkout: moving from Combine-Direction-and-Position-into-Vector to main
+670c4e99929116b03bb6e97408031a1e0dcb2755 ea42326f1ab32e7b8f92efec30d542267ffcf5b2 Charcoalie06 <charliekock06@gmail.com> 1796219087 +0100	pull --tags origin main: Fast-forward
+ea42326f1ab32e7b8f92efec30d542267ffcf5b2 ea42326f1ab32e7b8f92efec30d542267ffcf5b2 Charcoalie06 <charliekock06@gmail.com> 1796219119 +0100	checkout: moving from main to Vector-Type-implementation
+ea42326f1ab32e7b8f92efec30d542267ffcf5b2 35bd6d0238303d8b61561c524e5359175196405e Charcoalie06 <charliekock06@gmail.com> 1796220946 +0100	commit: Added Vector Type implementation
+35bd6d0238303d8b61561c524e5359175196405e ea42326f1ab32e7b8f92efec30d542267ffcf5b2 Charcoalie06 <charliekock06@gmail.com> 1796221569 +0100	checkout: moving from Vector-Type-implementation to main
+ea42326f1ab32e7b8f92efec30d542267ffcf5b2 407e2d79366fd4adc9d655edef284e8311d5b901 Charcoalie06 <charliekock06@gmail.com> 1796221578 +0100	pull --tags origin main: Fast-forward
+407e2d79366fd4adc9d655edef284e8311d5b901 369db5282397eee75fa5766c6bf95710b67a67d8 Charcoalie06 <charliekock06@gmail.com> 1796223488 +0100	pull --tags origin main: Fast-forward
+369db5282397eee75fa5766c6bf95710b67a67d8 febb3dba08972bbf519e36836b1d394f805fa118 Valter Schütz <valterschutz@proton.me> 1796286130 +0100	commit: WIP
+febb3dba08972bbf519e36836b1d394f805fa118 fa283718bffc527b43a594b7c1ad7f1d5b20c25b Valter Schütz <valterschutz@proton.me> 1796291185 +0100	commit: Notes
+fa283718bffc527b43a594b7c1ad7f1d5b20c25b 369db5282397eee75fa5766c6bf95710b67a67d8 Valter Schütz <valterschutz@proton.me> 1796291187 +0100	rebase (start): checkout 369db5282397eee75fa5766c6bf95710b67a67d8
+369db5282397eee75fa5766c6bf95710b67a67d8 febb3dba08972bbf519e36836b1d394f805fa118 Valter Schütz <valterschutz@proton.me> 1796291187 +0100	rebase: fast-forward
+febb3dba08972bbf519e36836b1d394f805fa118 bb2ba0ecc39270a401159bbcfb7fdd57461b541a Valter Schütz <valterschutz@proton.me> 1796291187 +0100	rebase (squash): WIP
+bb2ba0ecc39270a401159bbcfb7fdd57461b541a bb2ba0ecc39270a401159bbcfb7fdd57461b541a Valter Schütz <valterschutz@proton.me> 1796291187 +0100	rebase (finish): returning to refs/heads/main
+bb2ba0ecc39270a401159bbcfb7fdd57461b541a b0ede3ca0fe4a4ef911c2426d59aea45212e2d5b Valter Schütz <valterschutz@proton.me> 1796291190 +0100	commit (amend): Notes
+b0ede3ca0fe4a4ef911c2426d59aea45212e2d5b 52636168dd1f2d8cd9540f49d5648555e35c73ed Valter Schütz <valterschutz@proton.me> 1796292737 +0100	commit (amend): Notes

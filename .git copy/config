@@ -1,0 +1,49 @@
+[core]
+	repositoryformatversion = 0
+	filemode = false
+	bare = false
+	logallrefupdates = true
+	symlinks = false
+	ignorecase = true
+[remote "origin"]
+	url = git@github.com:srisahitichenna/air-hockey.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
+[branch "main"]
+	remote = origin
+	merge = refs/heads/main
+	vscode-merge-base = origin/main
+	github-pr-owner-number = "srisahitichenna#air-hockey#86"
+[branch "Cleanup-Will-Delete-Soon"]
+	remote = origin
+	merge = refs/heads/Cleanup-Will-Delete-Soon
+	vscode-merge-base = origin/Cleanup-Will-Delete-Soon
+	github-pr-owner-number = "srisahitichenna#air-hockey#46"
+[branch "Restarting-game-after-timer-ends"]
+	remote = origin
+	merge = refs/heads/Restarting-game-after-timer-ends
+	vscode-merge-base = origin/Restarting-game-after-timer-ends
+	github-pr-owner-number = "srisahitichenna#air-hockey#62"
+[branch "Fixed-friction"]
+	vscode-merge-base = origin/main
+	remote = origin
+	merge = refs/heads/Fixed-friction
+	github-pr-owner-number = "srisahitichenna#air-hockey#66"
+[branch "Max-speed-implementation"]
+	vscode-merge-base = origin/main
+	remote = origin
+	merge = refs/heads/Max-speed-implementation
+	github-pr-owner-number = "srisahitichenna#air-hockey#71"
+[branch "Refactoring-Physics"]
+	vscode-merge-base = origin/main
+	remote = origin
+	merge = refs/heads/Refactoring-Physics
+	github-pr-owner-number = "srisahitichenna#air-hockey#82"
+[branch "Combine-Direction-and-Position-into-Vector"]
+	vscode-merge-base = origin/main
+	remote = origin
+	merge = refs/heads/Combine-Direction-and-Position-into-Vector
+[branch "Vector-Type-implementation"]
+	vscode-merge-base = origin/main
+	remote = origin
+	merge = refs/heads/Vector-Type-implementation
+	github-pr-owner-number = "srisahitichenna#air-hockey#88"

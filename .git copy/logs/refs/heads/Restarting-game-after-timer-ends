@@ -1,0 +1,3 @@
+0000000000000000000000000000000000000000 7626905dbdfc47a53e7dfaa660d9104381223d37 Charcoalie06 <charliekock06@gmail.com> 1795444486 +0100	branch: Created from origin/Restarting-game-after-timer-ends
+7626905dbdfc47a53e7dfaa660d9104381223d37 5d7282ea2a43738e1247e61ec623ec886f52f6b3 Charcoalie06 <charliekock06@gmail.com> 1795445938 +0100	commit: After timer runs out, we now restart game, but does not announce the winner anymore sorry :/
+5d7282ea2a43738e1247e61ec623ec886f52f6b3 eef29aa1dbda83128d3b2051e011358080d84805 Charcoalie06 <charliekock06@gmail.com> 1795620210 +0100	commit: Added Play again Button

@@ -17,8 +17,9 @@
           (pkgs.maven.override { jdk_headless = jdk; })
         ];
 
-        # GLFW loads these libraries dynamically.
+        # Jaylib needs the C++ runtime, and GLFW loads the graphics libraries dynamically.
         LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath [
+          pkgs.stdenv.cc.cc.lib
           pkgs.libx11
           pkgs.libxcursor
           pkgs.libxrandr

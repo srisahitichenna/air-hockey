@@ -35,6 +35,8 @@ public class Controller {
   }
 
   public void update() {
+    // V: Hmm, this looks a bit weird to me, but maybe OK. I think having the winnerView accept an
+    // onPlayAgainClickListener would fix this.
     if (model.getTimer().isFinished()) {
 
       if (winnerView.isPlayAgainClicked()) {

@@ -61,6 +61,11 @@ public class Physics {
   // As a rule-of-thumb, think that the reader cannot hold more than seven things in their memory at
   // a given time: <https://en.wikipedia.org/wiki/The_Magical_Number_Seven,_Plus_or_Minus_Two>. This
   // function definitely has more than seven things happening...
+  
+  // DELA I CHECK COLLISSIONS -> CHECK1 - 4
+  // COLLIDE1234 or COLLIDE -> COLLISION1 - 4
+  // HA EN GLOBAL COLLISIONPRIORITYQUEUE
+
     public void accurateCollisionsAndMovementWithFriction(float dt) {
         record CollisionPair(Movable o1, Movable o2, Vector pos, Float xory, Collision collisionType,
                 double percentage) {

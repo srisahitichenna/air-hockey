@@ -1,11 +1,11 @@
-package se.chalmers.team15.game.model;
+package se.chalmers.team15.game.view;
 
 import static com.raylib.Colors.BLACK;
 import static com.raylib.Colors.DARKBLUE;
-import static com.raylib.Raylib.GetMousePosition;
+import static com.raylib.Colors.WHITE;
 import static com.raylib.Raylib.DrawRectangle;
 import static com.raylib.Raylib.DrawText;
-import static com.raylib.Colors.WHITE;
+import static com.raylib.Raylib.GetMousePosition;
 
 import com.raylib.Raylib;
 import com.raylib.Raylib.Vector2;

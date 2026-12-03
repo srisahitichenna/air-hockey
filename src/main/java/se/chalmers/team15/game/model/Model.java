@@ -56,10 +56,12 @@ public class Model {
     /* Timer */
     timer.update(dt);
     /* Inputs */
-    addInputs();
+    addInputs(); // V: I don't understand the naming here. Have you defined what an "input" is?
+    // Seems to me that this method is really `updatePlayers`.
     /* Physics */
     physics.accurateCollisionsAndMovementWithFriction(dt);
     /* Check goals */
+    // V: breaks Law of Demeter
     physics.rink.checkGoals(physics.puck, score);
   }
 
@@ -78,14 +80,23 @@ public class Model {
     /* Resets score */
     score.resetScore();
 
-    final float centerY = physics.rink.getCenterY();
+    final float centerY = physics.rink.getCenterY(); // V: breaking Law of Demeter again
 
     /* Resets puck */
+    // V: If you had a `resetPuck` method, you wouldn't even need the comment! That
+    // is something you
+    // should generally strive for, writing methods with descriptive enough names so
+    // that you don't
+    // need comments. Comments should explain **why** something is being done, not
+    // what is done.
+    // V: breaking Law of Demeter again, I'll stop mentioning it from now on..
     physics.puck.setPosition(new Vector(physics.rink.getCenterX(), centerY));
     physics.puck.setSpeed(0);
     // reset speed of strikers?
 
     /* Resets strikers with random pos */
+    // V: should also be a method. This is what we mean by "functional
+    // decomposition".
     Random random = new Random();
     float y1 = centerY + random.nextInt(-50, 50);
     float y2 = centerY + random.nextInt(-50, 50);
@@ -97,5 +108,4 @@ public class Model {
     timer.resetTimer();
     timer.startTimer();
   }
-
 }

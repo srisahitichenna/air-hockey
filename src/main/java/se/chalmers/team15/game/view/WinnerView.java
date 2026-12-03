@@ -9,7 +9,6 @@ import static com.raylib.Raylib.GetScreenHeight;
 import static com.raylib.Raylib.GetScreenWidth;
 import static com.raylib.Raylib.MeasureText;
 
-import se.chalmers.team15.game.model.Button;
 import se.chalmers.team15.game.model.Model;
 
 public class WinnerView {
@@ -17,8 +16,7 @@ public class WinnerView {
   private Button playAgainButton;
 
   public WinnerView() {
-    playAgainButton = new Button(
-        800, 600, 200, 60, "Play Again");
+    playAgainButton = new Button(800, 600, 200, 60, "Play Again");
   }
 
   public void drawWinner(Model model) {

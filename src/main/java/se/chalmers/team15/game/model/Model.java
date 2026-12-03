@@ -14,7 +14,11 @@ public class Model {
   public Model() {
     players[0] = new Striker(new Vector(1400, 415));
     players[1] = new Striker(new Vector(200, 415));
-    physics = new Physics(this);
+    Movable[] objs = new Movable[3];
+    objs[0] = players[0];
+    objs[1] = players[1];
+    objs[2] = puck;
+    physics = new Physics(objs);
   }
 
   public Rink getRink() {

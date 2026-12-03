@@ -47,18 +47,6 @@ public class Physics {
         return puck;
     }
 
-    /*
-     * Functions that should be in this file:
-     *
-     * Movement based:
-     * 1. MoveObjects
-     * 2. Friction
-     *
-     * Collision based:
-     * 3. WallCollision
-     * 4. HitPuck
-     */
-
     private void moveObjects(double dt) {
         for (int i = 0; i < objs.length; i++) {
             Vector pos = objs[i].getPosition();

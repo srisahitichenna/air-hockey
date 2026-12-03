@@ -6,9 +6,10 @@ import java.util.PriorityQueue;
 // V: This really needs a docstring. What responsibilities does this class have? That should also be
 // reflected in its name. Is it a `CollisionHandler`?
 public class Physics {
-  private Model model; // V: unused variable
-  private float Friktionskoefficient = 0.997f; // V: variable names in English pls
-
+  // V: unused variable //fixed:)
+  private final float frictionCoefficient = 0.997f; // V: variable names in English pls
+  private final float maxSpeed = 1000f;
+  
   public final Rink rink = new Rink(100, 50, 1600, 800, 80);
   public final Puck puck = new Puck(900, rink.getCenterY());
 
@@ -19,7 +20,7 @@ public class Physics {
   private float[] stationaryhorizontalwalls = new float[2];
 
   public Physics(Model model) {
-    this.model = model; // V: this variable is not even used?
+    // V: this variable is not even used? //fixed:)
 
     // V: If you only use the players from the model, why not pass them directly?
     objs = new movable[model.getPlayers().length + 1]; // 1 is number of pucks
@@ -45,18 +46,6 @@ public class Physics {
   public Puck getPuck() {
     return puck;
   }
-
-  /*
-   * Functions that should be in this file:
-   *
-   * Movement based:
-   * 1. MoveObjects
-   * 2. Friction
-   *
-   * Collision based:
-   * 3. WallCollision
-   * 4. HitPuck
-   */
 
   private void moveObjects(double dt) {
     for (int i = 0; i < objs.length; i++) {

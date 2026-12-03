@@ -3,7 +3,7 @@ package se.chalmers.team15.game.model;
 import java.util.Random;
 
 public class Model {
-  private final int MATCH_LENGTH = 180; // 3 min match length
+  private final int MATCH_LENGTH = 10; // 3 min match length
 
   private final Physics physics;
   private final Score score = new Score();
@@ -88,7 +88,7 @@ public class Model {
     final float centerX = rink.getCenterX();// V: breaking Law of Demeter again
 
     /* Resets puck */
-    physics.puck.reset(centerX, centerY);
+    puck.reset(centerX, centerY);
     // V: breaking Law of Demeter again, I'll stop mentioning it from now on..
 
     /* Resets strikers with random pos */

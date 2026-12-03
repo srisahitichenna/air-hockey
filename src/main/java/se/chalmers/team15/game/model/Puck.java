@@ -50,5 +50,4 @@ public class Puck implements Movable {
   public void setSpeed(float newSpeed) {
     speed = newSpeed;
   }
-
 }

@@ -4,6 +4,7 @@ public class Score {
   private int player1Score = 0;
   private int player2Score = 0;
 
+  // V: misleading name, `increasePlayer1Score` is more appropriate
   public void addPlayer1() {
     player1Score++;
   }

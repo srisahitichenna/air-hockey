@@ -3,55 +3,64 @@ package se.chalmers.team15.game.model;
 import java.util.Comparator;
 import java.util.PriorityQueue;
 
+// V: This really needs a docstring. What responsibilities does this class have? That should also be
+// reflected in its name. Is it a `CollisionHandler`?
 public class Physics {
-    private final float frictionCoefficient = 0.997f;
-    private final float maxSpeed = 1000f;
+  // V: unused variable //fixed:)
+  private final float frictionCoefficient = 0.997f; // V: variable names in English pls
+  private final float maxSpeed = 1000f;
+  
+  public final Rink rink = new Rink(100, 50, 1600, 800, 80);
+  public final Puck puck = new Puck(900, rink.getCenterY());
 
-    public final Rink rink = new Rink(100, 50, 1600, 800, 80);
-    public final Puck puck = new Puck(900, rink.getCenterY());
+  private final movable[] objs;
+  // V: use camelCase for variables
+  private Vector[] stationarycoords = new Vector[4];
+  private float[] stationaryverticalwalls = new float[3];
+  private float[] stationaryhorizontalwalls = new float[2];
 
-    private final Movable[] objs;
-    private Vector[] stationaryCoords = new Vector[4];
-    private float[] stationaryVerticalWalls = new float[3];
-    private float[] stationaryHorizontalWalls = new float[2];
+  public Physics(Model model) {
+    // V: this variable is not even used? //fixed:)
 
-    public Physics(Model model) {
+    // V: If you only use the players from the model, why not pass them directly?
+    objs = new movable[model.getPlayers().length + 1]; // 1 is number of pucks
+    objs[0] = model.getPlayers()[0];
+    objs[1] = model.getPlayers()[1];
+    objs[2] = puck;
 
-        objs = new Movable[model.getPlayers().length + 1]; // 1 is number of pucks
-        objs[0] = model.getPlayers()[0];
-        objs[1] = model.getPlayers()[1];
-        objs[2] = puck;
+    stationarycoords[0] = new Vector(100, 350); // left top goal corner
+    stationarycoords[1] = new Vector(100, 550); // left bottom goal corner
+    stationarycoords[2] = new Vector(1700, 350); // right top goal corner
+    stationarycoords[3] = new Vector(1700, 550); // right bottom goal corner
+    stationaryverticalwalls[0] = 100; // leftwall
+    stationaryverticalwalls[1] = 900; // middlewall
+    stationaryverticalwalls[2] = 1700; // rightwall
+    stationaryhorizontalwalls[0] = 50; // topwall
+    stationaryhorizontalwalls[1] = 850; // bottomwall
+  }
 
-        stationaryCoords[0] = new Vector(100, 350);// left top goal corner
-        stationaryCoords[1] = new Vector(100, 550);// left bottom goal corner
-        stationaryCoords[2] = new Vector(1700, 350);// right top goal corner
-        stationaryCoords[3] = new Vector(1700, 550);// right bottom goal corner
-        stationaryVerticalWalls[0] = 100;// leftwall
-        stationaryVerticalWalls[1] = 900;// middlewall
-        stationaryVerticalWalls[2] = 1700;// rightwall
-        stationaryHorizontalWalls[0] = 50;// topwall
-        stationaryHorizontalWalls[1] = 850;// bottomwall
+  public Rink getRink() {
+    return rink;
+  }
 
+  public Puck getPuck() {
+    return puck;
+  }
+
+  private void moveObjects(double dt) {
+    for (int i = 0; i < objs.length; i++) {
+      Vector pos = objs[i].getPosition();
+      float dirX = objs[i].getDirection().x();
+      float dirY = objs[i].getDirection().y();
+      float speed = objs[i].getSpeed();
+      objs[i].setPosition(pos.moveBy(new Vector(dirX * speed, dirY * speed), (float) dt));
     }
+  }
 
-    public Rink getRink() {
-        return rink;
-    }
-
-    public Puck getPuck() {
-        return puck;
-    }
-
-    private void moveObjects(double dt) {
-        for (int i = 0; i < objs.length; i++) {
-            Vector pos = objs[i].getPosition();
-            float dirX = objs[i].getDirection().x();
-            float dirY = objs[i].getDirection().y();
-            float speed = objs[i].getSpeed();
-            objs[i].setPosition(pos.moveBy(new Vector(dirX * speed, dirY * speed), (float) dt));
-        }
-    }
-
+  // V: This function would benefit from some refactoring...
+  // As a rule-of-thumb, think that the reader cannot hold more than seven things in their memory at
+  // a given time: <https://en.wikipedia.org/wiki/The_Magical_Number_Seven,_Plus_or_Minus_Two>. This
+  // function definitely has more than seven things happening...
     public void accurateCollisionsAndMovementWithFriction(float dt) {
         record CollisionPair(Movable o1, Movable o2, Vector pos, Float xory, Collision collisionType,
                 double percentage) {

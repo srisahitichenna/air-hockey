@@ -9,26 +9,31 @@ public class Physics {
   private final float frictionCoefficient = 0.997f;
   private final float maxSpeed = 1000f;
   
-  public final Rink rink = new Rink(100, 50, 1600, 800, 80);
-  public final Puck puck = new Puck(900, rink.getCenterY());
+  public final Rink rink;
+  public final Puck puck;
 
   private final Movable[] objects;
   private Vector[] corners = new Vector[4];
   private float[] verticalWalls = new float[3];
-  private float[] horizontalWalls = new float[2];
+  private float[] horizontalWalls = new float[4];
 
-  public Physics(Movable[] objects) {
+  public Physics(Movable[] objects, Puck puck, Rink rink) {
     this.objects = objects;
+    this.puck = puck;
+    this.rink = rink;
 
-    corners[0] = new Vector(100, 350); // left top goal corner
-    corners[1] = new Vector(100, 550); // left bottom goal corner
-    corners[2] = new Vector(1700, 350); // right top goal corner
-    corners[3] = new Vector(1700, 550); // right bottom goal corner
-    verticalWalls[0] = 100; // leftwall
-    verticalWalls[1] = 900; // middlewall
-    verticalWalls[2] = 1700; // rightwall
-    horizontalWalls[0] = 50; // topwall
-    horizontalWalls[1] = 850; // bottomwall
+    verticalWalls[0] = rink.getLeft(); // leftWall
+    verticalWalls[1] = rink.getCenterX(); // middleWall
+    verticalWalls[2] = rink.getRight(); // rightWall
+    horizontalWalls[0] = rink.getTop(); // topWall
+    horizontalWalls[1] = rink.getBottom(); // bottomWall
+    horizontalWalls[2] = rink.getCenterY() - rink.getGoalHalfHeight(); // topGoalWall
+    horizontalWalls[3] = rink.getCenterY() + rink.getGoalHalfHeight(); // bottomGoalWall
+    
+    corners[0] = new Vector(verticalWalls[0], horizontalWalls[2]); // left top goal corner
+    corners[1] = new Vector(verticalWalls[0], horizontalWalls[3]); // left bottom goal corner
+    corners[2] = new Vector(verticalWalls[2], horizontalWalls[2]); // right top goal corner
+    corners[3] = new Vector(verticalWalls[2], horizontalWalls[3]); // right bottom goal corner
   }
 
   public Rink getRink() {
@@ -66,7 +71,7 @@ public class Physics {
     private record CollisionPair(Movable o1, Movable o2, Vector pos, Float xory, Collision collisionType, double percentage){}
     private PriorityQueue<CollisionPair> pqueue = new PriorityQueue<>(Comparator.comparingDouble(entry -> entry.percentage()));
 
-    public void physicsOrder(float dt) {    // is this a good name? idk
+    public void update(float dt) {
         double maxFrameFraction = 1;                    // used to limit calculations to within the current frame
         checkForCollisions(maxFrameFraction, dt);       // predicts and adds all next collissions within this frame to a priorityqueue
         while (!pqueue.isEmpty()) {                     // ends collission logic when all collissions this frame have occured
@@ -121,8 +126,11 @@ public class Physics {
                             if (fraction <= maxFrameFraction && fraction >= 0)
                                 frameFraction = fraction;
                         }
-                    }
-                }
+                    }   // C, A and B are from the quadratic formula and calculated in order,
+                }       // checking that they have valid values each time.
+                        // The entire equation calculates the fraction of how much of the movement
+                        // that is supposed to happen this frame is needed for a collission to occur
+                        // between two moving objects
                 if (frameFraction >= 0) {
                     pqueue.add(new CollisionPair(objects[i], objects[j], null, null, Collision.MOVING, frameFraction));
                 }
@@ -157,13 +165,16 @@ public class Physics {
                             if (fraction <= maxFrameFraction && fraction >= 0)
                                 frameFraction = fraction;
                         }
-                    }
-                }
+                    }       // C, A and B are from the quadratic formula and calculated in order,
+                }           // checking that they have valid values each time.
+                            // The entire equation calculates the fraction of how much of the movement
+                            // that is supposed to happen this frame is needed for a collission to occur
+                            // between a moving object and a corner
                 if (frameFraction >= 0) {
                     Vector pos2 = objects[i].getPosition().moveBy(new Vector((float) (vx * m * frameFraction), (float) (vy * m * frameFraction)), dt);
                     float x2 = pos2.x();
-                    float y2 = pos2.y();
-                    if (x2 > verticalWalls[0] && x2 < verticalWalls[2] && y2 > corners[0].y() && y2 < corners[1].y()) {
+                    float y2 = pos2.y();    // make sure a corner isn't hit when a wall should be hit
+                    if (x2 > verticalWalls[0] && x2 < verticalWalls[2] && y2 > horizontalWalls[2] && y2 < horizontalWalls[3]) {
                         pqueue.add(new CollisionPair(objects[i], null, corners[j], null, Collision.CORNER, frameFraction));
                     }
                 }
@@ -186,9 +197,9 @@ public class Physics {
                     frameFraction = (wx - x1 - r) / (vx * m * dt);
                 else
                     frameFraction = (wx - x1 + r) / (vx * m * dt);
-
+    // the puck ignores the middle wall and can pass through the side walls when entering the goal
                 float y2 = objects[i].getPosition().moveBy(new Vector(vx * m * frameFraction, objects[i].getDirection().y() * m * frameFraction), dt).y();
-                if (frameFraction <= maxFrameFraction && frameFraction > 0 && !(objects[i].getClass() == Puck.class && y2 > corners[0].y() && y2 < corners[1].y()))
+                if (frameFraction <= maxFrameFraction && frameFraction > 0 && !(objects[i].getClass() == Puck.class && y2 > horizontalWalls[2] && y2 < horizontalWalls[3]))
                     pqueue.add(new CollisionPair(objects[i], null, null, verticalWalls[j], Collision.VERTICAL, frameFraction));
             }
         }
@@ -207,8 +218,9 @@ public class Physics {
                     frameFraction = (wy - y1 - r) / (vy * m * dt);
                 else
                     frameFraction = (wy - y1 + r) / (vy * m * dt);
-
-                if (frameFraction <= maxFrameFraction && frameFraction > 0)
+    // only objects inside the goal hit the goal walls
+                float x2 = objects[i].getPosition().moveBy(new Vector(objects[i].getDirection().x() * m * frameFraction, vy * m * frameFraction), dt).x();
+                if (frameFraction <= maxFrameFraction && frameFraction > 0  && !(x2 > verticalWalls[0] && x2 < verticalWalls[2] && j >= 2))
                     pqueue.add(new CollisionPair(objects[i], null, null, horizontalWalls[j], Collision.HORIZONTAL, frameFraction));
             }
         }
@@ -283,14 +295,14 @@ public class Physics {
         obj1.setDirection(newVelocity);
         obj1.setSpeed(newSpeed);
     }
-    private void collideVerticalWalls(Movable o1, Float x){
+    private void collideVerticalWalls(Movable o1, Float x){     // inverts x direction
         if (o1.getPosition().x() < x)
             o1.setDirection(new Vector(Math.abs(o1.getDirection().x()) * -1, o1.getDirection().y()));
         else
             o1.setDirection(new Vector(Math.abs(o1.getDirection().x()), o1.getDirection().y()));
     }
     
-    private void collideHorizontalWalls(Movable o1, Float y) {
+    private void collideHorizontalWalls(Movable o1, Float y) {  // inverts y direction
         if (o1.getPosition().y() < y)
             o1.setDirection(new Vector(o1.getDirection().x(), Math.abs(o1.getDirection().y()) * -1));
         else

@@ -10,6 +10,8 @@ public class Model {
   private final Timer timer = new Timer(MATCH_LENGTH);
 
   private final Striker[] players = new Striker[2];
+  public final Rink rink = new Rink(100, 50, 1600, 800, 80);
+  public final Puck puck = new Puck(900, rink.getCenterY());
 
   public Model() {
     players[0] = new Striker(new Vector(1400, 415));
@@ -18,7 +20,7 @@ public class Model {
     objs[0] = players[0];
     objs[1] = players[1];
     objs[2] = puck;
-    physics = new Physics(objs);
+    physics = new Physics(objs, puck, rink);
   }
 
   public Rink getRink() {
@@ -63,7 +65,7 @@ public class Model {
     addInputs(); // V: I don't understand the naming here. Have you defined what an "input" is?
     // Seems to me that this method is really `updatePlayers`.
     /* Physics */
-    physics.accurateCollisionsAndMovementWithFriction(dt);
+    physics.update(dt);
     /* Check goals */
     // V: breaks Law of Demeter
     physics.rink.checkGoals(physics.puck, score);

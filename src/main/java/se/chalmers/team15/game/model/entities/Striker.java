@@ -11,7 +11,7 @@ public class Striker implements Movable {
   private float speed = 0;
   private float weight = 1;
 
-  private static final float RADIUS = 50;
+  private float RADIUS = 50;
 
   public Striker(Vector position) {
     this.position = position;
@@ -51,6 +51,10 @@ public class Striker implements Movable {
 
   public float getRadius() {
     return RADIUS;
+  }
+
+  public void setRadius(float RADIUS) {
+    this.RADIUS = RADIUS;
   }
 
   public void reset(float spawnPos, float centerY) {

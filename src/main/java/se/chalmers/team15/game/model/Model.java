@@ -11,6 +11,8 @@ import se.chalmers.team15.game.model.scoring.Score;
 import se.chalmers.team15.game.model.state.GameState;
 import se.chalmers.team15.game.model.state.PlayingState;
 
+import se.chalmers.team15.game.model.physics.Physics;
+
 public class Model {
   private final int MATCH_LENGTH = 180; // 3 min match length
 
@@ -30,7 +32,11 @@ public class Model {
   public Model() {
     players[0] = new Striker(new Vector(1400, 415));
     players[1] = new Striker(new Vector(200, 415));
-    physics = new Physics(this);
+    Movable[] objs = new Movable[3];
+    objs[0] = players[0];
+    objs[1] = players[1];
+    objs[2] = puck;
+    physics = new Physics(objs, puck, rink);
   }
 
   public GameState getState() {
@@ -93,7 +99,7 @@ public class Model {
     /* Game Loop */
     timer.update(dt);
     updatePlayers();
-    physics.accurateCollisionsAndMovementWithFriction(dt);
+    physics.update(dt);
     rink.checkGoals(puck, score);
   }
 

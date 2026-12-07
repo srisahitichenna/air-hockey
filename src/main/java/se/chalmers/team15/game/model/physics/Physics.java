@@ -4,6 +4,7 @@ import java.util.Comparator;
 import java.util.PriorityQueue;
 
 import se.chalmers.team15.game.model.Model;
+import se.chalmers.team15.game.model.entities.Puck;
 
 // V: This really needs a docstring. What responsibilities does this class have? That should also be
 // reflected in its name. Is it a `CollisionHandler`?

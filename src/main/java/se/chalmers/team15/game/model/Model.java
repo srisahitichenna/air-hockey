@@ -2,6 +2,8 @@ package se.chalmers.team15.game.model;
 
 import java.util.Random;
 
+import se.chalmers.team15.game.model.physics.Physics;
+
 public class Model {
   private final int MATCH_LENGTH = 180; // 3 min match length
 

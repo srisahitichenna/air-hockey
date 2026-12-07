@@ -1,4 +1,7 @@
-package se.chalmers.team15.game.model;
+package se.chalmers.team15.game.model.entities;
+
+import se.chalmers.team15.game.model.physics.Movable;
+import se.chalmers.team15.game.model.physics.Vector;
 
 public class Puck implements Movable {
   // Variables
@@ -50,4 +53,10 @@ public class Puck implements Movable {
   public void setSpeed(float newSpeed) {
     speed = newSpeed;
   }
+
+  public void reset(float x, float y) {
+    setSpeed(0);
+    setDirection(new Vector(0, 0));
+    setPosition(new Vector(x, y));
+  };
 }

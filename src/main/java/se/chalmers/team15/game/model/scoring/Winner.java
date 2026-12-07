@@ -1,4 +1,4 @@
-package se.chalmers.team15.game.model;
+package se.chalmers.team15.game.model.scoring;
 
 public enum Winner {
   PLAYER1,

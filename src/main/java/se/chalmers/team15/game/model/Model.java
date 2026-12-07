@@ -1,6 +1,15 @@
 package se.chalmers.team15.game.model;
 
-import java.util.Random;
+import static com.raylib.Colors.BLUE;
+
+import se.chalmers.team15.game.model.entities.Power;
+import se.chalmers.team15.game.model.entities.Puck;
+import se.chalmers.team15.game.model.entities.Striker;
+import se.chalmers.team15.game.model.physics.Physics;
+import se.chalmers.team15.game.model.physics.Vector;
+import se.chalmers.team15.game.model.scoring.Score;
+import se.chalmers.team15.game.model.state.GameState;
+import se.chalmers.team15.game.model.state.PlayingState;
 
 import se.chalmers.team15.game.model.physics.Physics;
 
@@ -11,9 +20,14 @@ public class Model {
   private final Score score = new Score();
   private final Timer timer = new Timer(MATCH_LENGTH);
 
-  private final Striker[] players = new Striker[2];
   public final Rink rink = new Rink(100, 50, 1600, 800, 80);
   public final Puck puck = new Puck(900, rink.getCenterY());
+  public final Power power = new Power(400, 400, "speed", BLUE);
+
+  private final Striker[] players = new Striker[2];
+
+  /* Game starts in PlayingState */
+  private GameState state = new PlayingState();
 
   public Model() {
     players[0] = new Striker(new Vector(1400, 415));
@@ -25,12 +39,32 @@ public class Model {
     physics = new Physics(objs, puck, rink);
   }
 
+  public GameState getState() {
+    return state;
+  }
+
+  public void setState(GameState state) {
+    this.state = state;
+  }
+
+  public void updateFrame(float dt) {
+    state.updateFrame(this, dt);
+  }
+
+  public void requestRestart() {
+    state.restartRequested(this);
+  }
+
   public Rink getRink() {
-    return physics.rink;
+    return rink;
   }
 
   public Puck getPuck() {
-    return physics.puck;
+    return puck;
+  }
+
+  public Power getPower() {
+    return power;
   }
 
   public Score getScore() {
@@ -61,19 +95,15 @@ public class Model {
 
   /** Advances the simulation by {@code dt} seconds. */
   public void update(float dt) {
-    /* Timer */
+
+    /* Game Loop */
     timer.update(dt);
-    /* Inputs */
-    addInputs(); // V: I don't understand the naming here. Have you defined what an "input" is?
-    // Seems to me that this method is really `updatePlayers`.
-    /* Physics */
+    updatePlayers();
     physics.update(dt);
-    /* Check goals */
-    // V: breaks Law of Demeter
-    physics.rink.checkGoals(physics.puck, score);
+    rink.checkGoals(puck, score);
   }
 
-  private void addInputs() {
+  private void updatePlayers() {
     for (int i = 0; i < players.length; i++) {
       float dirX = players[i].getDirection().x();
       float dirY = players[i].getDirection().y();
@@ -85,34 +115,17 @@ public class Model {
   }
 
   public void startMatch() {
-    /* Resets score */
+
     score.resetScore();
 
-    final float centerY = physics.rink.getCenterY(); // V: breaking Law of Demeter again
+    final float centerY = rink.getCenterY();
+    final float centerX = rink.getCenterX();
 
-    /* Resets puck */
-    // V: If you had a `resetPuck` method, you wouldn't even need the comment! That
-    // is something you
-    // should generally strive for, writing methods with descriptive enough names so
-    // that you don't
-    // need comments. Comments should explain **why** something is being done, not
-    // what is done.
-    // V: breaking Law of Demeter again, I'll stop mentioning it from now on..
-    physics.puck.setPosition(new Vector(physics.rink.getCenterX(), centerY));
-    physics.puck.setSpeed(0);
-    // reset speed of strikers?
+    puck.reset(centerX, centerY);
 
-    /* Resets strikers with random pos */
-    // V: should also be a method. This is what we mean by "functional
-    // decomposition".
-    Random random = new Random();
-    float y1 = centerY + random.nextInt(-50, 50);
-    float y2 = centerY + random.nextInt(-50, 50);
-    float quarter = physics.rink.getWidth() / 4f;
-    getPlayer1().setPosition(new Vector(physics.rink.getRight() - quarter, y1));
-    getPlayer2().setPosition(new Vector(physics.rink.getLeft() + quarter, y2));
+    players[0].reset(1350, centerY);
+    players[1].reset(450, centerY);
 
-    /* Resets timer, and starts timer */
     timer.resetTimer();
     timer.startTimer();
   }

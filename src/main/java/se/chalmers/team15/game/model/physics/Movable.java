@@ -1,6 +1,5 @@
-package se.chalmers.team15.game.model;
+package se.chalmers.team15.game.model.physics;
 
-// V: Use Capital case //fixat:)
 public interface Movable {
 
   // Getters
@@ -21,4 +20,6 @@ public interface Movable {
   public float getWeight();
 
   public void setWeight(float newWeight);
+
+  public void reset(float x, float y);
 }

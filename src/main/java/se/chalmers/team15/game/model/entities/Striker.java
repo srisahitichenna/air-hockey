@@ -1,4 +1,9 @@
-package se.chalmers.team15.game.model;
+package se.chalmers.team15.game.model.entities;
+
+import java.util.Random;
+
+import se.chalmers.team15.game.model.physics.Movable;
+import se.chalmers.team15.game.model.physics.Vector;
 
 public class Striker implements Movable {
   private Vector position;
@@ -6,7 +11,7 @@ public class Striker implements Movable {
   private float speed = 0;
   private float weight = 1;
 
-  private static final float RADIUS = 50;
+  private float RADIUS = 50;
 
   public Striker(Vector position) {
     this.position = position;
@@ -47,4 +52,17 @@ public class Striker implements Movable {
   public float getRadius() {
     return RADIUS;
   }
+
+  public void setRadius(float RADIUS) {
+    this.RADIUS = RADIUS;
+  }
+
+  public void reset(float spawnPos, float centerY) {
+    Random random = new Random();
+    float offset = centerY + random.nextInt(-50, 50);
+
+    setSpeed(0);
+    setDirection(new Vector(0, 0));
+    setPosition(new Vector(spawnPos, offset));
+  };
 }

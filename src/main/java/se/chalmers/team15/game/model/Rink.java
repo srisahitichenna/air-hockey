@@ -1,5 +1,9 @@
 package se.chalmers.team15.game.model;
 
+import se.chalmers.team15.game.model.entities.Puck;
+import se.chalmers.team15.game.model.physics.Vector;
+import se.chalmers.team15.game.model.scoring.Score;
+
 public class Rink {
   private final float x;
   private final float y;
@@ -63,25 +67,19 @@ public class Rink {
   }
 
   public GoalSide checkGoal(Vector puck) {
-    if (Math.abs(puck.y() - getCenterY()) >= GOAL_HALF_HEIGHT)
-      return GoalSide.NONE;
+    if (Math.abs(puck.y() - getCenterY()) >= GOAL_HALF_HEIGHT) return GoalSide.NONE;
 
-    if (puck.x() <= getLeft())
-      return GoalSide.LEFT;
-    if (puck.x() >= getRight())
-      return GoalSide.RIGHT;
+    if (puck.x() <= getLeft()) return GoalSide.LEFT;
+    if (puck.x() >= getRight()) return GoalSide.RIGHT;
     return GoalSide.NONE;
   }
 
   public void checkGoals(Puck puck, Score score) {
     GoalSide goal = checkGoal(puck.getPosition());
-    if (goal == GoalSide.NONE)
-      return;
+    if (goal == GoalSide.NONE) return;
 
-    if (goal == GoalSide.LEFT)
-      score.addPlayer2(); // right player scored
-    else
-      score.addPlayer1(); // left player scored
+    if (goal == GoalSide.LEFT) score.increasePlayer2Score(); // right player scored
+    else score.increasePlayer1Score(); // left player scored
 
     puck.setPosition(new Vector(getCenterX(), getCenterY()));
     puck.setSpeed(0);

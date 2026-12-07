@@ -3,7 +3,7 @@ package se.chalmers.team15.game.controller;
 import static com.raylib.Raylib.*;
 
 import se.chalmers.team15.game.model.Model;
-import se.chalmers.team15.game.view.WinnerView;
+import se.chalmers.team15.game.view.components.Button;
 
 public class Controller {
   /** Speed while an arrow key is held, in pixels per second. */
@@ -15,7 +15,7 @@ public class Controller {
   private final int KEY_RIGHT;
   private final int KEY_UP;
   private final int KEY_DOWN;
-  private final WinnerView winnerView;
+  private final Button playAgainButton;
 
   public Controller(
       Model model,
@@ -24,24 +24,21 @@ public class Controller {
       int KEY_RIGHT,
       int KEY_UP,
       int KEY_DOWN,
-      WinnerView winnerView) {
+      Button playAgainButton) {
     this.strikerNr = strikerNr;
     this.model = model;
     this.KEY_LEFT = KEY_LEFT;
     this.KEY_RIGHT = KEY_RIGHT;
     this.KEY_UP = KEY_UP;
     this.KEY_DOWN = KEY_DOWN;
-    this.winnerView = winnerView;
+    this.playAgainButton = playAgainButton;
   }
 
   public void update() {
-    // V: Hmm, this looks a bit weird to me, but maybe OK. I think having the
-    // winnerView accept an
-    // onPlayAgainClickListener would fix this.
     if (model.getTimer().isFinished()) {
 
-      if (winnerView.isPlayAgainClicked()) {
-        model.startMatch();
+      if (playAgainButton.isClicked()) {
+        model.requestRestart();
       }
 
       return;

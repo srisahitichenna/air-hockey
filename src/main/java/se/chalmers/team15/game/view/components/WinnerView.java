@@ -1,4 +1,4 @@
-package se.chalmers.team15.game.view;
+package se.chalmers.team15.game.view.components;
 
 import static com.raylib.Colors.BLACK;
 import static com.raylib.Colors.WHITE;
@@ -13,18 +13,19 @@ import se.chalmers.team15.game.model.Model;
 
 public class WinnerView {
 
-  private Button playAgainButton;
+  private final Button playAgainButton;
 
-  public WinnerView() {
-    playAgainButton = new Button(800, 600, 200, 60, "Play Again");
+  public WinnerView(Button playAgainButton) {
+    this.playAgainButton = playAgainButton;
   }
 
   public void drawWinner(Model model) {
-    String text = switch (model.getScore().getWinner()) {
-      case PLAYER1 -> "PLAYER 1 WINS!";
-      case PLAYER2 -> "PLAYER 2 WINS!";
-      case DRAW -> "IT'S A DRAW!";
-    };
+    String text =
+        switch (model.getScore().getWinner()) {
+          case PLAYER1 -> "PLAYER 1 WINS!";
+          case PLAYER2 -> "PLAYER 2 WINS!";
+          case DRAW -> "IT'S A DRAW!";
+        };
 
     int fontsize = 120;
     int x = (GetScreenWidth() - MeasureText(text, fontsize)) / 2;
@@ -36,7 +37,7 @@ public class WinnerView {
     playAgainButton.draw();
   }
 
-  public boolean isPlayAgainClicked() {
-    return playAgainButton.isClicked();
+  public Button getPlayAgainButton() {
+    return playAgainButton;
   }
 }

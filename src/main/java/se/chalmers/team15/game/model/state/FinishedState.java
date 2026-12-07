@@ -1,0 +1,20 @@
+package se.chalmers.team15.game.model.state;
+
+import se.chalmers.team15.game.model.Model;
+
+public class FinishedState implements GameState {
+
+  @Override
+  public void updateFrame(Model model, float dt) {}
+
+  @Override
+  public void restartRequested(Model model) {
+    model.startMatch();
+    model.setState(new PlayingState());
+  }
+
+  @Override
+  public boolean isFinished() {
+    return true;
+  }
+}

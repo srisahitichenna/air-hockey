@@ -41,13 +41,12 @@
 
 package se.chalmers.team15.game;
 
-import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
 import se.chalmers.team15.game.controller.Controller;
 import se.chalmers.team15.game.model.Model;
 import se.chalmers.team15.game.view.View;
-import se.chalmers.team15.game.view.WinnerView;
+import se.chalmers.team15.game.view.components.Button;
 
 public class Main {
   private static final int SCREEN_WIDTH = 1800;
@@ -60,19 +59,18 @@ public class Main {
     SetTargetFPS(FRAMES_PER_SECOND);
 
     Model model = new Model();
-    View view = new View(model);
 
-    // V: Having a separate WinnerView looks weird. UPDATE: you already have a
-    // WinnerView inside the
-    // View, so why have another one here?..
-    WinnerView winnerView = new WinnerView();
+    Button playAgainButton = new Button(800, 600, 200, 60, "Play Again");
 
-    Controller controller = new Controller(model, 0, KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN, winnerView);
+    View view = new View(model, playAgainButton);
+
+    Controller controller =
+        new Controller(model, 0, KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN, playAgainButton);
 
     // V: Why do you need two controllers? UPDATE: I know understand that it's for
     // the two separate
     // players, which makes a lot of sense.
-    Controller controller2 = new Controller(model, 1, KEY_A, KEY_D, KEY_W, KEY_S, winnerView);
+    Controller controller2 = new Controller(model, 1, KEY_A, KEY_D, KEY_W, KEY_S, playAgainButton);
 
     model.startMatch();
 
@@ -80,9 +78,8 @@ public class Main {
       float dt = GetFrameTime();
       controller.update();
       controller2.update();
-      ClearBackground(BLACK); // V: why is this not inside the View?
 
-      model.update(dt);
+      model.updateFrame(dt);
       view.update();
     }
 

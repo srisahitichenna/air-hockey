@@ -10,6 +10,7 @@ import se.chalmers.team15.game.model.Vector;
 // V: This reads very nicely
 public class View {
   private final Model model;
+  private Button playAgainButton;
 
   private final RinkView rinkView =
       new RinkView(); // V: Why not give RinkView the Rink so that you don't have to pass
@@ -20,15 +21,17 @@ public class View {
           rinkView); // V: Just pass in the offsets instead of the whole RinkView. Otherwise, this
   // makes me think that a ScoreView contains a RinkView, which is not the case.
   private final TimerView timerView = new TimerView(rinkView);
-  private final WinnerView winnerView = new WinnerView();
+  private final WinnerView winnerView;
 
-  public View(Model model) {
+  public View(Model model, Button playAgainButton) {
     this.model = model;
+    this.winnerView = new WinnerView(playAgainButton);
   }
 
   // V: Good functional decomposition. More methods should look like this.
   public void update() {
     BeginDrawing();
+    ClearBackground(BLACK);
     drawMap();
     drawStrikers();
     drawPuck();

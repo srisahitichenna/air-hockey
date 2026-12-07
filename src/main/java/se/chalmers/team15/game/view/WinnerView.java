@@ -13,10 +13,10 @@ import se.chalmers.team15.game.model.Model;
 
 public class WinnerView {
 
-  private Button playAgainButton;
+  private final Button playAgainButton;
 
-  public WinnerView() {
-    playAgainButton = new Button(800, 600, 200, 60, "Play Again");
+  public WinnerView(Button playAgainButton) {
+    this.playAgainButton = playAgainButton;
   }
 
   public void drawWinner(Model model) {

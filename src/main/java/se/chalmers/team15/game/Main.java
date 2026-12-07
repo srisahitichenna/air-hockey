@@ -45,8 +45,8 @@ import static com.raylib.Raylib.*;
 
 import se.chalmers.team15.game.controller.Controller;
 import se.chalmers.team15.game.model.Model;
-import se.chalmers.team15.game.view.Button;
 import se.chalmers.team15.game.view.View;
+import se.chalmers.team15.game.view.components.Button;
 
 public class Main {
   private static final int SCREEN_WIDTH = 1800;

@@ -1,7 +1,9 @@
-package se.chalmers.team15.game.model;
+package se.chalmers.team15.game.model.physics;
 
 import java.util.Comparator;
 import java.util.PriorityQueue;
+
+import se.chalmers.team15.game.model.Model;
 
 // V: This really needs a docstring. What responsibilities does this class have? That should also be
 // reflected in its name. Is it a `CollisionHandler`?

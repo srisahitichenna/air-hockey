@@ -1,7 +1,12 @@
 package se.chalmers.team15.game.model;
 
-import se.chalmers.team15.game.model.StatePattern.GameState;
-import se.chalmers.team15.game.model.StatePattern.PlayingState;
+import se.chalmers.team15.game.model.entities.Puck;
+import se.chalmers.team15.game.model.entities.Striker;
+import se.chalmers.team15.game.model.physics.Physics;
+import se.chalmers.team15.game.model.physics.Vector;
+import se.chalmers.team15.game.model.scoring.Score;
+import se.chalmers.team15.game.model.state.GameState;
+import se.chalmers.team15.game.model.state.PlayingState;
 
 public class Model {
   private final int MATCH_LENGTH = 180; // 3 min match length

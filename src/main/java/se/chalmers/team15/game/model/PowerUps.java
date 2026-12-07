@@ -1,5 +1,6 @@
 package se.chalmers.team15.game.model;
 
+import se.chalmers.team15.game.model.entities.Power;
 import se.chalmers.team15.game.model.entities.Striker;
 import se.chalmers.team15.game.model.physics.Vector;
 
@@ -11,7 +12,7 @@ public interface PowerUps {
 
     public Float getRadius();
 
-    public void setRadius(Float radius );
+    public void setRadius(Float radius);
 
     public Vector getPosition();
 
@@ -28,9 +29,5 @@ public interface PowerUps {
     public void setPower(Power power);
 
     public Power getPower();
-
-
-
-
 
 }

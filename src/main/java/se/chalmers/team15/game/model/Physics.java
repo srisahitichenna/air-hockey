@@ -98,107 +98,99 @@ public class Physics {
     private void checkMovingCollision(double maxFrameFraction, float dt){
         for (int i = 0; i < objects.length; i++) {
             for (int j = i + 1; j < objects.length; j++) {
-                float x1 = objects[i].getPosition().x();
-                float y1 = objects[i].getPosition().y();
-                float vx = objects[i].getDirection().x();
-                float vy = objects[i].getDirection().y();
-                float m = objects[i].getSpeed();
-                float r = objects[i].getRadius();
-                float v2x = objects[j].getDirection().x();
-                float v2y = objects[j].getDirection().y();
-                float m2 = objects[j].getSpeed();
-                float x3 = objects[j].getPosition().x();
-                float y3 = objects[j].getPosition().y();
-                float r2 = objects[j].getRadius();
-                double C = Math.pow((x3 - x1), 2) + Math.pow((y3 - y1), 2) - Math.pow((r + r2), 2);
-                double approaching = (x3 - x1) * (v2x * m2 - vx * m) + (y3 - y1) * (v2y * m2 - vy * m);
+                float xPos1 = objects[i].getPosition().x();
+                float yPos1 = objects[i].getPosition().y();
+                float vectorX1 = objects[i].getDirection().x();
+                float vectorY1 = objects[i].getDirection().y();
+                float magnitude = objects[i].getSpeed();
+                float radius = objects[i].getRadius();
+                float vectorX2 = objects[j].getDirection().x();
+                float vectorY2 = objects[j].getDirection().y();
+                float magnitude2 = objects[j].getSpeed();
+                float xPos2 = objects[j].getPosition().x();
+                float yPos2 = objects[j].getPosition().y();
+                float radius2 = objects[j].getRadius();
+                double C = Math.pow((xPos2 - xPos1), 2) + Math.pow((yPos2 - yPos1), 2) - Math.pow((radius + radius2), 2);
+                double approaching = (xPos2 - xPos1) * (vectorX2 * magnitude2 - vectorX1 * magnitude) + (yPos2 - yPos1) * (vectorY2 * magnitude2 - vectorY1 * magnitude);
                 double frameFraction = -1;
                 if (C <= 0) {
                     if (approaching < 0)
                         frameFraction = 0;
                 } else {
-                    double A = Math.pow((v2x * m2 * dt - vx * m * dt), 2) + Math.pow((v2y * m2 * dt - vy * m * dt), 2);
+                    double A = Math.pow((vectorX2 * magnitude2 * dt - vectorX1 * magnitude * dt), 2) + Math.pow((vectorY2 * magnitude2 * dt - vectorY1 * magnitude * dt), 2);
                     if (A != 0) {
-                        double B = 2 * (x3 - x1) * (v2x * m2 * dt - vx * m * dt) + 2 * (y3 - y1) * (v2y * m2 * dt - vy * m * dt);
+                        double B = 2 * (xPos2 - xPos1) * (vectorX2 * magnitude2 * dt - vectorX1 * magnitude * dt) + 2 * (yPos2 - yPos1) * (vectorY2 * magnitude2 * dt - vectorY1 * magnitude * dt);
                         double discriminant = Math.pow(B, 2) - 4 * A * C;
                         if (discriminant >= 0) {
                             double fraction = (-B - Math.sqrt(discriminant)) / (2 * A);
                             if (fraction <= maxFrameFraction && fraction >= 0)
                                 frameFraction = fraction;
                         }
-                    }   // C, A and B are from the quadratic formula and calculated in order,
-                }       // checking that they have valid values each time.
-                        // The entire equation calculates the fraction of how much of the movement
-                        // that is supposed to happen this frame is needed for a collission to occur
-                        // between two moving objects
-                if (frameFraction >= 0) {
-                    pqueue.add(new CollisionPair(objects[i], objects[j], null, null, Collision.MOVING, frameFraction));
+                    }   
                 }
-            }
-        }
-    }
+                if (frameFraction >= 0) {   // if equation calculated: add collission to queue
+                    pqueue.add(new CollisionPair(objects[i], objects[j], null, null, Collision.MOVING, frameFraction));
+                }   // C, A and B are from the quadratic formula and calculated in order,       
+            }       // checking that they have valid values each time.                          
+        }           // The entire equation calculates the fraction of how much of the movement  
+    }               // that is supposed to happen this frame is needed for a collission to occur
+                    // between two moving objects
 
     public void checkCornerCollision(double maxFrameFraction, float dt){
         for (int i = 0; i < objects.length; i++) {
             for (int j = 0; j < corners.length && i == 2; j++) {
-                float x1 = objects[i].getPosition().x();
-                float y1 = objects[i].getPosition().y();
-                float vx = objects[i].getDirection().x();
-                float vy = objects[i].getDirection().y();
-                float m = objects[i].getSpeed();
-                float r = objects[i].getRadius();
-                float x3 = corners[j].x();
-                float y3 = corners[j].y();
-                double C = Math.pow((x3 - x1), 2) + Math.pow((y3 - y1), 2) - Math.pow((r), 2);
-                double approaching = (x3 - x1) * (-vx * m) + (y3 - y1) * (-vy * m);
+                float xPos1 = objects[i].getPosition().x();
+                float yPos1 = objects[i].getPosition().y();
+                float vectorX = objects[i].getDirection().x();
+                float vectorY = objects[i].getDirection().y();
+                float magnitude = objects[i].getSpeed();
+                float radius = objects[i].getRadius();
+                float xPos2 = corners[j].x();
+                float yPos2 = corners[j].y();
+                double C = Math.pow((xPos2 - xPos1), 2) + Math.pow((yPos2 - yPos1), 2) - Math.pow((radius), 2);
+                double approaching = (xPos2 - xPos1) * (-vectorX * magnitude) + (yPos2 - yPos1) * (-vectorY * magnitude);
                 double frameFraction = -1;
                 if (C <= 0) {
                     if (approaching < 0)
                         frameFraction = 0;
                 } else {
-                    double A = Math.pow(m * dt, 2) * (Math.pow(vx, 2) + Math.pow(vy, 2));
+                    double A = Math.pow(magnitude * dt, 2) * (Math.pow(vectorX, 2) + Math.pow(vectorY, 2));
                     if (A != 0) {
-                        double B = -2 * m * dt * (vx * (x3 - x1) + vy * (y3 - y1));
+                        double B = -2 * magnitude * dt * (vectorX * (xPos2 - xPos1) + vectorY * (yPos2 - yPos1));
                         double discriminant = Math.pow(B, 2) - 4 * A * C;
                         if (discriminant >= 0) {
                             double fraction = (-B - Math.sqrt(discriminant)) / (2 * A);
                             if (fraction <= maxFrameFraction && fraction >= 0)
                                 frameFraction = fraction;
                         }
-                    }       // C, A and B are from the quadratic formula and calculated in order,
-                }           // checking that they have valid values each time.
-                            // The entire equation calculates the fraction of how much of the movement
-                            // that is supposed to happen this frame is needed for a collission to occur
-                            // between a moving object and a corner
-                if (frameFraction >= 0) {
-                    Vector pos2 = objects[i].getPosition().moveBy(new Vector((float) (vx * m * frameFraction), (float) (vy * m * frameFraction)), dt);
-                    float x2 = pos2.x();
-                    float y2 = pos2.y();    // make sure a corner isn't hit when a wall should be hit
-                    if (x2 > verticalWalls[0] && x2 < verticalWalls[2] && y2 > horizontalWalls[2] && y2 < horizontalWalls[3]) {
+                    }   // if equation calculated: make sure a corner isn't hit when a wall should be hit
+                if (frameFraction >= 0) {   // and then add collission to queue
+                    Vector hitPos = objects[i].getPosition().moveBy(new Vector((float) (vectorX * magnitude * frameFraction), (float) (vectorY * magnitude * frameFraction)), dt);  
+                    if (hitPos.x() > verticalWalls[0] && hitPos.x() < verticalWalls[2] && hitPos.y() > horizontalWalls[2] && hitPos.y() < horizontalWalls[3]) {
                         pqueue.add(new CollisionPair(objects[i], null, corners[j], null, Collision.CORNER, frameFraction));
-                    }
-                }
-            }
-        }
-    }
+                    }   // C, A and B are from the quadratic formula and calculated in order,       
+                }       // checking that they have valid values each time.                          
+            }           // The entire equation calculates the fraction of how much of the movement  
+        }               // that is supposed to happen this frame is needed for a collission to occur
+    }                   // between a moving object and a corner
 
     public void checkVerticalWallCollision(double maxFrameFraction, float dt){
         for (int i = 0; i < objects.length; i++) {
             for (int j = 0; j < verticalWalls.length; j++) {
-                float x1 = objects[i].getPosition().x();
-                float vx = objects[i].getDirection().x();
-                float m = objects[i].getSpeed();
-                float r = objects[i].getRadius(); 
-                if (i == 2 && j == 1)
+                if (i == 2 && j == 1) // the puck will not collide with the middle wall
                     continue;
-                float wx = verticalWalls[j];
+                float xPos = objects[i].getPosition().x();
+                float vectorX = objects[i].getDirection().x();
+                float magnitude = objects[i].getSpeed();
+                float radius = objects[i].getRadius(); 
+                float wallPosX = verticalWalls[j];
                 float frameFraction = 0;
-                if (vx > 0)
-                    frameFraction = (wx - x1 - r) / (vx * m * dt);
+                if (vectorX > 0)    // chooses negative or positive root in equation based on direction to calculate earliest collission
+                    frameFraction = (wallPosX - xPos - radius) / (vectorX * magnitude * dt);
                 else
-                    frameFraction = (wx - x1 + r) / (vx * m * dt);
-    // the puck ignores the middle wall and can pass through the side walls when entering the goal
-                float y2 = objects[i].getPosition().moveBy(new Vector(vx * m * frameFraction, objects[i].getDirection().y() * m * frameFraction), dt).y();
+                    frameFraction = (wallPosX - xPos + radius) / (vectorX * magnitude * dt);
+                // the puck can pass through the side walls when entering the goal
+                float y2 = objects[i].getPosition().moveBy(new Vector(vectorX * magnitude * frameFraction, objects[i].getDirection().y() * magnitude * frameFraction), dt).y();
                 if (frameFraction <= maxFrameFraction && frameFraction > 0 && !(objects[i].getClass() == Puck.class && y2 > horizontalWalls[2] && y2 < horizontalWalls[3]))
                     pqueue.add(new CollisionPair(objects[i], null, null, verticalWalls[j], Collision.VERTICAL, frameFraction));
             }
@@ -208,18 +200,18 @@ public class Physics {
     public void checkHorizontalWallCollision(double maxFrameFraction, float dt){
         for (int i = 0; i < objects.length; i++) {
             for (int j = 0; j < horizontalWalls.length; j++) {
-                float y1 = objects[i].getPosition().y();
-                float vy = objects[i].getDirection().y();
-                float m = objects[i].getSpeed();
-                float r = objects[i].getRadius(); 
-                float wy = horizontalWalls[j];
+                float yPos = objects[i].getPosition().y();
+                float yDir = objects[i].getDirection().y();
+                float magnitude = objects[i].getSpeed();
+                float radius = objects[i].getRadius(); 
+                float wallPosY = horizontalWalls[j];
                 float frameFraction = 0;
-                if (vy > 0)
-                    frameFraction = (wy - y1 - r) / (vy * m * dt);
+                if (yDir > 0) // chooses negative or positive root in equation based on direction to calculate earliest collission
+                    frameFraction = (wallPosY - yPos - radius) / (yDir * magnitude * dt);
                 else
-                    frameFraction = (wy - y1 + r) / (vy * m * dt);
-    // only objects inside the goal hit the goal walls
-                float x2 = objects[i].getPosition().moveBy(new Vector(objects[i].getDirection().x() * m * frameFraction, vy * m * frameFraction), dt).x();
+                    frameFraction = (wallPosY - yPos + radius) / (yDir * magnitude * dt);
+                // only objects inside the goal hit the goal walls
+                float x2 = objects[i].getPosition().moveBy(new Vector(objects[i].getDirection().x() * magnitude * frameFraction, yDir * magnitude * frameFraction), dt).x();
                 if (frameFraction <= maxFrameFraction && frameFraction > 0  && !(x2 > verticalWalls[0] && x2 < verticalWalls[2] && j >= 2))
                     pqueue.add(new CollisionPair(objects[i], null, null, horizontalWalls[j], Collision.HORIZONTAL, frameFraction));
             }

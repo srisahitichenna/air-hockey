@@ -1,5 +1,6 @@
 package se.chalmers.team15.game.model;
 
+import static com.raylib.Colors.BLUE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
@@ -55,5 +56,14 @@ class ModelTest {
     assertEquals(900, puck.getPosition().x(), TOLERANCE);
     assertEquals(450, puck.getPosition().y(), TOLERANCE);
     assertEquals(0, puck.getSpeed());
+  }
+
+  @Test
+  void powerupGivesStrikerSpeed() {
+    Power power = new Power(100, 100, "Speed", BLUE);
+    Striker player = new Striker(new Vector(1400, 415));
+    float firstSpeed = player.getSpeed();
+    power.applySpeedBoost(player);
+    assertEquals(firstSpeed + 200, player.getSpeed());
   }
 }

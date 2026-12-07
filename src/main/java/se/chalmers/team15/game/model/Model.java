@@ -1,5 +1,7 @@
 package se.chalmers.team15.game.model;
 
+import static com.raylib.Colors.BLUE;
+
 import java.util.Random;
 import se.chalmers.team15.game.model.StatePattern.GameState;
 import se.chalmers.team15.game.model.StatePattern.PlayingState;
@@ -13,6 +15,7 @@ public class Model {
 
   public final Rink rink = new Rink(100, 50, 1600, 800, 80);
   public final Puck puck = new Puck(900, rink.getCenterY());
+  public final Power power = new Power(400, 400, "speed", BLUE);
 
   private final Striker[] players = new Striker[2];
 
@@ -47,6 +50,10 @@ public class Model {
 
   public Puck getPuck() {
     return puck;
+  }
+
+  public Power getPower() {
+    return power;
   }
 
   public Score getScore() {

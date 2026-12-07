@@ -1,5 +1,8 @@
 package se.chalmers.team15.game.model;
 
+import se.chalmers.team15.game.model.entities.Striker;
+import se.chalmers.team15.game.model.physics.Vector;
+
 public interface PowerUps {
 
     public String getColor();

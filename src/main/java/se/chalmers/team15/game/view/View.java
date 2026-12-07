@@ -4,13 +4,17 @@ import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
 import se.chalmers.team15.game.model.Model;
-import se.chalmers.team15.game.model.Puck;
-import se.chalmers.team15.game.model.Vector;
+import se.chalmers.team15.game.model.entities.Puck;
+import se.chalmers.team15.game.model.physics.Vector;
+import se.chalmers.team15.game.view.components.Button;
+import se.chalmers.team15.game.view.components.RinkView;
+import se.chalmers.team15.game.view.components.ScoreView;
+import se.chalmers.team15.game.view.components.TimerView;
+import se.chalmers.team15.game.view.components.WinnerView;
 
 // V: This reads very nicely
 public class View {
   private final Model model;
-  private Button playAgainButton;
 
   private final RinkView rinkView =
       new RinkView(); // V: Why not give RinkView the Rink so that you don't have to pass

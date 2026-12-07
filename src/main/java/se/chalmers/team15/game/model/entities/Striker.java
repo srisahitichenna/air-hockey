@@ -1,6 +1,9 @@
-package se.chalmers.team15.game.model;
+package se.chalmers.team15.game.model.entities;
 
 import java.util.Random;
+
+import se.chalmers.team15.game.model.physics.Movable;
+import se.chalmers.team15.game.model.physics.Vector;
 
 public class Striker implements Movable {
   private Vector position;

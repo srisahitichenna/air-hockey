@@ -1,6 +1,5 @@
 package se.chalmers.team15.game.model;
 
-import java.util.Random;
 import se.chalmers.team15.game.model.StatePattern.GameState;
 import se.chalmers.team15.game.model.StatePattern.PlayingState;
 
@@ -78,7 +77,7 @@ public class Model {
   /** Advances the simulation by {@code dt} seconds. */
   public void update(float dt) {
 
-    /* Gameloop */
+    /* Game Loop */
     timer.update(dt);
     updatePlayers();
     physics.accurateCollisionsAndMovementWithFriction(dt);

@@ -3,17 +3,21 @@ package se.chalmers.team15.game.view;
 import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
+import com.raylib.Raylib.Color;
+
 import se.chalmers.team15.game.model.Model;
-import se.chalmers.team15.game.model.Puck;
-import se.chalmers.team15.game.model.Vector;
+import se.chalmers.team15.game.model.entities.Power;
+import se.chalmers.team15.game.model.entities.Puck;
+import se.chalmers.team15.game.model.physics.Vector;
+import se.chalmers.team15.game.view.components.Button;
 import se.chalmers.team15.game.view.components.RinkView;
 import se.chalmers.team15.game.view.components.ScoreView;
 import se.chalmers.team15.game.view.components.TimerView;
+import se.chalmers.team15.game.view.components.WinnerView;
 
 // V: This reads very nicely
 public class View {
   private final Model model;
-  private Button playAgainButton;
 
   private final RinkView rinkView;
   private final ScoreView scoreView;
@@ -36,6 +40,7 @@ public class View {
     drawMap();
     drawStrikers();
     drawPuck();
+    drawPower();
     drawScore();
     drawTimer();
     if (model.getState().isFinished()) {
@@ -68,6 +73,16 @@ public class View {
 
     DrawCircle(Math.round(position.x()), Math.round(position.y()), Math.round(radius), LIME);
     DrawCircle(Math.round(position.x()), Math.round(position.y()), Math.round(radius * 0.8), GREEN);
+  }
+
+  public void drawPower() {
+    Power power = model.getPower();
+    Vector position = power.getPosition();
+    float radius = power.getRadius();
+    Color color = power.getColor();
+
+    DrawCircle(Math.round(position.x()), Math.round(position.y()), Math.round(radius), color);
+
   }
 
   public void drawScore() {

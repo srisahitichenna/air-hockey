@@ -1,4 +1,4 @@
-package se.chalmers.team15.game.model;
+package se.chalmers.team15.game.model.scoring;
 
 public class Score {
   private int player1Score = 0;

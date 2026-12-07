@@ -1,4 +1,7 @@
-package se.chalmers.team15.game.model;
+package se.chalmers.team15.game.model.entities;
+
+import se.chalmers.team15.game.model.physics.Movable;
+import se.chalmers.team15.game.model.physics.Vector;
 
 public class Puck implements Movable {
   // Variables

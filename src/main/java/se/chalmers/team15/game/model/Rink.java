@@ -1,5 +1,9 @@
 package se.chalmers.team15.game.model;
 
+import se.chalmers.team15.game.model.entities.Puck;
+import se.chalmers.team15.game.model.physics.Vector;
+import se.chalmers.team15.game.model.scoring.Score;
+
 public class Rink {
   private final float x;
   private final float y;

@@ -1,4 +1,4 @@
-package se.chalmers.team15.game.model.StatePattern;
+package se.chalmers.team15.game.model.state;
 
 import se.chalmers.team15.game.model.Model;
 

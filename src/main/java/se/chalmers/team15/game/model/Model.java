@@ -1,7 +1,15 @@
 package se.chalmers.team15.game.model;
 
-import se.chalmers.team15.game.model.StatePattern.GameState;
-import se.chalmers.team15.game.model.StatePattern.PlayingState;
+import static com.raylib.Colors.BLUE;
+
+import se.chalmers.team15.game.model.entities.Power;
+import se.chalmers.team15.game.model.entities.Puck;
+import se.chalmers.team15.game.model.entities.Striker;
+import se.chalmers.team15.game.model.physics.Physics;
+import se.chalmers.team15.game.model.physics.Vector;
+import se.chalmers.team15.game.model.scoring.Score;
+import se.chalmers.team15.game.model.state.GameState;
+import se.chalmers.team15.game.model.state.PlayingState;
 
 public class Model {
   private final int MATCH_LENGTH = 180; // 3 min match length
@@ -12,6 +20,7 @@ public class Model {
 
   public final Rink rink = new Rink(100, 50, 1600, 800, 80);
   public final Puck puck = new Puck(900, rink.getCenterY());
+  public final Power power = new Power(400, 400, "speed", BLUE);
 
   private final Striker[] players = new Striker[2];
 
@@ -46,6 +55,10 @@ public class Model {
 
   public Puck getPuck() {
     return puck;
+  }
+
+  public Power getPower() {
+    return power;
   }
 
   public Score getScore() {
@@ -105,7 +118,7 @@ public class Model {
     puck.reset(centerX, centerY);
 
     players[0].reset(1350, centerY);
-    players[1].reset(centerY, 450);
+    players[1].reset(450, centerY);
 
     timer.resetTimer();
     timer.startTimer();

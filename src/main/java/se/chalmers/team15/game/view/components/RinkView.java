@@ -1,4 +1,4 @@
-package se.chalmers.team15.game.view;
+package se.chalmers.team15.game.view.components;
 
 import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;

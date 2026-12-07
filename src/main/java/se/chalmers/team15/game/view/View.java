@@ -6,6 +6,9 @@ import static com.raylib.Raylib.*;
 import se.chalmers.team15.game.model.Model;
 import se.chalmers.team15.game.model.Puck;
 import se.chalmers.team15.game.model.Vector;
+import se.chalmers.team15.game.view.components.RinkView;
+import se.chalmers.team15.game.view.components.ScoreView;
+import se.chalmers.team15.game.view.components.TimerView;
 
 // V: This reads very nicely
 public class View {

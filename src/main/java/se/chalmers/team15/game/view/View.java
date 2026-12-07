@@ -19,21 +19,21 @@ import se.chalmers.team15.game.view.components.WinnerView;
 public class View {
   private final Model model;
 
-  private final RinkView rinkView = new RinkView(); // V: Why not give RinkView the Rink so that you don't have to pass
-  // it in
-  // every method call?
-  private final ScoreView scoreView = new ScoreView(
-      rinkView); // V: Just pass in the offsets instead of the whole RinkView. Otherwise, this
-  // makes me think that a ScoreView contains a RinkView, which is not the case.
-  private final TimerView timerView = new TimerView(rinkView);
+  private final RinkView rinkView;
+  private final ScoreView scoreView;
+  private final TimerView timerView;
   private final WinnerView winnerView;
 
   public View(Model model, Button playAgainButton) {
     this.model = model;
     this.winnerView = new WinnerView(playAgainButton);
+
+      this.rinkView = new RinkView(model.getRink());
+      this.scoreView = new ScoreView(rinkView.getOffsetX(), rinkView.getOffsetY());
+      this.timerView = new TimerView(rinkView);
   }
 
-  // V: Good functional decomposition. More methods should look like this.
+
   public void update() {
     BeginDrawing();
     ClearBackground(BLACK);
@@ -50,7 +50,7 @@ public class View {
   }
 
   public void drawMap() {
-    rinkView.drawRink(model.getRink());
+    rinkView.drawRink();
   }
 
   private void drawStrikers() {
@@ -86,10 +86,7 @@ public class View {
   }
 
   public void drawScore() {
-    scoreView.drawScore(
-        model); // V: scoreView.draw(model) would read better. And also, do you really need to
-    // give
-    // it the whole model?
+      scoreView.draw(model.getScore(), model.getRink());
   }
 
   public void drawTimer() {

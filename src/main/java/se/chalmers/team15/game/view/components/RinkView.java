@@ -8,20 +8,23 @@ import se.chalmers.team15.game.model.Rink;
 
 public class RinkView {
 
-  public float getOffsetX(Rink rink) {
+    private final Rink rink;
+
+    public RinkView(Rink rink) {
+        this.rink = rink;
+    }
+
+  public float getOffsetX() {
     return (GetScreenWidth() - rink.getWidth()) / 2f;
   }
 
-  public float getOffsetY(Rink rink) {
+  public float getOffsetY() {
     return (GetScreenHeight() - rink.getHeight()) / 2f;
   }
 
-  public void drawRink(Rink rink) {
-    float left = rink.getLeft();
-    float top = rink.getTop();
-    float cx = rink.getCenterX();
-    float cy = rink.getCenterY();
-    float quarter = rink.getWidth() / 4f;
+  public void drawRink() {
+    float offsetX = getOffsetX();
+    float offsetY = getOffsetY();
 
     float roundness = rink.getCornerRadius() / (Math.min(rink.getWidth(), rink.getHeight()) / 2f);
 
@@ -31,24 +34,28 @@ public class RinkView {
     DrawRectangleRounded(rec, roundness, 16, RAYWHITE);
     DrawRectangleRoundedLines(rec, roundness, 16, BLACK);
 
-    /* Middle circle */
-    DrawCircle((int) cx, (int) cy, 62, BLUE);
-    DrawCircle((int) cx, (int) cy, 60, RAYWHITE);
-    DrawCircle((int) cx, (int) cy, 6, RED);
+    int midX = (int) (offsetX + rink.getWidth() / 2f);
+    int top = (int) offsetY;
+    int bottom = (int) (offsetY + rink.getHeight());
 
-    /* Middle line */
-    DrawRectangle((int) cx - 2, (int) top, 4, (int) rink.getHeight(), RED);
+    DrawCircle(midX, (int) (offsetY + rink.getHeight() / 2f), 62, BLUE);
+    DrawCircle(midX, (int) (offsetY + rink.getHeight() / 2f), 60, RAYWHITE);
+    DrawCircle(midX, (int) (offsetY + rink.getHeight() / 2f), 4, RED);
 
-    /* Blue lines for quarters */
-    DrawRectangle((int) (left + quarter) - 1, (int) top, 2, (int) rink.getHeight(), BLUE);
-    DrawRectangle(
-        (int) (rink.getRight() - quarter) - 1, (int) top, 2, (int) rink.getHeight(), BLUE);
+    DrawRectangle(midX - 1, top, 2, bottom - top, RED);
 
-    /* Goals, half circles */
-    float r = rink.getGoalHalfHeight();
-    DrawRing(new Raylib.Vector2().x(left).y(cy), r - 1, r + 1, -90, 90, 64, RED);
-    DrawRing(new Raylib.Vector2().x(rink.getRight()).y(cy), r - 1, r + 1, 90, 270, 64, RED);
-    DrawRectangle((int) left - 3, (int) (cy - r), 3, (int) (2 * r), RED);
-    DrawRectangle((int) rink.getRight(), (int) (cy - r), 3, (int) (2 * r), RED);
+    DrawRectangle((midX / 2) - 1, top, 2, bottom - top, BLUE);
+    DrawRectangle((3 * midX / 2) - 1, top, 2, bottom - top, BLUE);
+
+    DrawCircleLines(
+        (GetScreenWidth() - (int) rink.getWidth()) / 2,
+        (top + bottom) / 2,
+        rink.getGoalHalfHeight(),
+        RED);
+    DrawCircleLines(
+        (int) rink.getWidth() + (GetScreenWidth() - (int) rink.getWidth()) / 2,
+        (top + bottom) / 2,
+        rink.getGoalHalfHeight(),
+        RED);
   }
 }

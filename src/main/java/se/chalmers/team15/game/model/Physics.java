@@ -62,11 +62,6 @@ public class Physics {
               objects[i].setSpeed(objects[i].getSpeed() * frictionCoefficient * objects[i].getWeight());
       }
   }
-
-  // V: This function would benefit from some refactoring...
-  // As a rule-of-thumb, think that the reader cannot hold more than seven things in their memory at
-  // a given time: <https://en.wikipedia.org/wiki/The_Magical_Number_Seven,_Plus_or_Minus_Two>. This
-  // function definitely has more than seven things happening...
   
     private record CollisionPair(Movable o1, Movable o2, Vector pos, Float xory, Collision collisionType, double percentage){}
     private PriorityQueue<CollisionPair> pqueue = new PriorityQueue<>(Comparator.comparingDouble(entry -> entry.percentage()));
@@ -123,7 +118,7 @@ public class Physics {
                         double discriminant = Math.pow(B, 2) - 4 * A * C;
                         if (discriminant >= 0) {
                             double fraction = (-B - Math.sqrt(discriminant)) / (2 * A);
-                            if (fraction <= maxFrameFraction && fraction >= 0)
+                            if (fraction <= maxFrameFraction && fraction >= 0) // collission must be within this frame
                                 frameFraction = fraction;
                         }
                     }   
@@ -160,10 +155,11 @@ public class Physics {
                         double discriminant = Math.pow(B, 2) - 4 * A * C;
                         if (discriminant >= 0) {
                             double fraction = (-B - Math.sqrt(discriminant)) / (2 * A);
-                            if (fraction <= maxFrameFraction && fraction >= 0)
+                            if (fraction <= maxFrameFraction && fraction >= 0) // collission must be within this frame
                                 frameFraction = fraction;
                         }
-                    }   // if equation calculated: make sure a corner isn't hit when a wall should be hit
+                    }
+                }       // if equation calculated: make sure a corner isn't hit when a wall should be hit
                 if (frameFraction >= 0) {   // and then add collission to queue
                     Vector hitPos = objects[i].getPosition().moveBy(new Vector((float) (vectorX * magnitude * frameFraction), (float) (vectorY * magnitude * frameFraction)), dt);  
                     if (hitPos.x() > verticalWalls[0] && hitPos.x() < verticalWalls[2] && hitPos.y() > horizontalWalls[2] && hitPos.y() < horizontalWalls[3]) {
@@ -185,11 +181,11 @@ public class Physics {
                 float radius = objects[i].getRadius(); 
                 float wallPosX = verticalWalls[j];
                 float frameFraction = 0;
-                if (vectorX > 0)    // chooses negative or positive root in equation based on direction to calculate earliest collission
+                if (vectorX > 0) // chooses negative or positive root in equation based on direction to calculate earliest collission
                     frameFraction = (wallPosX - xPos - radius) / (vectorX * magnitude * dt);
                 else
                     frameFraction = (wallPosX - xPos + radius) / (vectorX * magnitude * dt);
-                // the puck can pass through the side walls when entering the goal
+                // the puck can pass through the side walls when entering the goal and collission must be within this frame 
                 float y2 = objects[i].getPosition().moveBy(new Vector(vectorX * magnitude * frameFraction, objects[i].getDirection().y() * magnitude * frameFraction), dt).y();
                 if (frameFraction <= maxFrameFraction && frameFraction > 0 && !(objects[i].getClass() == Puck.class && y2 > horizontalWalls[2] && y2 < horizontalWalls[3]))
                     pqueue.add(new CollisionPair(objects[i], null, null, verticalWalls[j], Collision.VERTICAL, frameFraction));
@@ -210,7 +206,7 @@ public class Physics {
                     frameFraction = (wallPosY - yPos - radius) / (yDir * magnitude * dt);
                 else
                     frameFraction = (wallPosY - yPos + radius) / (yDir * magnitude * dt);
-                // only objects inside the goal hit the goal walls
+                // only objects inside the goal hit the goal walls and collission must be within this frame
                 float x2 = objects[i].getPosition().moveBy(new Vector(objects[i].getDirection().x() * magnitude * frameFraction, yDir * magnitude * frameFraction), dt).x();
                 if (frameFraction <= maxFrameFraction && frameFraction > 0  && !(x2 > verticalWalls[0] && x2 < verticalWalls[2] && j >= 2))
                     pqueue.add(new CollisionPair(objects[i], null, null, horizontalWalls[j], Collision.HORIZONTAL, frameFraction));
@@ -238,55 +234,56 @@ public class Physics {
     private void collideMoving(Movable obj1, Movable obj2){
         Vector pos1 = obj1.getPosition();
         Vector pos2 = obj2.getPosition();
-        Vector V = obj1.getDirection();
-        Vector V2 = obj2.getDirection();
-        float M = obj1.getSpeed();
-        float M2 = obj2.getSpeed();
-        float mass = obj1.getWeight();
+        Vector Dir1 = obj1.getDirection();
+        Vector Dir2 = obj2.getDirection();
+        float magnitude = obj1.getSpeed();
+        float magnitude2 = obj2.getSpeed();
+        float mass1 = obj1.getWeight();
         float mass2 = obj2.getWeight();
-        Vector vel = new Vector(V.x() * M, V.y() * M);
-        Vector vel2 = new Vector(V2.x() * M2, V2.y() * M2);
-        Vector newBaseVectorY = new Vector(pos2.x() - pos1.x(), pos2.y() - pos1.y());//vector from obj1 to obj2
+        Vector velocity1 = new Vector(Dir1.x() * magnitude, Dir1.y() * magnitude);
+        Vector velocity2 = new Vector(Dir2.x() * magnitude2, Dir2.y() * magnitude2);
+        Vector newBaseVectorY = new Vector(pos2.x() - pos1.x(), pos2.y() - pos1.y()); //vector from obj1 to obj2
         newBaseVectorY.getMagnitudeAndNormalize();
         Vector newBaseVectorX = new Vector(newBaseVectorY.y(), newBaseVectorY.x() * -1);
-        float xspeed = vel.x() * newBaseVectorX.x() + vel.y() * newBaseVectorX.y(); // project 1st obj's velocity onto vector
-        float yspeed = vel.x() * newBaseVectorY.x() + vel.y() * newBaseVectorY.y(); // project 1st obj's velocity onto vector
-        float x2speed = vel2.x() * newBaseVectorX.x() + vel2.y() * newBaseVectorX.y(); // project 2nd obj's velocity onto vector
-        float y2speed = vel2.x() * newBaseVectorY.x() + vel2.y() * newBaseVectorY.y(); // project 2nd obj's velocity onto vector
-        float Vy = (((mass - mass2) * yspeed) / (mass + mass2)) + ((2 * mass2 * y2speed) / (mass + mass2)); // calculate 1st velocity after collission
-        float Vy2 = ((2 * mass * yspeed) / (mass + mass2)) - (((mass - mass2) * y2speed) / (mass + mass2)); // calculate 2nd velocity after collission
-        float x = xspeed * newBaseVectorX.x() + Vy * newBaseVectorY.x(); // translate 1st obj's velocity back to world
-        float y = xspeed * newBaseVectorX.y() + Vy * newBaseVectorY.y(); // translate 2nd obj's velocity back to world
-        Vector newVelocity = new Vector(x, y);
-        float newSpeed = newVelocity.getMagnitudeAndNormalize();
-        float x2 = x2speed * newBaseVectorX.x() + Vy2 * newBaseVectorY.x();
-        float y2 = x2speed * newBaseVectorX.y() + Vy2 * newBaseVectorY.y();
-        Vector newVelocity2 = new Vector(x2, y2);
+        float xspeed = velocity1.x() * newBaseVectorX.x() + velocity1.y() * newBaseVectorX.y(); // project 1st obj's velocity onto vector
+        float yspeed = velocity1.x() * newBaseVectorY.x() + velocity1.y() * newBaseVectorY.y();
+        float x2speed = velocity2.x() * newBaseVectorX.x() + velocity2.y() * newBaseVectorX.y(); // project 2nd obj's velocity onto vector
+        float y2speed = velocity2.x() * newBaseVectorY.x() + velocity2.y() * newBaseVectorY.y();
+        float projectedVelocityY = (((mass1 - mass2) * yspeed) / (mass1 + mass2)) + ((2 * mass2 * y2speed) / (mass1 + mass2)); // calculate 1st velocity after collission
+        float projectedVelocityY2 = ((2 * mass1 * yspeed) / (mass1 + mass2)) - (((mass1 - mass2) * y2speed) / (mass1 + mass2)); // calculate 2nd velocity after collission
+        float newXspeed = xspeed * newBaseVectorX.x() + projectedVelocityY * newBaseVectorY.x(); // translate 1st obj's velocity back to world
+        float newYspeed = xspeed * newBaseVectorX.y() + projectedVelocityY * newBaseVectorY.y();
+        Vector newVelocity1 = new Vector(newXspeed, newYspeed);
+        float newSpeed = newVelocity1.getMagnitudeAndNormalize();
+        float newXspeed2 = x2speed * newBaseVectorX.x() + projectedVelocityY2 * newBaseVectorY.x(); // translate 2nd obj's velocity back to world
+        float newYspeed2 = x2speed * newBaseVectorX.y() + projectedVelocityY2 * newBaseVectorY.y();
+        Vector newVelocity2 = new Vector(newXspeed2, newYspeed2);
         float newSpeed2 = newVelocity2.getMagnitudeAndNormalize();
-        obj1.setDirection(newVelocity);
+        obj1.setDirection(newVelocity1); // apply new directions and speeds
         obj2.setDirection(newVelocity2);
         obj1.setSpeed(newSpeed);
         obj2.setSpeed(newSpeed2);
     }
 
-    private void collideCorners(Movable obj1, Vector pos2){
-        Vector pos1 = obj1.getPosition();
-        Vector V = obj1.getDirection();
-        float M = obj1.getSpeed();
-        Vector vel = new Vector(V.x() * M, V.y() * M);
-        Vector newBaseVectorY = new Vector(pos2.x() - pos1.x(), pos2.y() - pos1.y());
+    private void collideCorners(Movable obj, Vector pos2){
+        Vector pos1 = obj.getPosition();
+        Vector Dir = obj.getDirection();
+        float magnitude = obj.getSpeed();
+        Vector velocity = new Vector(Dir.x() * magnitude, Dir.y() * magnitude);
+        Vector newBaseVectorY = new Vector(pos2.x() - pos1.x(), pos2.y() - pos1.y()); // vector from obj to corner
         newBaseVectorY.getMagnitudeAndNormalize();
         Vector newBaseVectorX = new Vector(newBaseVectorY.y(), newBaseVectorY.x() * -1);
-        float xspeed = vel.x() * newBaseVectorX.x() + vel.y() * newBaseVectorX.y();
-        float yspeed = vel.x() * newBaseVectorY.x() + vel.y() * newBaseVectorY.y();
-        float Vy = -yspeed;
-        float x = xspeed * newBaseVectorX.x() + Vy * newBaseVectorY.x();
-        float y = xspeed * newBaseVectorX.y() + Vy * newBaseVectorY.y();
-        Vector newVelocity = new Vector(x, y);
+        float xspeed = velocity.x() * newBaseVectorX.x() + velocity.y() * newBaseVectorX.y(); // project obj's velocity onto vector
+        float yspeed = velocity.x() * newBaseVectorY.x() + velocity.y() * newBaseVectorY.y();
+        float projectedVelocityY = -yspeed; // velocity towards corner is inverted to be away from it
+        float newXspeed = xspeed * newBaseVectorX.x() + projectedVelocityY * newBaseVectorY.x(); // translate obj's velocity back to world
+        float newYspeed = xspeed * newBaseVectorX.y() + projectedVelocityY * newBaseVectorY.y();
+        Vector newVelocity = new Vector(newXspeed, newYspeed);
         float newSpeed = newVelocity.getMagnitudeAndNormalize();
-        obj1.setDirection(newVelocity);
-        obj1.setSpeed(newSpeed);
+        obj.setDirection(newVelocity); // apply new direction and speed
+        obj.setSpeed(newSpeed);
     }
+
     private void collideVerticalWalls(Movable o1, Float x){     // inverts x direction
         if (o1.getPosition().x() < x)
             o1.setDirection(new Vector(Math.abs(o1.getDirection().x()) * -1, o1.getDirection().y()));

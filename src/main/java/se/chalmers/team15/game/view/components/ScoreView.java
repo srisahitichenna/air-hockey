@@ -3,7 +3,7 @@ package se.chalmers.team15.game.view.components;
 import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
-import se.chalmers.team15.game.model.Score;
+import se.chalmers.team15.game.model.scoring.Score;
 import se.chalmers.team15.game.model.Rink;
 
 public class ScoreView {

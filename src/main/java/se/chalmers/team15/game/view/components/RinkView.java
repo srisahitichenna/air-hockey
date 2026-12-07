@@ -28,8 +28,7 @@ public class RinkView {
 
     float roundness = rink.getCornerRadius() / (Math.min(rink.getWidth(), rink.getHeight()) / 2f);
 
-    Raylib.Rectangle rec =
-        new Raylib.Rectangle().x(left).y(top).width(rink.getWidth()).height(rink.getHeight());
+    Raylib.Rectangle rec = new Raylib.Rectangle().x(rink.getLeft()).y(rink.getTop()).width(rink.getWidth()).height(rink.getHeight());
 
     DrawRectangleRounded(rec, roundness, 16, RAYWHITE);
     DrawRectangleRoundedLines(rec, roundness, 16, BLACK);

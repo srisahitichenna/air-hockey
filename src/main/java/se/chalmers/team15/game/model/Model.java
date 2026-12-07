@@ -118,7 +118,7 @@ public class Model {
     puck.reset(centerX, centerY);
 
     players[0].reset(1350, centerY);
-    players[1].reset(centerY, 450);
+    players[1].reset(450, centerY);
 
     timer.resetTimer();
     timer.startTimer();

@@ -2,9 +2,9 @@ package se.chalmers.team15.game.model;
 
 import static com.raylib.Colors.BLUE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
-
 import se.chalmers.team15.game.model.entities.Power;
 import se.chalmers.team15.game.model.entities.Puck;
 import se.chalmers.team15.game.model.entities.Striker;
@@ -52,6 +52,17 @@ class ModelTest {
   }
 
   @Test
+  void TestPlayer2ScoresWhenPuckEntersPlayer1Goal() {
+    Rink rink = new Rink(100, 50, 1600, 800, 80);
+    Puck puck = new Puck(100, 450);
+    Score score = new Score();
+
+    rink.checkGoals(puck, score);
+    assertEquals(1, score.getPlayer2Score());
+    assertEquals(0, score.getPlayer1Score());
+  }
+
+  @Test
   void puckResetAfterGoal() {
     Rink rink = new Rink(100, 50, 1600, 800, 80);
     Puck puck = new Puck(1700, 450);
@@ -71,5 +82,21 @@ class ModelTest {
     float firstSpeed = player.getSpeed();
     power.applySpeedBoost(player);
     assertEquals(firstSpeed + 200, player.getSpeed());
+  }
+
+  @Test
+  void puckBouncesOffWall() {
+    Model model = new Model();
+    model.setInput(0, 0, 0);
+    model.setInput(0, 0, 1);
+    Puck puck = model.getPuck();
+
+    puck.setPosition(new Vector(140, 300));
+    puck.setSpeed(10);
+    puck.setDirection(new Vector(-1, 0));
+
+    model.update(2f);
+
+    assertTrue(puck.getDirection().x() > 0);
   }
 }

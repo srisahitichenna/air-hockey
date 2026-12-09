@@ -73,5 +73,8 @@ public class Striker implements Movable {
     setSpeed(0);
     setDirection(new Vector(0, 0));
     setPosition(new Vector(spawnPos, offset));
+    setMaxSpeed(1000);
+    setRadius(50);
+
   };
 }

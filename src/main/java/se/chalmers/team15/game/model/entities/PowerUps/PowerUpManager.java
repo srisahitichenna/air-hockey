@@ -51,6 +51,11 @@ public class PowerUpManager {
         return powers;
     }
 
+    public void reset() {
+        powers.clear();
+        spawnTimer = 0;
+    }
+
     int minX = 200;
     int maxX = 1600;
     int minY = 200;

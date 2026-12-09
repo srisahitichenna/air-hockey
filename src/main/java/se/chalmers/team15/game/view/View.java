@@ -40,7 +40,7 @@ public class View {
     drawMap();
     drawStrikers();
     drawPuck();
-    drawPower();
+    drawPowers();
     drawScore();
     drawTimer();
     if (model.getState().isFinished()) {
@@ -75,14 +75,17 @@ public class View {
     DrawCircle(Math.round(position.x()), Math.round(position.y()), Math.round(radius * 0.8), GREEN);
   }
 
-  public void drawPower() {
-    Power power = model.getPower();
-    Vector position = power.getPosition();
-    float radius = power.getRadius();
-    Color color = power.getColor();
+  public void drawPowers() {
+    for (Power power : model.getPowerUpManager().getPowers()) {
 
-    DrawCircle(Math.round(position.x()), Math.round(position.y()), Math.round(radius), color);
+      Vector position = power.getPosition();
 
+      DrawCircle(
+          Math.round(position.x()),
+          Math.round(position.y()),
+          power.getRadius(),
+          power.getColor());
+    }
   }
 
   public void drawScore() {

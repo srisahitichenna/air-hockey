@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 import se.chalmers.team15.game.model.entities.Power;
 import se.chalmers.team15.game.model.entities.Puck;
 import se.chalmers.team15.game.model.entities.Striker;
+import se.chalmers.team15.game.model.entities.PowerUps.PowerUpFactory;
 import se.chalmers.team15.game.model.physics.Vector;
 import se.chalmers.team15.game.model.scoring.Score;
 
@@ -66,10 +67,20 @@ class ModelTest {
 
   @Test
   void powerupGivesStrikerSpeed() {
-    Power power = new Power(100, 100, "Speed", BLUE);
+    Power power = PowerUpFactory.createSpeedBoost(500, 300);
     Striker player = new Striker(new Vector(1400, 415));
     float firstSpeed = player.getSpeed();
-    power.applySpeedBoost(player);
+    power.activate(player);
     assertEquals(firstSpeed + 200, player.getSpeed());
   }
+
+  @Test
+  void powerupGivesStrikerSize() {
+    Power power = PowerUpFactory.createSizeBoost(500, 300);
+    Striker player = new Striker(new Vector(1400, 415));
+    float firstSize = player.getRadius();
+    power.activate(player);
+    assertEquals(firstSize + 50, player.getRadius());
+  }
+
 }

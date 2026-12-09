@@ -9,6 +9,7 @@ public class Puck implements Movable {
   private Vector direction = new Vector(0, 0);
   private float speed = 0;
   private float weight = 0.997f;
+  private float maxSpeed = 1000f;
 
   private static final float RADIUS = 30;
 
@@ -52,6 +53,14 @@ public class Puck implements Movable {
 
   public void setSpeed(float newSpeed) {
     speed = newSpeed;
+  }
+
+  public float getMaxSpeed() {
+    return maxSpeed;
+  }
+
+  public void setMaxSpeed(float newMaxSpeed) {
+    maxSpeed = newMaxSpeed;
   }
 
   public void reset(float x, float y) {

@@ -9,7 +9,7 @@ public class SpeedBoost implements PowerUp {
     @Override
     public void activate(Striker player) {
         originalMaxSpeed = player.getMaxSpeed();
-        player.setMaxSpeed(originalMaxSpeed + 1000);
+        player.setMaxSpeed(originalMaxSpeed + 200);
     }
 
     @Override

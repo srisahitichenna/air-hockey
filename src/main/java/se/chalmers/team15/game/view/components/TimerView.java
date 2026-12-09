@@ -21,7 +21,7 @@ public class TimerView {
     Rink rink = model.getRink();
     Timer timer = model.getTimer();
 
-    float offsetX = rinkView.getOffsetX();
+    float offsetX = rinkView.getOffsetX(rink);
 
     int total = (int) Math.ceil(timer.getRemaining());
     String text = String.format("%d:%02d", total / 60, total % 60);

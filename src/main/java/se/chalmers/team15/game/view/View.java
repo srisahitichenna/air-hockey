@@ -3,9 +3,8 @@ package se.chalmers.team15.game.view;
 import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
-import com.raylib.Raylib.Color;
-
 import se.chalmers.team15.game.model.Model;
+import se.chalmers.team15.game.model.Rink;
 import se.chalmers.team15.game.model.entities.Power;
 import se.chalmers.team15.game.model.entities.Puck;
 import se.chalmers.team15.game.model.physics.Vector;
@@ -27,12 +26,12 @@ public class View {
   public View(Model model, Button playAgainButton) {
     this.model = model;
     this.winnerView = new WinnerView(playAgainButton);
+    this.rinkView = new RinkView();
 
-      this.rinkView = new RinkView(model.getRink());
-      this.scoreView = new ScoreView(rinkView.getOffsetX(), rinkView.getOffsetY());
-      this.timerView = new TimerView(rinkView);
+    Rink rink = model.getRink();
+    this.scoreView = new ScoreView(rinkView.getOffsetX(rink), rinkView.getOffsetY(rink));
+    this.timerView = new TimerView(rinkView);
   }
-
 
   public void update() {
     BeginDrawing();
@@ -50,7 +49,7 @@ public class View {
   }
 
   public void drawMap() {
-    rinkView.drawRink();
+    rinkView.drawRink(model.getRink());
   }
 
   private void drawStrikers() {
@@ -81,15 +80,12 @@ public class View {
       Vector position = power.getPosition();
 
       DrawCircle(
-          Math.round(position.x()),
-          Math.round(position.y()),
-          power.getRadius(),
-          power.getColor());
+          Math.round(position.x()), Math.round(position.y()), power.getRadius(), power.getColor());
     }
   }
 
   public void drawScore() {
-      scoreView.draw(model.getScore(), model.getRink());
+    scoreView.draw(model.getScore(), model.getRink());
   }
 
   public void drawTimer() {

@@ -10,6 +10,7 @@ public class Striker implements Movable {
   private Vector direction = new Vector(0, 0);
   private float speed = 0;
   private float weight = 1;
+  private float maxSpeed = 1000f;
 
   private float RADIUS = 50;
 
@@ -55,6 +56,14 @@ public class Striker implements Movable {
 
   public void setRadius(float RADIUS) {
     this.RADIUS = RADIUS;
+  }
+
+  public float getMaxSpeed() {
+    return maxSpeed;
+  }
+
+  public void setMaxSpeed(float newMaxSpeed) {
+    maxSpeed = newMaxSpeed;
   }
 
   public void reset(float spawnPos, float centerY) {

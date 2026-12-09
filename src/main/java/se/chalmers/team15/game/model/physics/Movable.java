@@ -21,5 +21,9 @@ public interface Movable {
 
   public void setWeight(float newWeight);
 
+  public float getMaxSpeed();
+
+  public void setMaxSpeed(float newMaxSpeed);
+
   public void reset(float x, float y);
 }

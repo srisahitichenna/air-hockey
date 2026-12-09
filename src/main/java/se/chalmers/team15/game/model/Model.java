@@ -12,7 +12,7 @@ import se.chalmers.team15.game.model.state.GameState;
 import se.chalmers.team15.game.model.state.PlayingState;
 
 public class Model {
-  private final int MATCH_LENGTH = 30; // 3 min match length
+  private final int MATCH_LENGTH = 180; // 3 min match length
 
   private final Physics physics;
   private final Score score = new Score();

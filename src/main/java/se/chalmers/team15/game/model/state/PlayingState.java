@@ -6,7 +6,6 @@ public class PlayingState implements GameState {
 
   @Override
   public void updateFrame(Model model, float dt) {
-    model.getTimer().update(dt);
     if (model.getTimer().isFinished()) {
       model.setState(new FinishedState());
       return;
@@ -15,7 +14,8 @@ public class PlayingState implements GameState {
   }
 
   @Override
-  public void restartRequested(Model model) {}
+  public void restartRequested(Model model) {
+  }
 
   @Override
   public boolean isFinished() {

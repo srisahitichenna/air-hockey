@@ -1,10 +1,10 @@
 package se.chalmers.team15.game.model;
 
-import static com.raylib.Colors.BLUE;
-
 import se.chalmers.team15.game.model.entities.Power;
 import se.chalmers.team15.game.model.entities.Puck;
 import se.chalmers.team15.game.model.entities.Striker;
+import se.chalmers.team15.game.model.physics.Movable;
+import se.chalmers.team15.game.model.entities.PowerUps.PowerUpManager;
 import se.chalmers.team15.game.model.physics.Physics;
 import se.chalmers.team15.game.model.physics.Vector;
 import se.chalmers.team15.game.model.scoring.Score;
@@ -20,7 +20,8 @@ public class Model {
 
   public final Rink rink = new Rink(100, 50, 1600, 800, 80);
   public final Puck puck = new Puck(900, rink.getCenterY());
-  public final Power power = new Power(400, 400, "speed", BLUE);
+  private Power power;
+  private final PowerUpManager PowerUpManager;
 
   private final Striker[] players = new Striker[2];
 
@@ -30,7 +31,12 @@ public class Model {
   public Model() {
     players[0] = new Striker(new Vector(1400, 415));
     players[1] = new Striker(new Vector(200, 415));
-    physics = new Physics(this);
+    Movable[] objs = new Movable[3];
+    objs[0] = players[0];
+    objs[1] = players[1];
+    objs[2] = puck;
+    physics = new Physics(objs, puck, rink);
+    PowerUpManager = new PowerUpManager(rink, players);
   }
 
   public GameState getState() {
@@ -59,6 +65,10 @@ public class Model {
 
   public Power getPower() {
     return power;
+  }
+
+  public PowerUpManager getPowerUpManager() {
+    return PowerUpManager;
   }
 
   public Score getScore() {
@@ -93,7 +103,8 @@ public class Model {
     /* Game Loop */
     timer.update(dt);
     updatePlayers();
-    physics.accurateCollisionsAndMovementWithFriction(dt);
+    physics.update(dt);
+    PowerUpManager.update(dt, players);
     rink.checkGoals(puck, score);
   }
 
@@ -119,6 +130,8 @@ public class Model {
 
     players[0].reset(1350, centerY);
     players[1].reset(450, centerY);
+
+    PowerUpManager.reset();
 
     timer.resetTimer();
     timer.startTimer();

@@ -3,9 +3,8 @@ package se.chalmers.team15.game.view;
 import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
 
-import com.raylib.Raylib.Color;
-
 import se.chalmers.team15.game.model.Model;
+import se.chalmers.team15.game.model.Rink;
 import se.chalmers.team15.game.model.entities.Power;
 import se.chalmers.team15.game.model.entities.Puck;
 import se.chalmers.team15.game.model.physics.Vector;
@@ -19,28 +18,28 @@ import se.chalmers.team15.game.view.components.WinnerView;
 public class View {
   private final Model model;
 
-  private final RinkView rinkView = new RinkView(); // V: Why not give RinkView the Rink so that you don't have to pass
-  // it in
-  // every method call?
-  private final ScoreView scoreView = new ScoreView(
-      rinkView); // V: Just pass in the offsets instead of the whole RinkView. Otherwise, this
-  // makes me think that a ScoreView contains a RinkView, which is not the case.
-  private final TimerView timerView = new TimerView(rinkView);
+  private final RinkView rinkView;
+  private final ScoreView scoreView;
+  private final TimerView timerView;
   private final WinnerView winnerView;
 
   public View(Model model, Button playAgainButton) {
     this.model = model;
     this.winnerView = new WinnerView(playAgainButton);
+    this.rinkView = new RinkView();
+
+    Rink rink = model.getRink();
+    this.scoreView = new ScoreView(rinkView.getOffsetX(rink), rinkView.getOffsetY(rink));
+    this.timerView = new TimerView(rinkView);
   }
 
-  // V: Good functional decomposition. More methods should look like this.
   public void update() {
     BeginDrawing();
     ClearBackground(BLACK);
     drawMap();
     drawStrikers();
     drawPuck();
-    drawPower();
+    drawPowers();
     drawScore();
     drawTimer();
     if (model.getState().isFinished()) {
@@ -75,21 +74,18 @@ public class View {
     DrawCircle(Math.round(position.x()), Math.round(position.y()), Math.round(radius * 0.8), GREEN);
   }
 
-  public void drawPower() {
-    Power power = model.getPower();
-    Vector position = power.getPosition();
-    float radius = power.getRadius();
-    Color color = power.getColor();
+  public void drawPowers() {
+    for (Power power : model.getPowerUpManager().getPowers()) {
 
-    DrawCircle(Math.round(position.x()), Math.round(position.y()), Math.round(radius), color);
+      Vector position = power.getPosition();
 
+      DrawCircle(
+          Math.round(position.x()), Math.round(position.y()), power.getRadius(), power.getColor());
+    }
   }
 
   public void drawScore() {
-    scoreView.drawScore(
-        model); // V: scoreView.draw(model) would read better. And also, do you really need to
-    // give
-    // it the whole model?
+    scoreView.draw(model.getScore(), model.getRink());
   }
 
   public void drawTimer() {

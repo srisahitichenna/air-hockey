@@ -29,7 +29,7 @@ public class TimerView {
     int fontSize = 40;
     int textWidth = MeasureText(text, fontSize);
     int x = (int) (offsetX + rink.getWidth() / 2f) - textWidth / 2;
-    int y = (int) GetScreenHeight() - 48;
+    int y = GetScreenHeight() - 48;
 
     DrawText(text, x, y, fontSize, GREEN);
   }

@@ -8,6 +8,11 @@ import se.chalmers.team15.game.model.entities.Puck;
 
 // V: This really needs a docstring. What responsibilities does this class have? That should also be
 // reflected in its name. Is it a `CollisionHandler`?
+
+/**
+ * Physics handles the collsions between movable objects.
+ */
+
 public class Physics {
     private final float frictionCoefficient = 0.997f;
 

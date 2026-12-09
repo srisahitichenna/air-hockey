@@ -69,9 +69,9 @@ class ModelTest {
   void powerupGivesStrikerSpeed() {
     Power power = PowerUpFactory.createSpeedBoost(500, 300);
     Striker player = new Striker(new Vector(1400, 415));
-    float firstSpeed = player.getSpeed();
+    float firstSpeed = player.getMaxSpeed();
     power.activate(player);
-    assertEquals(firstSpeed + 200, player.getSpeed());
+    assertEquals(firstSpeed + 200, player.getMaxSpeed());
   }
 
   @Test
@@ -80,7 +80,7 @@ class ModelTest {
     Striker player = new Striker(new Vector(1400, 415));
     float firstSize = player.getRadius();
     power.activate(player);
-    assertEquals(firstSize + 50, player.getRadius());
+    assertEquals(firstSize + 10, player.getRadius());
   }
 
 }

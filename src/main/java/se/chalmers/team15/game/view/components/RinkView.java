@@ -8,15 +8,21 @@ import se.chalmers.team15.game.model.Rink;
 
 public class RinkView {
 
-  public float getOffsetX(Rink rink) {
+    private final Rink rink;
+
+    public RinkView(Rink rink){
+        this.rink = rink;
+    }
+
+  public float getOffsetX() {
     return (GetScreenWidth() - rink.getWidth()) / 2f;
   }
 
-  public float getOffsetY(Rink rink) {
+  public float getOffsetY() {
     return (GetScreenHeight() - rink.getHeight()) / 2f;
   }
 
-  public void drawRink(Rink rink) {
+  public void drawRink() {
     float left = rink.getLeft();
     float top = rink.getTop();
     float cx = rink.getCenterX();

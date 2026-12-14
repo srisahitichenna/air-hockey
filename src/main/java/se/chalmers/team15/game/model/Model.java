@@ -55,6 +55,10 @@ public class Model {
     state.restartRequested(this);
   }
 
+  public Physics getPhysics() {
+    return physics;
+  }
+
   public Rink getRink() {
     return rink;
   }

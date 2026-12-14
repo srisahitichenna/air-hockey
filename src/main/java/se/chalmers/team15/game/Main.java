@@ -64,23 +64,18 @@ public class Main {
 
     View view = new View(model, playAgainButton);
 
-    Controller controller =
-        new Controller(model, 0, KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN, playAgainButton);
-
-    // V: Why do you need two controllers? UPDATE: I know understand that it's for
-    // the two separate
-    // players, which makes a lot of sense.
+    Controller controller1 = new Controller(model, 0, KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN, playAgainButton);
     Controller controller2 = new Controller(model, 1, KEY_A, KEY_D, KEY_W, KEY_S, playAgainButton);
 
     model.startMatch();
 
     while (!WindowShouldClose()) {
       float dt = GetFrameTime();
-      controller.update();
+      controller1.update();
       controller2.update();
 
       model.updateFrame(dt);
-      view.update();
+      view.update(dt);
     }
 
     CloseWindow();

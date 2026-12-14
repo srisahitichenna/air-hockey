@@ -69,14 +69,16 @@ public class View {
     // rotation
     float width1 = radius1 * 0.4f;
     float height1 = radius1 * 1.5f;
-
-    DrawRectanglePro(
-        new Rectangle()
-            .x(position1.x())
-            .y(position1.y())
-            .width(width1)
-            .height(height1),
-        new Vector2().x(width1 / 2).y(height1 / 2),
+    try (Rectangle rec = new Rectangle(); Vector2 pivot = new Vector2();){
+      DrawRectanglePro(
+        rec
+        .x(position1.x())
+        .y(position1.y())
+        .width(width1)
+        .height(height1),
+        pivot
+        .x(width1 / 2)
+        .y(height1 / 2),
         striker1Spin,
         RED);
 
@@ -88,14 +90,16 @@ public class View {
     // rotation
     float width2 = radius2 * 0.4f;
     float height2 = radius2 * 1.5f;
-
-    DrawRectanglePro(
-        new Rectangle()
-            .x(position2.x())
-            .y(position2.y())
-            .width(width2)
-            .height(height2),
-        new Vector2().x(width2 / 2).y(height2 / 2),
+    try (Rectangle rec = new Rectangle(); Vector2 pivot = new Vector2();){
+      DrawRectanglePro(
+        rec
+        .x(position2.x())
+        .y(position2.y())
+        .width(width2)
+        .height(height2),
+        pivot
+        .x(width2 / 2)
+        .y(height2 / 2),
         striker2Spin,
         BLUE);
 

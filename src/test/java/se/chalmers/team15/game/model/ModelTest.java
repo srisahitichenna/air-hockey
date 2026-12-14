@@ -1,6 +1,5 @@
 package se.chalmers.team15.game.model;
 
-import static com.raylib.Colors.BLUE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 

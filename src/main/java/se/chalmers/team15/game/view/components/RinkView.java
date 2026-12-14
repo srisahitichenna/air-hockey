@@ -31,11 +31,12 @@ public class RinkView {
 
     float roundness = rink.getCornerRadius() / (Math.min(rink.getWidth(), rink.getHeight()) / 2f);
 
-    Raylib.Rectangle rec =
-        new Raylib.Rectangle().x(left).y(top).width(rink.getWidth()).height(rink.getHeight());
+    try (Raylib.Rectangle rec = new Raylib.Rectangle();) {
+      rec.x(left).y(top).width(rink.getWidth()).height(rink.getHeight());
+      DrawRectangleRounded(rec, roundness, 16, RAYWHITE);
+      DrawRectangleRoundedLines(rec, roundness, 16, BLACK);
+    }
 
-    DrawRectangleRounded(rec, roundness, 16, RAYWHITE);
-    DrawRectangleRoundedLines(rec, roundness, 16, BLACK);
 
     /* Middle circle */
     DrawCircle((int) cx, (int) cy, 62, BLUE);
@@ -52,8 +53,10 @@ public class RinkView {
 
     /* Goals, half circles */
     float r = rink.getGoalHalfHeight();
-    DrawRing(new Raylib.Vector2().x(left).y(cy), r - 1, r + 1, -90, 90, 64, RED);
-    DrawRing(new Raylib.Vector2().x(rink.getRight()).y(cy), r - 1, r + 1, 90, 270, 64, RED);
+    try (Raylib.Vector2 goalPosition = new Raylib.Vector2()){
+      DrawRing(goalPosition.x(left).y(cy), r - 1, r + 1, -90, 90, 64, RED);
+      DrawRing(goalPosition.x(rink.getRight()).y(cy), r - 1, r + 1, 90, 270, 64, RED);
+    }
     DrawRectangle((int) left - 3, (int) (cy - r), 3, (int) (2 * r), RED);
     DrawRectangle((int) rink.getRight(), (int) (cy - r), 3, (int) (2 * r), RED);
   }

@@ -68,6 +68,7 @@
         <version>2.29</version>
         <executions>
           <execution>
+            <phase>none</phase>
             <goals>
               <goal>format</goal>
             </goals>

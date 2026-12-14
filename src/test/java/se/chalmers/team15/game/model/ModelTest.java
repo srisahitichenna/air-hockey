@@ -1,16 +1,16 @@
 package se.chalmers.team15.game.model;
 
-import static com.raylib.Colors.BLUE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 import se.chalmers.team15.game.model.entities.Power;
+import se.chalmers.team15.game.model.entities.PowerUps.PowerUpFactory;
 import se.chalmers.team15.game.model.entities.Puck;
 import se.chalmers.team15.game.model.entities.Striker;
-import se.chalmers.team15.game.model.entities.PowerUps.PowerUpFactory;
 import se.chalmers.team15.game.model.physics.Vector;
 import se.chalmers.team15.game.model.scoring.Score;
+import se.chalmers.team15.game.model.scoring.Winner;
 
 class ModelTest {
   private static final float TOLERANCE = 0.0001f;
@@ -100,6 +100,7 @@ class ModelTest {
 
     assertTrue(puck.getDirection().x() > 0);
   }
+
   void powerupGivesStrikerSize() {
     Power power = PowerUpFactory.createSizeBoost(500, 300);
     Striker player = new Striker(new Vector(1400, 415));
@@ -108,4 +109,67 @@ class ModelTest {
     assertEquals(firstSize + 10, player.getRadius());
   }
 
+  @Test
+  void puckCollidesWithStriker() {
+    Model model = new Model();
+    model.setInput(0, 0, 0);
+    model.setInput(0, 0, 1);
+    Puck puck = model.getPuck();
+    puck.setPosition(new Vector(300, 415));
+    puck.setSpeed(10);
+    puck.setDirection(new Vector(-1, 0));
+
+    model.update(2);
+
+    assertTrue(puck.getDirection().x() > 0);
+  }
+
+  @Test
+  void player1WinsWhenHavingMoreGoals() {
+    Score score = new Score();
+    score.increasePlayer1Score();
+    score.increasePlayer1Score();
+    score.increasePlayer2Score();
+
+    assertEquals(Winner.PLAYER1, score.getWinner());
+  }
+
+  @Test
+  void player2WinsWhenHavingMoreGoals() {
+    Score score = new Score();
+    score.increasePlayer2Score();
+    score.increasePlayer2Score();
+    score.increasePlayer1Score();
+
+    assertEquals(Winner.PLAYER2, score.getWinner());
+  }
+
+  @Test
+  void strikersDoNotMoveWhenTimerIsFinished() {
+    Model model = new Model();
+    model.setInput(10, 0, 0);
+    model.setInput(10, 0, 1);
+    Striker[] players = model.getPlayers();
+
+    model.getTimer().startTimer();
+    model.updateFrame(1);
+    model.getTimer().update(180);
+    model.updateFrame(180);
+    Vector player1Position = players[0].getPosition();
+    Vector player2Position = players[1].getPosition();
+    model.updateFrame(1);
+
+    assertEquals(player1Position, players[0].getPosition());
+    assertEquals(player2Position, players[1].getPosition());
+  }
+
+  @Test
+  void gameEndsWhenTimerEnds() {
+    Model model = new Model();
+    model.getTimer().startTimer();
+    model.getTimer().update(180);
+    model.updateFrame(1);
+
+    assertTrue(model.getState().isFinished());
+  }
 }

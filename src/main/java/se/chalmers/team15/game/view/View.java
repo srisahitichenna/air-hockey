@@ -32,10 +32,9 @@ public class View {
   public View(Model model, Button playAgainButton) {
     this.model = model;
     this.winnerView = new WinnerView(playAgainButton);
-    this.rinkView = new RinkView();
+    this.rinkView = new RinkView(model.getRink());
 
-    Rink rink = model.getRink();
-    this.scoreView = new ScoreView(rinkView.getOffsetX(rink), rinkView.getOffsetY(rink));
+    this.scoreView = new ScoreView(rinkView.getOffsetX(), rinkView.getOffsetY());
     this.timerView = new TimerView(rinkView);
   }
 
@@ -55,7 +54,7 @@ public class View {
   }
 
   public void drawMap() {
-    rinkView.drawRink(model.getRink());
+    rinkView.drawRink();
   }
 
   private void drawStrikers() {

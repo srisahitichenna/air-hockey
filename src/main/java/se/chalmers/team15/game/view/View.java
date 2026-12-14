@@ -2,12 +2,11 @@ package se.chalmers.team15.game.view;
 
 import static com.raylib.Colors.*;
 import static com.raylib.Raylib.*;
-import static com.raylib.Raylib.Rectangle;
-import static com.raylib.Raylib.Vector2;
 
+import com.raylib.Raylib.Rectangle;
+import com.raylib.Raylib.Vector2;
 
 import se.chalmers.team15.game.model.Model;
-import se.chalmers.team15.game.model.Rink;
 import se.chalmers.team15.game.model.entities.Power;
 import se.chalmers.team15.game.model.entities.Puck;
 import se.chalmers.team15.game.model.physics.Vector;
@@ -25,9 +24,8 @@ public class View {
   private final ScoreView scoreView;
   private final TimerView timerView;
   private final WinnerView winnerView;
-  private float rotateStriker1;
-  private float rotateStriker2;
-
+  private float striker1Spin = 0;
+  private float striker2Spin = 0;
 
   public View(Model model, Button playAgainButton) {
     this.model = model;
@@ -38,11 +36,11 @@ public class View {
     this.timerView = new TimerView(rinkView);
   }
 
-  public void update() {
+  public void update(float dt) {
     BeginDrawing();
     ClearBackground(BLACK);
     drawMap();
-    drawStrikers();
+    drawStrikers(dt);
     drawPuck();
     drawPowers();
     drawScore();
@@ -57,64 +55,53 @@ public class View {
     rinkView.drawRink();
   }
 
-  private void drawStrikers() {
+  private void drawStrikers(float dt) {
     Vector position1 = model.getPlayer1().getPosition();
     Vector position2 = model.getPlayer2().getPosition();
     float radius1 = model.getPlayer1().getRadius();
     float radius2 = model.getPlayer2().getRadius();
 
-
-
-
-
+    // First striker
     DrawCircle(Math.round(position1.x()), Math.round(position1.y()), Math.round(radius1), MAROON);
     DrawCircle(
         Math.round(position1.x()), Math.round(position1.y()), Math.round(radius1 * 0.4), RED);
-    //rotating
 
-      float width1 = radius1 * 0.4f;
-      float  height1 = radius1 * 1.5f;
+    // rotation
+    float width1 = radius1 * 0.4f;
+    float height1 = radius1 * 1.5f;
 
-      DrawRectanglePro(
-              new Rectangle()
-                      .x(position1.x() )
-                      .y(position1.y())
-                      .width(width1)
-                      .height(height1),
-              new Vector2().x(width1 / 2).y(height1 / 2),
-              rotateStriker1,
-              WHITE
-      );
+    DrawRectanglePro(
+        new Rectangle()
+            .x(position1.x())
+            .y(position1.y())
+            .width(width1)
+            .height(height1),
+        new Vector2().x(width1 / 2).y(height1 / 2),
+        striker1Spin,
+        WHITE);
 
-
-
-
-
-
+    // Second striker
     DrawCircle(Math.round(position2.x()), Math.round(position2.y()), Math.round(radius2), DARKBLUE);
     DrawCircle(
         Math.round(position2.x()), Math.round(position2.y()), Math.round(radius2 * 0.4), BLUE);
 
-      float width2 = radius2 * 0.4f;
-      float  height2 = radius2 * 1.5f;
+    // rotation
+    float width2 = radius2 * 0.4f;
+    float height2 = radius2 * 1.5f;
 
-      DrawRectanglePro(
-              new Rectangle()
-                      .x(position2.x() )
-                      .y(position2.y() )
-                      .width(width2)
-                      .height(height2),
-              new Vector2().x(width2 / 2).y(height2 / 2),
-              rotateStriker2,
-              WHITE
-      );
+    DrawRectanglePro(
+        new Rectangle()
+            .x(position2.x())
+            .y(position2.y())
+            .width(width2)
+            .height(height2),
+        new Vector2().x(width2 / 2).y(height2 / 2),
+        striker2Spin,
+        WHITE);
 
-      rotateStriker1 += 2;
-      rotateStriker2 += 2;
+    striker1Spin += model.getPhysics().getStriker1Spin() * dt;
+    striker2Spin += model.getPhysics().getStriker2Spin() * dt;
   }
-
-
-
 
   public void drawPuck() {
     Puck puck = model.getPuck();
@@ -124,8 +111,6 @@ public class View {
     DrawCircle(Math.round(position.x()), Math.round(position.y()), Math.round(radius), LIME);
     DrawCircle(Math.round(position.x()), Math.round(position.y()), Math.round(radius * 0.8), GREEN);
   }
-
-
 
   public void drawPowers() {
     for (Power power : model.getPowerUpManager().getPowers()) {

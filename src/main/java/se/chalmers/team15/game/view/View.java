@@ -80,9 +80,7 @@ public class View {
         .x(width1 / 2)
         .y(height1 / 2),
         striker1Spin,
-        WHITE
-      );
-    }
+        RED);
 
     // Second striker
     DrawCircle(Math.round(position2.x()), Math.round(position2.y()), Math.round(radius2), DARKBLUE);
@@ -103,9 +101,7 @@ public class View {
         .x(width2 / 2)
         .y(height2 / 2),
         striker2Spin,
-        WHITE
-      );
-    }
+        BLUE);
 
     striker1Spin += model.getPhysics().getStriker1Spin() * dt;
     striker2Spin += model.getPhysics().getStriker2Spin() * dt;

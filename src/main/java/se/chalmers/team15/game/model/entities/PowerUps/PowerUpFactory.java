@@ -7,6 +7,12 @@ import static com.raylib.Colors.PURPLE;
 import java.util.Random;
 import se.chalmers.team15.game.model.entities.Power;
 
+/**
+ * Factory class responsible for creating power-ups.
+ * Provides methods for creating specific power-ups or a randomly
+ * selected power-up at a given position.
+ */
+
 public class PowerUpFactory {
 
   private static final Random RANDOM = new Random();

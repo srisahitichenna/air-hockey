@@ -6,31 +6,30 @@ import java.util.PriorityQueue;
 import se.chalmers.team15.game.model.Rink;
 import se.chalmers.team15.game.model.entities.Puck;
 
-// V: This really needs a docstring. What responsibilities does this class have? That should also be
-// reflected in its name. Is it a `CollisionHandler`?
-
 /**
- * Physics handles the collsions between movable objects.
+ * CollisionHandler handles collisions between movable objects.
+ * It detects and calculates collisions between strikers, the puck
+ * and the rink walls.
  */
 
-public class Physics {
+public class CollisionHandler {
     private final float frictionCoefficient = 0.997f;
-
-    private float striker1Spin = 0;
-    private float striker2Spin = 0;
 
     public final Rink rink;
     public final Puck puck;
+    private final SpinHandler spinHandler;
 
     private final Movable[] objects;
     private Vector[] corners = new Vector[4];
     private float[] verticalWalls = new float[3];
     private float[] horizontalWalls = new float[4];
 
-    public Physics(Movable[] objects, Puck puck, Rink rink) {
+    public CollisionHandler(Movable[] objects, Puck puck, Rink rink) {
         this.objects = objects;
         this.puck = puck;
         this.rink = rink;
+
+        this.spinHandler = new SpinHandler(objects);
 
         verticalWalls[0] = rink.getLeft(); // leftWall
         verticalWalls[1] = rink.getCenterX(); // middleWall
@@ -52,14 +51,6 @@ public class Physics {
 
     public Puck getPuck() {
         return puck;
-    }
-
-    public float getStriker1Spin() {
-        return striker1Spin;
-    }
-
-    public float getStriker2Spin() {
-        return striker2Spin;
     }
 
     private void moveObjects(double dt) {
@@ -106,7 +97,7 @@ public class Physics {
         }
         moveObjects(dt * maxFrameFraction); // moves objects the rest of the frame where no collissions occur
         friction(); // applies friction to slow down all objects after they have moved
-        updateSpin(dt);
+        spinHandler.update(dt);
     }
 
     private void checkForCollisions(double maxFrameFraction, float dt) { // splits prediction between collission types
@@ -263,49 +254,23 @@ public class Physics {
         }
     }
 
-    private void activateSpin(Movable obj) {
-        float spinMultiplier = 1.1f;
-
-        if (obj == objects[0]) {
-            striker1Spin = obj.getSpeed() * spinMultiplier;
-        }
-
-        if (obj == objects[1]) {
-            striker2Spin = obj.getSpeed() * spinMultiplier;
-        }
-    }
-
-    private void updateSpin(float dt) {
-
-        striker1Spin *= 0.99;
-        striker2Spin *= 0.99;
-
-        if (Math.abs(striker1Spin) < 1f) {
-            striker1Spin = 0;
-        }
-
-        if (Math.abs(striker2Spin) < 1f) {
-            striker2Spin = 0;
-        }
-    }
-
     public void doCollisions(CollisionPair pair) { // splits collission between types
         switch (pair.collisionType) {
             case MOVING:
-                activateSpin(pair.o1());
-                activateSpin(pair.o2());
+                spinHandler.activateSpin(pair.o1());
+                spinHandler.activateSpin(pair.o2());
                 collideMoving(pair.o1(), pair.o2());
                 break;
             case CORNER:
-                activateSpin(pair.o1());
+                spinHandler.activateSpin(pair.o1());
                 collideCorners(pair.o1(), pair.pos());
                 break;
             case VERTICAL:
-                activateSpin(pair.o1());
+                spinHandler.activateSpin(pair.o1());
                 collideVerticalWalls(pair.o1(), pair.xory());
                 break;
             case HORIZONTAL:
-                activateSpin(pair.o1());
+                spinHandler.activateSpin(pair.o1());
                 collideHorizontalWalls(pair.o1(), pair.xory());
                 break;
         }

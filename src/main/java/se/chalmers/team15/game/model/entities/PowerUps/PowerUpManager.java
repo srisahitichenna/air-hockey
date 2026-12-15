@@ -9,6 +9,13 @@ import se.chalmers.team15.game.model.entities.Power;
 import se.chalmers.team15.game.model.entities.Striker;
 import se.chalmers.team15.game.model.physics.Vector;
 
+/**
+ * PowerUpManager manages the spawning, collection and removal of power-ups
+ * during the game. It periodically spawns random power-ups on the rink,
+ * checks for collisions between power-ups and players, and activates
+ * collected power-ups.
+ */
+
 public class PowerUpManager {
 
   private final Rink rink;

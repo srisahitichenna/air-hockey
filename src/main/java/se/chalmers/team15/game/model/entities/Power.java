@@ -5,6 +5,13 @@ import se.chalmers.team15.game.model.physics.Vector;
 
 import com.raylib.Raylib.Color;
 
+/**
+ * Represents a power-up on the game board.
+ * A Power object has a position, color, radius and an associated PowerUp
+ * effect.
+ * It can activate and deactivate its effect on a striker.
+ */
+
 public class Power {
     // Variables
     private Vector position;

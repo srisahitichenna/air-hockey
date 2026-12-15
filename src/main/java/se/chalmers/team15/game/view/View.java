@@ -103,8 +103,8 @@ public class View {
             striker2Spin,
             BLUE);
 
-        striker1Spin += model.getPhysics().getStriker1Spin() * dt;
-        striker2Spin += model.getPhysics().getStriker2Spin() * dt;
+        striker1Spin += model.getSpinHandler().getStriker1Spin() * dt;
+        striker2Spin += model.getSpinHandler().getStriker2Spin() * dt;
       }
     }
   }

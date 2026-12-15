@@ -1,5 +1,10 @@
 package se.chalmers.team15.game.model.physics;
 
+/**
+ * Vector represents a two-dimensional vector using x and y coordinates.
+ * It is used to represent both position and direction, as well as
+ * movement through velocity calculations.
+ */
 public class Vector {
     private float x;
     private float y;

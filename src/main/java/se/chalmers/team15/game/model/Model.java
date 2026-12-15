@@ -4,8 +4,9 @@ import se.chalmers.team15.game.model.entities.Power;
 import se.chalmers.team15.game.model.entities.Puck;
 import se.chalmers.team15.game.model.entities.Striker;
 import se.chalmers.team15.game.model.physics.Movable;
+import se.chalmers.team15.game.model.physics.SpinHandler;
 import se.chalmers.team15.game.model.entities.PowerUps.PowerUpManager;
-import se.chalmers.team15.game.model.physics.Physics;
+import se.chalmers.team15.game.model.physics.CollisionHandler;
 import se.chalmers.team15.game.model.physics.Vector;
 import se.chalmers.team15.game.model.scoring.Score;
 import se.chalmers.team15.game.model.state.GameState;
@@ -14,7 +15,8 @@ import se.chalmers.team15.game.model.state.PlayingState;
 public class Model {
   private final int MATCH_LENGTH = 180; // 3 min match length
 
-  private final Physics physics;
+  private final CollisionHandler collisionhandler;
+  private final SpinHandler spinHandler;
   private final Score score = new Score();
   private final Timer timer = new Timer(MATCH_LENGTH);
 
@@ -35,7 +37,8 @@ public class Model {
     objs[0] = players[0];
     objs[1] = players[1];
     objs[2] = puck;
-    physics = new Physics(objs, puck, rink);
+    collisionhandler = new CollisionHandler(objs, puck, rink);
+    spinHandler = new SpinHandler(objs);
     PowerUpManager = new PowerUpManager(rink, players);
   }
 
@@ -55,8 +58,12 @@ public class Model {
     state.restartRequested(this);
   }
 
-  public Physics getPhysics() {
-    return physics;
+  public CollisionHandler getCollisionHandler() {
+    return collisionhandler;
+  }
+
+  public SpinHandler getSpinHandler() {
+    return spinHandler;
   }
 
   public Rink getRink() {
@@ -107,7 +114,7 @@ public class Model {
     /* Game Loop */
     timer.update(dt);
     updatePlayers();
-    physics.update(dt);
+    collisionhandler.update(dt);
     PowerUpManager.update(dt, players);
     rink.checkGoals(puck, score);
   }

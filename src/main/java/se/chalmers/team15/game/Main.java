@@ -4,9 +4,6 @@
 // with two players, but perhaps you could implement an AI opponent? This would increase "Difficulty
 // of functionality".
 //
-// Refactoring: the Physics class has one unreadable method that needs func decomp. Apart from the
-// "magic number seven" rule, I also generally have a rule that the whole method should fit on my
-// screen.
 //
 // Design patterns: I can't see any being used yet. State pattern for the game state.
 //

@@ -7,6 +7,10 @@ import static com.raylib.Colors.PURPLE;
 import java.util.Random;
 import se.chalmers.team15.game.model.entities.Power;
 
+/**
+ * PowerUpFactory
+ */
+
 public class PowerUpFactory {
 
   private static final Random RANDOM = new Random();

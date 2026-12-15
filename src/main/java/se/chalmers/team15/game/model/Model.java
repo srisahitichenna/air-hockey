@@ -20,8 +20,8 @@ public class Model {
   private final Score score = new Score();
   private final Timer timer = new Timer(MATCH_LENGTH);
 
-  public final Rink rink = new Rink(100, 50, 1600, 800, 80);
-  public final Puck puck = new Puck(900, rink.getCenterY());
+  private final Rink rink = new Rink(100, 50, 1600, 800, 80);
+  private final Puck puck = new Puck(900, rink.getCenterY());
   private Power power;
   private final PowerUpManager PowerUpManager;
 

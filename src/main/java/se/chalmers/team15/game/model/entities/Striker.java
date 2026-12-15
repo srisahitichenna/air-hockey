@@ -5,6 +5,10 @@ import java.util.Random;
 import se.chalmers.team15.game.model.physics.Movable;
 import se.chalmers.team15.game.model.physics.Vector;
 
+/**
+ * Striker
+ */
+
 public class Striker implements Movable {
   private Vector position;
   private Vector direction = new Vector(0, 0);

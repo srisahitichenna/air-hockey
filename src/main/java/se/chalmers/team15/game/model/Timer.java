@@ -1,5 +1,9 @@
 package se.chalmers.team15.game.model;
 
+/**
+ * Timer
+ */
+
 public class Timer {
   private float start;
   private float remaining;

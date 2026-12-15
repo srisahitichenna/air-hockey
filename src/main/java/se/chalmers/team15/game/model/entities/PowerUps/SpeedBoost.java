@@ -2,6 +2,10 @@ package se.chalmers.team15.game.model.entities.PowerUps;
 
 import se.chalmers.team15.game.model.entities.Striker;
 
+/**
+ * SpeedBoost
+ */
+
 public class SpeedBoost implements PowerUp {
 
     private float originalMaxSpeed;

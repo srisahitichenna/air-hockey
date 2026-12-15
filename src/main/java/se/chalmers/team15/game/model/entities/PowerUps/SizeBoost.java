@@ -2,6 +2,10 @@ package se.chalmers.team15.game.model.entities.PowerUps;
 
 import se.chalmers.team15.game.model.entities.Striker;
 
+/**
+ * SizeBoost
+ */
+
 public class SizeBoost implements PowerUp {
 
   private float originalRadius;

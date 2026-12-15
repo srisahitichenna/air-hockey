@@ -5,6 +5,10 @@ import se.chalmers.team15.game.model.physics.Vector;
 
 import com.raylib.Raylib.Color;
 
+/**
+ * Power
+ */
+
 public class Power {
     // Variables
     private Vector position;

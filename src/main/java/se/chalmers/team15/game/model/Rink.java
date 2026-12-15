@@ -5,7 +5,10 @@ import se.chalmers.team15.game.model.physics.Vector;
 import se.chalmers.team15.game.model.scoring.Score;
 
 /**
- * Rink
+ * Represents the air hockey rink.
+ * Stores the rink's dimensions and corner radius, and provides methods
+ * for calculating its boundaries and center.
+ * Also handles goal detection and updates the score when a goal is made.
  */
 
 public class Rink {

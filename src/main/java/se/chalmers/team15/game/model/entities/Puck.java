@@ -4,7 +4,11 @@ import se.chalmers.team15.game.model.physics.Movable;
 import se.chalmers.team15.game.model.physics.Vector;
 
 /**
- * Puck
+ * Represents the puck in the air hockey game.
+ * The puck has a position, direction, speed, weight and maximum speed.
+ * It implements Movable, allowing it to move according to its direction and
+ * speed.
+ * The puck can also be reset to a specified position.
  */
 
 public class Puck implements Movable {

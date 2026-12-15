@@ -1,7 +1,10 @@
 package se.chalmers.team15.game.model;
 
 /**
- * Timer
+ * Represents the game timer.
+ * Keeps track of the remaining time and whether the timer is running.
+ * Supports starting, stopping, resetting and updating the countdown.
+ * The timer stops automatically when the remaining time reaches zero.
  */
 
 public class Timer {

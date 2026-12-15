@@ -8,7 +8,9 @@ import java.util.Random;
 import se.chalmers.team15.game.model.entities.Power;
 
 /**
- * PowerUpFactory
+ * Factory class responsible for creating power-ups.
+ * Provides methods for creating specific power-ups or a randomly
+ * selected power-up at a given position.
  */
 
 public class PowerUpFactory {

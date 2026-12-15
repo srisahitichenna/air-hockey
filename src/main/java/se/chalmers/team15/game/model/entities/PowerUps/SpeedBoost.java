@@ -3,7 +3,9 @@ package se.chalmers.team15.game.model.entities.PowerUps;
 import se.chalmers.team15.game.model.entities.Striker;
 
 /**
- * SpeedBoost
+ * Power-up that increases a striker's maximum speed when activated.
+ * Stores the striker's original maximum speed so it can be restored
+ * when the power-up is deactivated.
  */
 
 public class SpeedBoost implements PowerUp {

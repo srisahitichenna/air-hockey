@@ -6,7 +6,12 @@ import se.chalmers.team15.game.model.physics.Movable;
 import se.chalmers.team15.game.model.physics.Vector;
 
 /**
- * Striker
+ * Represents a striker in the air hockey game.
+ * The striker has a position, direction, speed, weight, radius and maximum
+ * speed.
+ * It implements Movable, allowing it to move according to its direction and
+ * speed.
+ * The striker can be reset to a spawn position with a random vertical offset.
  */
 
 public class Striker implements Movable {

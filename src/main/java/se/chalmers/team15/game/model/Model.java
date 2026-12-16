@@ -13,7 +13,7 @@ import se.chalmers.team15.game.model.state.GameState;
 import se.chalmers.team15.game.model.state.PlayingState;
 
 public class Model {
-  private final int MATCH_LENGTH = 180; // 3 min match length
+  private final int MATCH_LENGTH = 10; // 3 min match length
 
   private final CollisionHandler collisionhandler;
   private final SpinHandler spinHandler;
@@ -37,8 +37,8 @@ public class Model {
     objs[0] = players[0];
     objs[1] = players[1];
     objs[2] = puck;
-    collisionhandler = new CollisionHandler(objs, puck, rink);
     spinHandler = new SpinHandler(objs);
+    collisionhandler = new CollisionHandler(objs, puck, rink, spinHandler);
     PowerUpManager = new PowerUpManager(rink, players);
   }
 
@@ -143,6 +143,7 @@ public class Model {
     players[1].reset(450, centerY);
 
     PowerUpManager.reset();
+    spinHandler.resetSpin();
 
     timer.resetTimer();
     timer.startTimer();

@@ -45,7 +45,11 @@ public class PowerUpManager {
   }
 
   private void spawnPowerUp() {
-    float x = random.nextFloat(rink.getLeft() + SPAWN_MARGIN, rink.getRight() - SPAWN_MARGIN);
+    float x_left = random.nextFloat(rink.getLeft() + SPAWN_MARGIN, rink.getCenterX() - SPAWN_MARGIN);
+    float x_right = random.nextFloat(rink.getCenterX() + SPAWN_MARGIN, rink.getRight() - SPAWN_MARGIN);
+
+    float x = random.nextBoolean() ? x_left : x_right;
+
     float y = random.nextFloat(rink.getTop() + SPAWN_MARGIN, rink.getBottom() - SPAWN_MARGIN);
     powers.add(PowerUpFactory.createRandom(x, y));
   }

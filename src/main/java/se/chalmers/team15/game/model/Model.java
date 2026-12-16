@@ -13,7 +13,7 @@ import se.chalmers.team15.game.model.state.GameState;
 import se.chalmers.team15.game.model.state.PlayingState;
 
 public class Model {
-  private final int MATCH_LENGTH = 10; // 3 min match length
+  private final int MATCH_LENGTH = 180; // 3 min match length
 
   private final CollisionHandler collisionhandler;
   private final SpinHandler spinHandler;

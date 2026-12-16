@@ -16,7 +16,6 @@ import se.chalmers.team15.game.view.components.ScoreView;
 import se.chalmers.team15.game.view.components.TimerView;
 import se.chalmers.team15.game.view.components.WinnerView;
 
-// V: This reads very nicely
 public class View {
   private final Model model;
 

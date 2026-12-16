@@ -82,13 +82,13 @@ public class View {
         RED
       );
     }
-      // Second striker
-      DrawCircle(Math.round(position2.x()), Math.round(position2.y()), Math.round(radius2), DARKBLUE);
-      DrawCircle(Math.round(position2.x()), Math.round(position2.y()), Math.round(radius2 * 0.4), BLUE);
+    // Second striker
+    DrawCircle(Math.round(position2.x()), Math.round(position2.y()), Math.round(radius2), DARKBLUE);
+    DrawCircle(Math.round(position2.x()), Math.round(position2.y()), Math.round(radius2 * 0.4), BLUE);
 
-      // rotation
-      float width2 = radius2 * 0.4f;
-      float height2 = radius2 * 1.5f;
+    // rotation
+    float width2 = radius2 * 0.4f;
+    float height2 = radius2 * 1.5f;
     try (Rectangle rec2 = new Rectangle(); Vector2 pivot2 = new Vector2();) {
       DrawRectanglePro(
         rec2
@@ -104,8 +104,8 @@ public class View {
       );
     }
     
-      striker1Spin += model.getSpinHandler().getStriker1Spin() * dt;
-      striker2Spin += model.getSpinHandler().getStriker2Spin() * dt;
+    striker1Spin += model.getSpinHandler().getStriker1Spin() * dt;
+    striker2Spin += model.getSpinHandler().getStriker2Spin() * dt;
   }
 
   public void drawPuck() {

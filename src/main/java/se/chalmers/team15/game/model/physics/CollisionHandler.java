@@ -24,12 +24,11 @@ public class CollisionHandler {
     private float[] verticalWalls = new float[3];
     private float[] horizontalWalls = new float[4];
 
-    public CollisionHandler(Movable[] objects, Puck puck, Rink rink) {
+    public CollisionHandler(Movable[] objects, Puck puck, Rink rink, SpinHandler spinHandler) {
         this.objects = objects;
         this.puck = puck;
         this.rink = rink;
-
-        this.spinHandler = new SpinHandler(objects);
+        this.spinHandler = spinHandler;
 
         verticalWalls[0] = rink.getLeft(); // leftWall
         verticalWalls[1] = rink.getCenterX(); // middleWall

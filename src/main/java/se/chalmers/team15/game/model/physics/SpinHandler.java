@@ -54,4 +54,9 @@ public class SpinHandler {
         }
     }
 
+    public void resetSpin() {
+        striker1Spin = 0;
+        striker2Spin = 0;
+    }
+
 }

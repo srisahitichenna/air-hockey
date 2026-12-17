@@ -19,26 +19,14 @@ Player 2 controls arrow keys
 
 ## Requirements
 JDK 21 or higher  
-Maven  
-IDE such as intellij
+
 
 
 
 ## Run the program
 
-### Option 1  
-1.Download the given zip file  
-2.Extract the zip file    
-3.Open the extracted folder through your chosen IDE  
-4.Run the main class (Main.java) 
-
-
-
-### Option  2  
-1.Set up an SSH key first. You need an SSH key added to your GitHub account before you can clone the project using SSH link. see GitHUbs guidlines.  
-2.Copy SSH link by going to the repository page then clicking the green Code button. There you should select SSH tab and copy the link  
-3.Clone project in IDE by pasting the link ( File > New > Project from version control)  
-4.Run the main class (Main.java) 
+- Download the latest game jar file from the project's Releases section
+- Run the JAR file
 
 
 
